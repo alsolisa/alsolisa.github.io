@@ -1,0 +1,2 @@
+:HL["/_next/static/chunks/2lm8u-gp7dpeg.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"reference","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"prompting-from-beginner-to-expert","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"AjFYX1iTFQbbNgx-9GYW_"}
