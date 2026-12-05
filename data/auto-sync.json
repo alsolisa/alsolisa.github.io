@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T20:10:09.597Z",
+  "checkedAt": "2026-12-05T23:09:16.988Z",
   "exchange": {
     "state": "ok",
     "date": "2026-12-04",
@@ -17,28 +17,28 @@
     {
       "slug": "chatgpt-recharge",
       "url": "https://www.gamsgo.com/details/chatgpt",
+      "state": "ok",
       "published": {
         "currency": "USD",
-        "value": 4.82
+        "value": 4.83
       },
-      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:09:51.953Z",
-      "lastSuccessfulAt": "2026-12-05T20:09:51.953Z",
+      "checkedAt": "2026-12-05T23:09:07.313Z",
+      "lastSuccessfulAt": "2026-12-05T23:09:07.313Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
       },
       "sourceObserved": {
-        "currency": "JPY",
-        "value": 776
+        "currency": "USD",
+        "value": 4.83
       },
-      "sourceMethod": "nuxt-structured-min-price",
+      "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 32.15,
-      "note": "公开购买页月付起价；商家页面以 JPY 显示，已按 2026-12-04 的公开汇率换算为美元；具体交付方式与结算价以下单页为准"
+      "cny": 32.22,
+      "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
       "slug": "claude",
@@ -50,100 +50,112 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:09:54.835Z",
+      "checkedAt": "2026-12-05T23:09:08.898Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
       "slug": "gemini",
       "url": "https://www.gamsgo.com/details/gemini",
+      "state": "ok",
       "published": {
         "currency": "USD",
-        "value": 3.49
+        "value": 3.5
       },
-      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:09:57.564Z",
-      "lastSuccessfulAt": "2026-12-05T20:09:57.564Z",
-      "sourceObserved": {
-        "currency": "JPY",
-        "value": 562
+      "checkedAt": "2026-12-05T23:09:10.468Z",
+      "lastSuccessfulAt": "2026-12-05T23:09:10.468Z",
+      "officialObserved": {
+        "currency": "USD",
+        "value": 20
       },
-      "sourceMethod": "nuxt-structured-min-price",
+      "sourceObserved": {
+        "currency": "USD",
+        "value": 3.5
+      },
+      "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 23.28,
-      "note": "公开购买页月付起价；商家页面以 JPY 显示，已按 2026-12-04 的公开汇率换算为美元；具体交付方式与结算价以下单页为准"
+      "cny": 23.35,
+      "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
       "slug": "grok",
       "url": "https://www.gamsgo.com/details/grok",
+      "state": "ok",
       "published": {
         "currency": "USD",
-        "value": 26.43
+        "value": 26.49
       },
-      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:10:00.437Z",
-      "lastSuccessfulAt": "2026-12-05T20:10:00.437Z",
-      "sourceObserved": {
-        "currency": "JPY",
-        "value": 4257
+      "checkedAt": "2026-12-05T23:09:12.019Z",
+      "lastSuccessfulAt": "2026-12-05T23:09:12.019Z",
+      "officialObserved": {
+        "currency": "USD",
+        "value": 33
       },
-      "sourceMethod": "nuxt-structured-min-price",
+      "sourceObserved": {
+        "currency": "USD",
+        "value": 26.49
+      },
+      "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 176.3,
-      "note": "公开购买页月付起价；商家页面以 JPY 显示，已按 2026-12-04 的公开汇率换算为美元；具体交付方式与结算价以下单页为准"
+      "cny": 176.7,
+      "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
       "slug": "perplexity",
       "url": "https://www.gamsgo.com/details/Perplexity_AI",
+      "state": "ok",
       "published": {
         "currency": "USD",
-        "value": 4.08
+        "value": 4.09
       },
-      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:10:03.361Z",
-      "lastSuccessfulAt": "2026-12-05T20:10:03.361Z",
+      "checkedAt": "2026-12-05T23:09:13.657Z",
+      "lastSuccessfulAt": "2026-12-05T23:09:13.657Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
       },
       "sourceObserved": {
-        "currency": "JPY",
-        "value": 657
+        "currency": "USD",
+        "value": 4.09
       },
-      "sourceMethod": "nuxt-structured-min-price",
+      "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 27.22,
-      "note": "公开购买页月付起价；商家页面以 JPY 显示，已按 2026-12-04 的公开汇率换算为美元；具体交付方式与结算价以下单页为准"
+      "cny": 27.28,
+      "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
       "slug": "midjourney",
       "url": "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK",
+      "state": "ok",
       "published": {
         "currency": "USD",
-        "value": 24.94
+        "value": 24.99
       },
-      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T20:10:06.464Z",
-      "lastSuccessfulAt": "2026-12-05T20:10:06.464Z",
-      "sourceObserved": {
-        "currency": "JPY",
-        "value": 4016
+      "checkedAt": "2026-12-05T23:09:15.327Z",
+      "lastSuccessfulAt": "2026-12-05T23:09:15.327Z",
+      "officialObserved": {
+        "currency": "USD",
+        "value": 59.99
       },
-      "sourceMethod": "nuxt-structured-min-price",
+      "sourceObserved": {
+        "currency": "USD",
+        "value": 24.99
+      },
+      "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 166.36,
-      "note": "公开购买页月付起价；商家页面以 JPY 显示，已按 2026-12-04 的公开汇率换算为美元；具体交付方式与结算价以下单页为准"
+      "cny": 166.7,
+      "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     }
   ],
   "benchmarks": [
@@ -151,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-05T20:10:09.597Z"
+      "checkedAt": "2026-12-05T23:09:16.988Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-05T20:10:09.597Z"
+      "checkedAt": "2026-12-05T23:09:16.988Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-05T20:09:31.251Z",
-    "lastSuccessfulAt": "2026-12-05T20:09:31.251Z",
+    "checkedAt": "2026-12-05T23:08:55.463Z",
+    "lastSuccessfulAt": "2026-12-05T23:08:55.463Z",
     "methodologyVersion": "Intelligence Index v5.0.2",
     "rows": [
       {
@@ -964,6 +976,76 @@
       "before": "Claude Opus 5 (max)",
       "after": "Claude Fable 5.2 Max, Default Fallback",
       "sourceUrl": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+      "changedAt": "2026-12-05T23:09:16.988Z",
+      "type": "gamsgo-price",
+      "slug": "chatgpt-recharge",
+      "before": {
+        "currency": "USD",
+        "value": 4.82
+      },
+      "after": {
+        "currency": "USD",
+        "value": 4.83
+      },
+      "sourceUrl": "https://www.gamsgo.com/details/chatgpt"
+    },
+    {
+      "changedAt": "2026-12-05T23:09:16.988Z",
+      "type": "gamsgo-price",
+      "slug": "gemini",
+      "before": {
+        "currency": "USD",
+        "value": 3.49
+      },
+      "after": {
+        "currency": "USD",
+        "value": 3.5
+      },
+      "sourceUrl": "https://www.gamsgo.com/details/gemini"
+    },
+    {
+      "changedAt": "2026-12-05T23:09:16.988Z",
+      "type": "gamsgo-price",
+      "slug": "grok",
+      "before": {
+        "currency": "USD",
+        "value": 26.43
+      },
+      "after": {
+        "currency": "USD",
+        "value": 26.49
+      },
+      "sourceUrl": "https://www.gamsgo.com/details/grok"
+    },
+    {
+      "changedAt": "2026-12-05T23:09:16.988Z",
+      "type": "gamsgo-price",
+      "slug": "perplexity",
+      "before": {
+        "currency": "USD",
+        "value": 4.08
+      },
+      "after": {
+        "currency": "USD",
+        "value": 4.09
+      },
+      "sourceUrl": "https://www.gamsgo.com/details/Perplexity_AI"
+    },
+    {
+      "changedAt": "2026-12-05T23:09:16.988Z",
+      "type": "gamsgo-price",
+      "slug": "midjourney",
+      "before": {
+        "currency": "USD",
+        "value": 24.94
+      },
+      "after": {
+        "currency": "USD",
+        "value": 24.99
+      },
+      "sourceUrl": "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK"
     }
   ]
 }

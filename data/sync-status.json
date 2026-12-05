@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T20:10:09.597Z",
+  "checkedAt": "2026-12-05T23:09:16.988Z",
   "policy": {
     "publicLinks": "automatic-6h-host-aware-throttling",
     "promotionTracking": "automatic-before-publish",
@@ -35,6 +35,14 @@
       "finalUrl": "https://www.oracle.com/cloud/free/"
     },
     {
+      "id": "oracle-always-free-docs",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "kind": "official",
+      "state": "ok",
+      "status": 200,
+      "finalUrl": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+    },
+    {
       "id": "unlid",
       "url": "https://unlid.ai/",
       "kind": "official",
@@ -49,6 +57,14 @@
       "state": "ok",
       "status": 200,
       "finalUrl": "https://platform.experientiallabs.ai/models"
+    },
+    {
+      "id": "venice",
+      "url": "https://venice.ai/",
+      "kind": "official",
+      "state": "ok",
+      "status": 200,
+      "finalUrl": "https://venice.ai/"
     },
     {
       "id": "modal",
@@ -160,7 +176,7 @@
       "kind": "download-source",
       "state": "protected",
       "status": 403,
-      "finalUrl": "https://claude.ai/login"
+      "finalUrl": "https://claude.ai/"
     },
     {
       "id": "catalog-official-13",
@@ -446,8 +462,8 @@
       "id": "catalog-official-48",
       "url": "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide",
       "kind": "download-source",
-      "state": "ok",
-      "status": 200,
+      "state": "protected",
+      "status": 403,
       "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide"
     },
     {
@@ -756,9 +772,9 @@
         "value": "15433",
         "requireOnFinalUrl": false
       },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://wd-cloud.net/",
+      "state": "protected",
+      "status": 403,
+      "finalUrl": "https://wd-gold.net/aff.php?aff=15433",
       "trackingState": "verified"
     },
     {
@@ -785,6 +801,49 @@
       "status": 200,
       "finalUrl": "https://www.gamsgo.com/zh?promote=BTzCM",
       "trackingState": "verified"
+    },
+    {
+      "id": "unlid",
+      "label": "Unlid 无审查开源 API 入口",
+      "url": "https://unlid.ai/r/exjqa3xd",
+      "kind": "affiliate",
+      "tracking": {
+        "sourcePathCode": "exjqa3xd",
+        "requireOnFinalUrl": false
+      },
+      "state": "ok",
+      "status": 200,
+      "finalUrl": "https://unlid.ai/?via=exjqa3xd",
+      "trackingState": "error"
+    },
+    {
+      "id": "experiential",
+      "label": "Experiential Labs 统一网关入口",
+      "url": "https://platform.experientiallabs.ai/r/pnzcvc0y",
+      "kind": "affiliate",
+      "tracking": {
+        "sourcePathCode": "pnzcvc0y",
+        "requireOnFinalUrl": false
+      },
+      "state": "ok",
+      "status": 200,
+      "finalUrl": "https://platform.experientiallabs.ai/signin",
+      "trackingState": "error"
+    },
+    {
+      "id": "venice",
+      "label": "Venice AI 隐私对话与生图入口",
+      "url": "https://venice.ai/chat?ref=sXiiDk",
+      "kind": "affiliate",
+      "tracking": {
+        "sourceParameter": "ref",
+        "value": "sXiiDk",
+        "requireOnFinalUrl": false
+      },
+      "state": "ok",
+      "status": 200,
+      "finalUrl": "https://venice.ai/chat/agent",
+      "trackingState": "verified"
     }
   ],
   "clients": [
@@ -797,7 +856,7 @@
       "assetSize": 60045702,
       "assetUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe",
       "assetSha256": "929DA9303B643B80CE309AB29F618E37A5562F515D1FA55EBF5B86C822504450",
-      "assetVerifiedAt": "2026-12-05T20:09:32.305Z"
+      "assetVerifiedAt": "2026-12-05T23:08:55.938Z"
     },
     {
       "repository": "concord-net/FlClash",
@@ -808,7 +867,7 @@
       "assetSize": 61099059,
       "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk",
       "assetSha256": "A5B6D3A59F307C1689B96B757086C59ECD8F3ADDD99CBC707999DB7FBA08BD06",
-      "assetVerifiedAt": "2026-12-05T20:09:32.370Z"
+      "assetVerifiedAt": "2026-12-05T23:08:55.931Z"
     },
     {
       "repository": "MetaCubeX/ClashMetaForAndroid",
@@ -819,7 +878,7 @@
       "assetSize": 47672833,
       "assetUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-arm64-v8a-release.apk",
       "assetSha256": "84BE4F17A166A966828F1674A5E9A063211E855C6D066D660C72FC7489B053A4",
-      "assetVerifiedAt": "2026-12-05T20:09:32.262Z"
+      "assetVerifiedAt": "2026-12-05T23:08:55.856Z"
     },
     {
       "repository": "hiddify/hiddify-app",
@@ -830,7 +889,7 @@
       "assetSize": 51208848,
       "assetUrl": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe",
       "assetSha256": "817BF87F2D0C268F4B5C1169784AC19C5ACD60D59A006E928A8C44B685997164",
-      "assetVerifiedAt": "2026-12-05T20:09:32.354Z"
+      "assetVerifiedAt": "2026-12-05T23:08:55.896Z"
     }
   ]
 }
