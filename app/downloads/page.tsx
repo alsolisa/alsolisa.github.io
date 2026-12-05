@@ -7,7 +7,7 @@ import { PageShell } from "../components/SiteChrome";
 import DownloadsHubClient, { type DownloadAppEntry } from "../components/DownloadsHubClient";
 
 const clients = clientsData as PlatformClient[];
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const basePath = "";
 
 const brandIconPaths: Record<string, string> = {
   chatgpt: `${basePath}/brands/chatgpt.jpg`,

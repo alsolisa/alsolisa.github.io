@@ -26,7 +26,7 @@ const officialIcons: Record<string, string> = {
 };
 
 function publicAsset(path: string) {
-  return `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}${path}`;
+  return `${""}${path}`;
 }
 
 const navItems = [
@@ -113,7 +113,7 @@ export function PageShell({ children }: { children: ReactNode; staticNavigation?
 }
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
-  const siteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
+  const siteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io" : "http://localhost:3000";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

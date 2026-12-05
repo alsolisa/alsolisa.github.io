@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = getCommonApp(slug);
-  const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+  const basePath = "";
   return app ? { title: `${app.name}完整安装与使用教程`, description: app.summary, alternates: { canonical: `${basePath}/apps/${app.slug}/` }, openGraph: { images: [`${basePath}/editorial/${app.slug}.webp`] } } : { title: "应用教程" };
 }
 

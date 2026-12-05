@@ -139,7 +139,7 @@ test("高置信度扫描与攻击载荷单次 403 拦截，正常浏览与输错
       new Request(`https://example.com${path}`, {
         headers: {
           Accept: "text/html",
-          Referer: "https://github.com/alsolisa/digital-tools-guide",
+          Referer: "https://github.com/alsolisa/ai",
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0",
         },
       }),

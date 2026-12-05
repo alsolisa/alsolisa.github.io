@@ -8,7 +8,7 @@ import { FeedbackLink, PageIntro, PageShell, QuickSummary, SectionHeading } from
 export const metadata = {
   title: "证据与编辑标准",
   description: "公开数字工具指南的证据等级、资料新鲜度、自动失效规则、编辑边界、纠错时限和上线门槛。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/standards/` },
+  alternates: { canonical: `${""}/standards/` },
 };
 
 function formatTime(value: string) {
@@ -105,7 +105,7 @@ export default function StandardsPage() {
       <section className="content-section limitation-section">
         <SectionHeading index="08" title="现在仍不能替你证明的事情" lead="达到高标准也不等于拥有不存在的检测能力。下面这些结论必须继续诚实标注。" />
         <div className="limitation-callout"><strong>本站不能代表全国所有网络环境</strong><p>自动检查不等于中国大陆电信、联通、移动和不同地区的真实访问结果；节点速度、解锁与稳定性也会随时间和本地网络变化。购买前只选最短周期，并在自己的网络实测。</p></div>
-        <div className="standards-actions"><a href="https://github.com/alsolisa/digital-tools-guide" target="_blank" rel="noopener noreferrer">查看公开项目与历史 ↗</a><Link href="/methodology">查看详细核验方法 →</Link><FeedbackLink label="发现证据过期或结论不清楚？" /></div>
+        <div className="standards-actions"><a href="https://github.com/alsolisa/alsolisa.github.io" target="_blank" rel="noopener noreferrer">查看公开项目与历史 ↗</a><Link href="/methodology">查看详细核验方法 →</Link><FeedbackLink label="发现证据过期或结论不清楚？" /></div>
       </section>
 
       <section className="content-section soft-section editorial-responsibility-section">

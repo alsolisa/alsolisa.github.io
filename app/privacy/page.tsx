@@ -3,7 +3,7 @@ import { PageShell } from "../components/SiteChrome";
 export const metadata = {
   title: "隐私说明｜最少收集与匿名统计边界",
   description: "数字工具指南的数据收集边界、本地功能说明、匿名访问统计口径、第三方链接与用户安全提醒。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/privacy/` },
+  alternates: { canonical: `${""}/privacy/` },
 };
 
 export default function PrivacyPage() {

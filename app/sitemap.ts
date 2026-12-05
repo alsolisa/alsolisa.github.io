@@ -5,7 +5,7 @@ import syncStatus from "../data/sync-status.json";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://alsolisa.github.io/digital-tools-guide";
+  const base = "https://alsolisa.github.io";
   const syncedAt = new Date(syncStatus.checkedAt);
   const routes = [
     { path: "", modified: syncedAt, frequency: "daily" as const, priority: 1 },

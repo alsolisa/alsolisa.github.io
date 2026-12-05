@@ -10,8 +10,8 @@ import { formatCnTime } from "./components/AccessBadge";
 
 const intelFeed = intelFeedData as IntelFeedDocument;
 const clients = clientsData as PlatformClient[];
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
-const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
+const basePath = "";
+const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io" : "http://localhost:3000";
 
 export const metadata = { alternates: { canonical: `${basePath}/` } };
 

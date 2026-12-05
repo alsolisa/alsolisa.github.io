@@ -8,7 +8,7 @@ import { BrandIcon, PageIntro, PageShell, SectionHeading, VerificationChip } fro
 export const metadata = {
   title: "第一次用AI：从真实任务开始",
   description: "不先追模型名次。用一件真实任务比较ChatGPT、Claude、Gemini、Grok与Perplexity，再查看官方入口、免费版边界和使用风险。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/ai/` },
+  alternates: { canonical: `${""}/ai/` },
 };
 
 export default function AiIndexPage() {

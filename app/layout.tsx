@@ -5,7 +5,7 @@ import HashScrollRestorer from "./components/HashScrollRestorer";
 import AnonymousTelemetry from "./components/AnonymousTelemetry";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const publicBasePath = isGitHubPages ? "/digital-tools-guide" : "";
+const publicBasePath = "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(isGitHubPages ? "https://alsolisa.github.io" : "http://localhost:3000"),
@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const siteUrl = isGitHubPages ? "https://alsolisa.github.io/digital-tools-guide/" : "http://localhost:3000/";
+  const siteUrl = isGitHubPages ? "https://alsolisa.github.io/" : "http://localhost:3000/";
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",

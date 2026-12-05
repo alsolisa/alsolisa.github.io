@@ -74,6 +74,24 @@ function checkRateLimit(bucketKey: string, maxRequests: number, windowMs: number
   return true;
 }
 
+const ALLOWED_PUBLIC_CORS_ORIGINS = new Set([
+  "https://alsolisa.github.io",
+  "http://localhost:3000",
+  "http://localhost:3030",
+]);
+
+function getPublicCorsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  if (!origin || !ALLOWED_PUBLIC_CORS_ORIGINS.has(origin)) return {};
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
 function classifyChannel(pathname: string): string {
   const clean = pathname.replace(/^\/digital-tools-guide/, "") || "/";
   if (clean === "/") return "home";
@@ -637,67 +655,93 @@ async function handleAdminRoutes(request: Request, env: WorkerEnv, url: URL): Pr
   return withSecurityHeaders(Response.json({ error: "Not Found" }, { status: 404 }), noStoreHeaders);
 }
 
+export async function handleBackendApiOrAdmin(
+  request: Request,
+  env: WorkerEnv,
+  ctx: ExecutionContext,
+): Promise<Response | null> {
+  const url = new URL(request.url);
+
+  // 1. Authorized internal sync / health check bypass (constant-time token check)
+  const syncHeader = request.headers.get("x-dtg-sync-token") || "";
+  const isAuthorizedInternal = Boolean(
+    env.INTERNAL_SYNC_TOKEN && syncHeader && timingSafeEqual(syncHeader, env.INTERNAL_SYNC_TOKEN),
+  );
+
+  // 2. High-confidence single-strike threat blocking (NEVER blocks normal browsing/refreshes/NAT)
+  if (!isAuthorizedInternal) {
+    const threat = detectHighConfidenceThreat(url);
+    if (threat.blocked) {
+      const anonSource = await computeDailyAnonymousHash(request, env, "security");
+      ctx.waitUntil(
+        logSecurityBlock(env, {
+          ruleId: threat.ruleId || "high-confidence-threat",
+          confidence: "high",
+          action: "block",
+          path: url.pathname,
+          anonymizedSource: anonSource,
+          reasonSummary: threat.reason || "高置信度恶意请求",
+        }),
+      );
+      return withSecurityHeaders(
+        new Response(
+          `请求已拦截（规则：${threat.ruleId || "high-confidence-threat"}，时间：${new Date().toISOString()}）。如确属误判，请记录时间与规则编号并通过站点公开反馈页申诉解封。`,
+          {
+            status: 403,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "X-DTG-Block-Rule": threat.ruleId || "high-confidence-threat",
+            },
+          },
+        ),
+      );
+    }
+  }
+
+  // 3. Admin Zone (`/admin` & `/api/admin/*`) — isolated & strictly server-authenticated
+  if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname.startsWith("/api/admin/")) {
+    return handleAdminRoutes(request, env, url);
+  }
+
+  // 4. Controlled Publish Zone (`/api/publish/intel-feed`)
+  if (url.pathname === "/api/publish/intel-feed") {
+    return withSecurityHeaders(await handleControlledIntelPublish(request, env), { "Cache-Control": "no-store" });
+  }
+
+  // 5. Public Anonymous Telemetry Collector (`/api/t`) with strict Origin CORS
+  if (url.pathname === "/api/t") {
+    const cors = getPublicCorsHeaders(request);
+    if (request.method === "OPTIONS") {
+      return withSecurityHeaders(new Response(null, { status: 204 }), { ...cors, "Cache-Control": "no-store" });
+    }
+    return withSecurityHeaders(await handleTelemetryCollect(request, env), { ...cors, "Cache-Control": "no-store" });
+  }
+
+  // 6. Public Deal Short-Feedback API (`/api/deal-feedback`) with strict Origin CORS
+  if (url.pathname === "/api/deal-feedback") {
+    const cors = getPublicCorsHeaders(request);
+    if (request.method === "OPTIONS") {
+      return withSecurityHeaders(new Response(null, { status: 204 }), { ...cors, "Cache-Control": "no-store" });
+    }
+    return withSecurityHeaders(await handleDealFeedback(request, env), { ...cors, "Cache-Control": "no-store" });
+  }
+
+  // 7. Health endpoint
+  if (url.pathname === "/healthz") {
+    return withSecurityHeaders(Response.json({ ok: true, service: "dtg-admin-backend" }), { "Cache-Control": "no-store" });
+  }
+
+  return null;
+}
+
 const worker = {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
+    const handled = await handleBackendApiOrAdmin(request, env, ctx);
+    if (handled) return handled;
+
     const url = new URL(request.url);
 
-    // 1. Authorized internal sync / health check bypass (constant-time token check)
-    const syncHeader = request.headers.get("x-dtg-sync-token") || "";
-    const isAuthorizedInternal = Boolean(
-      env.INTERNAL_SYNC_TOKEN && syncHeader && timingSafeEqual(syncHeader, env.INTERNAL_SYNC_TOKEN),
-    );
-
-    // 2. High-confidence single-strike threat blocking (NEVER blocks normal browsing/refreshes/NAT)
-    if (!isAuthorizedInternal) {
-      const threat = detectHighConfidenceThreat(url);
-      if (threat.blocked) {
-        const anonSource = await computeDailyAnonymousHash(request, env, "security");
-        ctx.waitUntil(
-          logSecurityBlock(env, {
-            ruleId: threat.ruleId || "high-confidence-threat",
-            confidence: "high",
-            action: "block",
-            path: url.pathname,
-            anonymizedSource: anonSource,
-            reasonSummary: threat.reason || "高置信度恶意请求",
-          }),
-        );
-        return withSecurityHeaders(
-          new Response(
-            `请求已拦截（规则：${threat.ruleId || "high-confidence-threat"}，时间：${new Date().toISOString()}）。如确属误判，请记录时间与规则编号并通过站点公开反馈页申诉解封。`,
-            {
-              status: 403,
-              headers: {
-                "Content-Type": "text/plain; charset=utf-8",
-                "X-DTG-Block-Rule": threat.ruleId || "high-confidence-threat",
-              },
-            },
-          ),
-        );
-      }
-    }
-
-    // 3. Admin Zone (`/admin` & `/api/admin/*`) — isolated & strictly server-authenticated
-    if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname.startsWith("/api/admin/")) {
-      return handleAdminRoutes(request, env, url);
-    }
-
-    // 4. Controlled Publish Zone (`/api/publish/intel-feed`)
-    if (url.pathname === "/api/publish/intel-feed") {
-      return withSecurityHeaders(await handleControlledIntelPublish(request, env), { "Cache-Control": "no-store" });
-    }
-
-    // 5. Public Anonymous Telemetry Collector (`/api/t`)
-    if (url.pathname === "/api/t") {
-      return withSecurityHeaders(await handleTelemetryCollect(request, env), { "Cache-Control": "no-store" });
-    }
-
-    // 6. Public Deal Short-Feedback API (`/api/deal-feedback`)
-    if (url.pathname === "/api/deal-feedback") {
-      return withSecurityHeaders(await handleDealFeedback(request, env), { "Cache-Control": "no-store" });
-    }
-
-    // 7. Image optimization
+    // 8. Image optimization
     if (url.pathname === "/_vinext/image" && env.IMAGES) {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       const imgRes = await handleImageOptimization(
@@ -716,7 +760,7 @@ const worker = {
       return withSecurityHeaders(imgRes);
     }
 
-    // 8. Public site rendering via Vinext / Next.js App Router
+    // 9. Public site rendering via Vinext / Next.js App Router
     const appResponse = await handler.fetch(request);
     return withSecurityHeaders(appResponse);
   },

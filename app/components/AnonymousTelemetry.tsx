@@ -75,7 +75,7 @@ export default function AnonymousTelemetry() {
 
     const sessionId = getOrCreateTabSession();
     const isReturnEstimate = detectReturnEstimate();
-    const cleanPath = pathname.replace(/^\/digital-tools-guide/, "") || "/";
+    const cleanPath = pathname.replace(/^\/digital-tools-guide(?=\/|$)/, "") || "/";
 
     let referrerDomain = "direct";
     try {

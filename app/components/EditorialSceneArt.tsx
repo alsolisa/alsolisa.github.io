@@ -15,7 +15,7 @@ const renderedImages: Partial<Record<EditorialSceneKind, string>> = {
   resources: "/illustrations/resources-hero-v6.jpg",
 };
 
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const basePath = "";
 
 export function EditorialSceneArt({ kind, caption }: { kind: EditorialSceneKind; caption: string }) {
   const realImage = renderedImages[kind];

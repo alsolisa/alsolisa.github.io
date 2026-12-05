@@ -1,7 +1,7 @@
 import "../content-styles";
 import { PageIntro, PageShell, SectionHeading } from "../components/SiteChrome";
 
-export const metadata = { title: "更新记录", description: "数字工具指南的重要内容、功能、视觉、核验和发布更新记录。", alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/changelog/` } };
+export const metadata = { title: "更新记录", description: "数字工具指南的重要内容、功能、视觉、核验和发布更新记录。", alternates: { canonical: `${""}/changelog/` } };
 
 const updates = [
   { date: "2026-08-14", title: "V20 六张核心图改为实体证据工作台", items: ["网络路线、AI订阅、AI能力、常用应用、模型评测和官方下载六张主视觉全部重做：不再使用相同的深色边框、线框节点和通用图标，而是用真实材料、器具和操作关系解释每页要解决的问题。", "每张图只承担一个判断：路线如何分工、订阅归属怎样不同、AI接收哪些材料、应用如何改变媒体节奏、榜单为什么不能只看一个数字、下载如何从官方来源经过完整性检查再到不同设备。", "图片不内嵌文字、品牌标志、按钮或假界面；所有结论继续由页面里的 HTML 文本表达，图片只补充结构和情境，屏幕阅读器仍可通过替代文字理解。", "订阅主视觉经过五轮方向重做，应用主视觉在终审被退回后重新构图；整套图片完成彩色、灰阶、原尺寸、压缩后细节以及桌面与手机页面复核。", "六张 1536×1024 图片统一压缩为 WebP，总体积约 635KB；发布门禁会核对引用、尺寸、单图体积并阻止页面退回旧版图片。"] },

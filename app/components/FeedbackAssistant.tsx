@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-const issueUrl = "https://github.com/alsolisa/digital-tools-guide/issues/new";
+const issueUrl = "https://github.com/alsolisa/alsolisa.github.io/issues/new";
 const issueTypes = ["入口打不开", "大陆裸网实测", "价格或套餐变化", "付款方式变化", "下载按钮错误", "教程看不懂", "其他问题"];
 
 export default function FeedbackAssistant() {

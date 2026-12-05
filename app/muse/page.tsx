@@ -4,7 +4,7 @@ import { PageShell } from "../components/SiteChrome";
 export const metadata = {
   title: "Muse 助手与额度指南｜Meta Muse 实战案例、最新注册方案与 300 亿 Token 机制",
   description: "全面看懂 Meta Muse（Muse Wonder）云端 AI 智能体的真实玩法案例、2026 防锁区注册步骤，以及 48 小时 10 亿与 300 亿邀请码额度原理。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/muse/` },
+  alternates: { canonical: `${""}/muse/` },
 };
 
 const showcaseCases = [

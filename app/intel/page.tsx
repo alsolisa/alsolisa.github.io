@@ -5,7 +5,7 @@ import IntelFeedClient from "../components/IntelFeedClient";
 import { formatCnTime } from "../components/AccessBadge";
 
 const feed = intelFeedData as IntelFeedDocument;
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const basePath = "";
 
 export const metadata = {
   title: "今日情报｜羊毛优惠与 AI 前沿",

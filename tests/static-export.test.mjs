@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 const root = path.resolve("out");
-const basePath = "/digital-tools-guide";
+const basePath = "";
 
 async function exists(file) {
   try { await access(file); return true; } catch { return false; }
@@ -44,13 +44,13 @@ test("GitHub Pages 静态导出包含全部核心新版页面与公开 feed.json
   }
 });
 
-test("全部站内链接保留 GitHub Pages 子目录并指向真实导出文件", async () => {
+test("全部站内链接指向真实导出文件", async () => {
   for (const file of await htmlFiles()) {
     const html = await readFile(file, "utf8");
     const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/g)].map((match) => match[1]);
     for (const href of links) {
       if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("#")) continue;
-      assert.equal(href.startsWith(basePath), true, `${path.relative(root, file)} 存在未加子目录的链接：${href}`);
+      assert.equal(href.startsWith("/"), true, `${path.relative(root, file)} 存在异常相对链接：${href}`);
       assert.equal(await exists(exportedTarget(href)), true, `${href} 没有对应的静态页面或文件`);
     }
   }
@@ -77,7 +77,7 @@ test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", a
     }
 
     if (!["404.html", path.join("404", "index.html"), path.join("_not-found", "index.html")].includes(relative)) {
-      assert.match(html, /<link[^>]*\brel="canonical"[^>]*\bhref="https:\/\/alsolisa\.github\.io\/digital-tools-guide\//i, `${relative} 缺少规范网址`);
+      assert.match(html, /<link[^>]*\brel="canonical"[^>]*\bhref="https:\/\/alsolisa\.github\.io\//i, `${relative} 缺少规范网址`);
     }
   }
 });

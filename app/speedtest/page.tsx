@@ -6,7 +6,7 @@ import { EditorialSceneArt } from "../components/EditorialSceneArt";
 export const metadata = {
   title: "当前线路测速",
   description: "在网页内直接测试当前网络的下载速度、上传速度、延迟与抖动，支持自填节点备注并在本机浏览器保存历史对比。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/speedtest/` },
+  alternates: { canonical: `${""}/speedtest/` },
 };
 
 export default function SpeedtestPage() {

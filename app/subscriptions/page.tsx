@@ -8,7 +8,7 @@ import { PageShell } from "../components/SiteChrome";
 import GamsGoCatalogClient from "../components/GamsGoCatalogClient";
 
 const curatedOffers = gamsgoData as GamsGoCuratedOffer[];
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const basePath = "";
 const gamsgoPartnerUrl = "https://www.gamsgo.com/partner/BTzCM";
 
 const firstLoginSteps = [

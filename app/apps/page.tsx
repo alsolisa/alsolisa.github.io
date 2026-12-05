@@ -7,7 +7,7 @@ import { BrandIcon, BrandNotice, PageShell, VerificationChip } from "../componen
 export const metadata = {
   title: "常用海外应用教程｜YouTube、X 与 TikTok 正版下载与上手指南",
   description: "一眼看懂 YouTube、X 与 TikTok 的用途差异，提供正版官方下载入口、外区应用商店攻略、首次 10 分钟中文设置与账号防封检查。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/apps/` },
+  alternates: { canonical: `${""}/apps/` },
 };
 
 const whatWeProvide = [

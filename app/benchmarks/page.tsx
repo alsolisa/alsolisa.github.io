@@ -16,8 +16,8 @@ type LeaderboardSnapshot = {
 
 const artificialAnalysis = (autoSync as { artificialAnalysisLeaderboard?: LeaderboardSnapshot }).artificialAnalysisLeaderboard;
 const arenaMeta = (autoSync.benchmarks || []).find((item) => item.source === "Arena");
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
-const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
+const basePath = "";
+const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io" : "http://localhost:3000";
 
 export const metadata = {
   title: "AI 模型排行榜｜Artificial Analysis 与 Arena 实时对比",

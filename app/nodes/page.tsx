@@ -11,7 +11,7 @@ import { networkPlaybook } from "../../data/beginner-playbooks";
 
 const airports = airportsData as AirportProvider[];
 const platformClients = clientsData as PlatformClient[];
-const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const basePath = "";
 
 export const metadata = {
   title: "机场选择与四系统免费开源客户端",

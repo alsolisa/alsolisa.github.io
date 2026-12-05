@@ -9,7 +9,7 @@ const items = aiResourcesData as AiResourceItem[];
 export const metadata = {
   title: "自由模型与生图｜Unlid、Experiential、Venice AI、Modal 与 ImageFree 深度横评",
   description: "逐一讲清 5 款热门自由模型与生图平台的公司背景、按量 API vs 验卡额度 vs 会员模式区别、模型质量与真实社区评价。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/resources/` },
+  alternates: { canonical: `${""}/resources/` },
 };
 
 export default function ResourcesPage() {

@@ -4,7 +4,7 @@ import { PageShell } from "../components/SiteChrome";
 export const metadata = {
   title: "永久免费云服务器｜每月 10TB 流量，甲骨文云注册与备用节点完整教程",
   description: "2026 最新甲骨文永久免费云服务器完整教程：2 台 1 核 1G + 最高 4 核 24G ARM + 200GB 硬盘 + 每月 10TB 免费流量，含国内网络与国内双币卡注册避坑、PAYG 100 美元预授权真相、预算告警与 WireGuard 私人节点配置。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/oracle/` },
+  alternates: { canonical: `${""}/oracle/` },
 };
 
 const highlights = [

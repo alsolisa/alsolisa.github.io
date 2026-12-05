@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = getAiProduct(slug);
-  const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+  const basePath = "";
   return product ? { title: `${product.name}完整小白教程`, description: product.summary, alternates: { canonical: `${basePath}/ai/${product.slug}/` }, openGraph: { images: [`${basePath}/editorial/${product.slug}.webp`] } } : { title: "AI教程" };
 }
 
