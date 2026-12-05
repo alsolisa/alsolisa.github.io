@@ -95,35 +95,79 @@ function metricNumber(value) {
   return Number.isFinite(number) && number >= 0 ? number : null;
 }
 
+export function parseArtificialAnalysisMethodology(html) {
+  return html.match(/Intelligence Index v[0-9.]+/i)?.[0] || "Intelligence Index v5.0.2";
+}
+
 export function parseArtificialAnalysisLeaderboard(html) {
   const bodies = [...html.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/gi)].map((match) => match[1]);
-  const leaderboardBody = bodies.find((body) => body.includes("font-semibold border-l-4") && body.includes("text-center"));
+  const leaderboardBody = bodies.find((body) => body.includes("border-l-4") && body.includes("font-semibold"));
   if (!leaderboardBody) return [];
 
+  // Legacy v4.1 table structure (kept for backward compatibility)
+  if (leaderboardBody.includes("font-semibold border-l-4") && leaderboardBody.includes("text-center")) {
+    const legacyRows = [];
+    for (const rowMatch of leaderboardBody.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const row = rowMatch[1];
+      const modelMatch = row.match(/<div[^>]*class="[^"]*font-semibold\s+border-l-4[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+      const providerMatch = row.match(/<img[^>]*alt="([^"]+)"[^>]*>/i);
+      const metrics = [...row.matchAll(/<div[^>]*class="[^"]*text-center[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)].map((match) => decodeHtml(match[1]));
+      if (!modelMatch || !providerMatch || metrics.length < 6) continue;
+
+      const intelligence = metricNumber(metrics[1]);
+      const outputTokensPerSecond = metricNumber(metrics[3]);
+      const latencySeconds = metricNumber(metrics[4]);
+      const totalResponseSeconds = metricNumber(metrics[5]);
+      if (intelligence === null || intelligence > 100 || outputTokensPerSecond === null || latencySeconds === null || totalResponseSeconds === null) continue;
+
+      legacyRows.push({
+        rank: legacyRows.length + 1,
+        model: decodeHtml(modelMatch[1]),
+        company: decodeHtml(providerMatch[1]),
+        contextWindow: metrics[0],
+        intelligence,
+        priceUsdPerMillion: metricNumber(metrics[2]),
+        outputTokensPerSecond,
+        latencySeconds,
+        totalResponseSeconds,
+      });
+    }
+    if (legacyRows.length > 0) return legacyRows;
+  }
+
+  // Live v5.0+ table structure: Model | Intelligence Index | Cost per Task USD | Time per Task Minutes | First Answer Token (s) | Context Window
   const rows = [];
+  const seenModels = new Set();
   for (const rowMatch of leaderboardBody.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const row = rowMatch[1];
-    const modelMatch = row.match(/<div[^>]*class="[^"]*font-semibold\s+border-l-4[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+    const tds = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => decodeHtml(m[1]));
+    if (tds.length < 6) continue;
+
+    const model = tds[0];
+    const intelligence = metricNumber(tds[1]);
+    if (!model || seenModels.has(model) || intelligence === null || intelligence > 100) continue;
+
     const providerMatch = row.match(/<img[^>]*alt="([^"]+)"[^>]*>/i);
-    const metrics = [...row.matchAll(/<div[^>]*class="[^"]*text-center[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)].map((match) => decodeHtml(match[1]));
-    if (!modelMatch || !providerMatch || metrics.length < 6) continue;
+    const colorMatch = row.match(/border-left-color:\s*(#[0-9a-fA-F]{3,8})/i);
+    const costPerTaskUsd = metricNumber(tds[2]);
+    const timePerTaskMinutes = metricNumber(tds[3]);
+    const latencySeconds = metricNumber(tds[4]);
+    const contextWindow = tds[5] || "--";
 
-    const intelligence = metricNumber(metrics[1]);
-    const outputTokensPerSecond = metricNumber(metrics[3]);
-    const latencySeconds = metricNumber(metrics[4]);
-    const totalResponseSeconds = metricNumber(metrics[5]);
-    if (intelligence === null || intelligence > 100 || outputTokensPerSecond === null || latencySeconds === null || totalResponseSeconds === null) continue;
-
+    seenModels.add(model);
     rows.push({
       rank: rows.length + 1,
-      model: decodeHtml(modelMatch[1]),
-      company: decodeHtml(providerMatch[1]),
-      contextWindow: metrics[0],
+      model,
+      company: providerMatch ? decodeHtml(providerMatch[1]) : "Unknown",
+      color: colorMatch ? colorMatch[1] : "#059669",
+      contextWindow,
       intelligence,
-      priceUsdPerMillion: metricNumber(metrics[2]),
-      outputTokensPerSecond,
-      latencySeconds,
-      totalResponseSeconds,
+      costPerTaskUsd,
+      priceUsdPerMillion: costPerTaskUsd,
+      timePerTaskMinutes,
+      outputTokensPerSecond: timePerTaskMinutes ?? 0,
+      latencySeconds: latencySeconds ?? 0,
+      totalResponseSeconds: timePerTaskMinutes ? Math.round(timePerTaskMinutes * 60) : 0,
     });
   }
 
@@ -368,4 +412,53 @@ export async function mapWithConcurrency(items, limit, mapper) {
 
   await Promise.all(Array.from({ length: workerCount }, () => worker()));
   return results;
+}
+
+export function parseWestDataPlans(html) {
+  if (!html || typeof html !== "string") return [];
+  const clean = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const matches = [...clean.matchAll(/Pass\s+(Silver|Platinum|Diamond|Ultimate)\b([\s\S]*?)(?=立即订购|Pass\s+(?:Silver|Platinum|Diamond|Ultimate)\b|$)/gi)];
+  const plans = [];
+  const seen = new Set();
+  for (const match of matches) {
+    const tier = match[1];
+    const key = tier.toLowerCase();
+    if (seen.has(key)) continue;
+    const block = match[2] || "";
+    const monthlyMatch = block.match(/[￥¥]\s*([0-9]+(?:\.[0-9]+)?)\s*每月/);
+    if (!monthlyMatch) continue;
+    const monthly = Number(monthlyMatch[1]);
+    if (!Number.isFinite(monthly) || monthly <= 0) continue;
+
+    const halfYearMatch = block.match(/[￥¥]\s*([0-9]+(?:\.[0-9]+)?)\s*半年/);
+    const yearlyMatch = block.match(/[￥¥]\s*([0-9]+(?:\.[0-9]+)?)\s*每年/);
+    const trafficMatch = block.match(/每月\s*([0-9]+)\s*GiB\s*流量/i);
+    const speedMatch = block.match(/最高\s*([0-9]+)\s*Mbps/i);
+    const noRefund = /暂不支持退款/.test(block);
+
+    const limitParts = [];
+    if (speedMatch) limitParts.push(`最高 ${speedMatch[1]} Mbps`);
+    if (halfYearMatch) limitParts.push(`半年 ¥${Number(halfYearMatch[1])}`);
+    if (yearlyMatch) limitParts.push(`年付 ¥${Number(yearlyMatch[1])}`);
+    if (noRefund) limitParts.push("仅限个人使用，暂不支持退款");
+
+    seen.add(key);
+    plans.push({
+      name: `${tier} 月付`,
+      billingCycle: "月付",
+      totalPrice: monthly,
+      currency: "CNY",
+      monthlyEquivalent: monthly,
+      traffic: trafficMatch ? `${trafficMatch[1]} GiB / 月` : "见官网套餐说明",
+      limits: limitParts.join(" · ") || "以官网套餐说明为准",
+    });
+  }
+  return plans;
 }

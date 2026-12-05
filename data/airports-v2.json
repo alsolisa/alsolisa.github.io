@@ -1,0 +1,126 @@
+[
+  {
+    "id": "westdata",
+    "name": "西部数据",
+    "alias": "WestData",
+    "summary": "价格门槛相对低、支持月付的中转线路服务，适合预算有限或拿来做备用线路的新手。",
+    "bestFor": "低预算、月付试水、备用线路",
+    "supportedDevices": [
+      "Windows",
+      "Android",
+      "iPhone / iPad",
+      "Mac"
+    ],
+    "paymentMethods": "易支付（支付宝）、USDT-TRC20（以结算页为准）",
+    "clientTutorialUrl": null,
+    "caution": "此前购买页写明仅限个人使用、暂不支持退款；下单前请登录确认最新套餐与价格。",
+    "links": {
+      "officialUrl": "https://wd-gold.net/",
+      "pricingSourceUrl": "https://wd-gold.net/cart.php",
+      "affiliateUrl": "https://wd-gold.net/aff.php?aff=15433",
+      "affiliateEnabled": true,
+      "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+      "accessCondition": "mainland-direct",
+      "accessNote": "公开购买页通常可直接查看套餐；注册下单时按结算页提示完成即可。"
+    },
+    "pricingAudit": {
+      "sourceName": "WestData 官方公开购买页",
+      "sourceUrl": "https://wd-gold.net/cart.php",
+      "upstreamUpdatedAt": "2026-12-06",
+      "lastSyncedAt": "2026-12-05T20:10:09.597Z",
+      "lastSuccessfulAt": "2026-12-05T20:10:09.597Z",
+      "syncState": "ok"
+    },
+    "plans": [
+      {
+        "name": "Silver 月付",
+        "billingCycle": "月付",
+        "totalPrice": 20,
+        "currency": "CNY",
+        "monthlyEquivalent": 20,
+        "traffic": "200 GiB / 月",
+        "limits": "最高 500 Mbps · 半年 ¥110 · 年付 ¥200 · 仅限个人使用，暂不支持退款"
+      },
+      {
+        "name": "Platinum 月付",
+        "billingCycle": "月付",
+        "totalPrice": 40,
+        "currency": "CNY",
+        "monthlyEquivalent": 40,
+        "traffic": "400 GiB / 月",
+        "limits": "最高 500 Mbps · 半年 ¥220 · 年付 ¥400 · 仅限个人使用，暂不支持退款"
+      },
+      {
+        "name": "Diamond 月付",
+        "billingCycle": "月付",
+        "totalPrice": 60,
+        "currency": "CNY",
+        "monthlyEquivalent": 60,
+        "traffic": "600 GiB / 月",
+        "limits": "最高 1000 Mbps · 半年 ¥330 · 年付 ¥600 · 仅限个人使用，暂不支持退款"
+      },
+      {
+        "name": "Ultimate 月付",
+        "billingCycle": "月付",
+        "totalPrice": 80,
+        "currency": "CNY",
+        "monthlyEquivalent": 80,
+        "traffic": "800 GiB / 月",
+        "limits": "最高 2000 Mbps · 半年 ¥440 · 年付 ¥800 · 仅限个人使用，暂不支持退款"
+      }
+    ]
+  },
+  {
+    "id": "nexitally",
+    "name": "奶昔",
+    "alias": "Nexitally",
+    "summary": "定位偏高端、主打长期稳定体验的老牌服务，支持 31 天周期购买，官方文档与第三方客户端教程较全。",
+    "bestFor": "看重稳定与长期日常使用",
+    "supportedDevices": [
+      "Windows",
+      "Android",
+      "iPhone / iPad",
+      "Mac"
+    ],
+    "paymentMethods": "支付宝、账户余额（以结算页为准）",
+    "clientTutorialUrl": "https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin/",
+    "caution": "当前入口在大陆与部分海外网络下都可能受阻或需要登录，推广入口待网络恢复后补齐，目前直接提供官方入口。",
+    "links": {
+      "officialUrl": "https://nxonearth.com/Main.aspx",
+      "pricingSourceUrl": null,
+      "affiliateUrl": null,
+      "affiliateEnabled": false,
+      "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+      "accessCondition": "proxy-likely",
+      "accessNote": "官网启用了人机验证与登录门槛，且不同地区网络连通性不同，请以登录后页面实时套餐为准。"
+    },
+    "pricingAudit": {
+      "sourceName": "Nexitally 购买页历史人工记录",
+      "sourceUrl": "https://nxonearth.com/Main.aspx",
+      "upstreamUpdatedAt": "2026-07-12",
+      "lastSyncedAt": "2026-12-05T20:10:09.597Z",
+      "lastSuccessfulAt": "2026-07-12T00:00:00+08:00",
+      "syncState": "login-gated"
+    },
+    "plans": [
+      {
+        "name": "Air（31 天）",
+        "billingCycle": "31天",
+        "totalPrice": 74.55,
+        "currency": "CNY",
+        "monthlyEquivalent": 74.55,
+        "traffic": "200 GiB / 31 天",
+        "limits": "2 台设备，最高 2000 Mbps"
+      },
+      {
+        "name": "Smart Access（31 天）",
+        "billingCycle": "31天",
+        "totalPrice": 123.33,
+        "currency": "CNY",
+        "monthlyEquivalent": 123.33,
+        "traffic": "500 GiB / 31 天",
+        "limits": "2 台设备，最高 2000 Mbps"
+      }
+    ]
+  }
+]

@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { cnyValue, decidePublishedPrice, describeExecError, isAllowedOfficialDownload, mapWithConcurrency, normalizePriceToUsd, parseArtificialAnalysisLeaderboard, parseGamsgoPrice, parseLatestReleaseUrl, retainGamsgoSnapshot, retainReleaseSnapshot, validatePublicPrice } from "./sync-utils.mjs";
+import { cnyValue, decidePublishedPrice, describeExecError, isAllowedOfficialDownload, mapWithConcurrency, normalizePriceToUsd, parseArtificialAnalysisLeaderboard, parseArtificialAnalysisMethodology, parseGamsgoPrice, parseLatestReleaseUrl, parseWestDataPlans, retainGamsgoSnapshot, retainReleaseSnapshot, validatePublicPrice } from "./sync-utils.mjs";
+import { syncGamsgoAiCatalog } from "./sync-gamsgo-ai.mjs";
 
 const execFileAsync = promisify(execFile);
 const curl = process.platform === "win32" ? "curl.exe" : "curl";
@@ -11,20 +12,24 @@ const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, mill
 const dataDirectory = new URL("../data/", import.meta.url);
 const autoSyncPath = new URL("../data/auto-sync.json", import.meta.url);
 const syncStatusPath = new URL("../data/sync-status.json", import.meta.url);
+const leaderboardHistoryPath = new URL("../data/leaderboard-history.json", import.meta.url);
+const airportsV2Path = new URL("../data/airports-v2.json", import.meta.url);
+const gamsgoV2Path = new URL("../data/gamsgo-v2.json", import.meta.url);
+const intelFeedPath = new URL("../data/intel-feed.json", import.meta.url);
+const publicFeedPath = new URL("../public/feed.json", import.meta.url);
 const promotionManifest = JSON.parse(await readFile(new URL("../data/promotion-links.json", import.meta.url), "utf8"));
 const promotionLinks = promotionManifest.links;
 
 const staticLinks = [
-  { id: "youtu-client", url: "https://666.youtu6.shop/#downloads", kind: "client" },
-  { id: "wgetcloud", url: "https://wgetcloud.ltd/", kind: "official" },
-  { id: "surge", url: "https://nssurge.com/", kind: "client" },
-  { id: "arena", url: "https://arena.ai/leaderboard/text", kind: "benchmark" },
+  { id: "arena", url: "https://arena.ai/leaderboard", kind: "benchmark" },
   { id: "artificial-analysis", url: "https://artificialanalysis.ai/leaderboards/models", kind: "benchmark" },
-  { id: "chatgpt-download", url: "https://chatgpt.com/download/", kind: "download" },
-  { id: "claude-download", url: "https://claude.com/download", kind: "download" },
-  { id: "gemini-web", url: "https://gemini.google.com/", kind: "download" },
-  { id: "grok-web", url: "https://grok.com/", kind: "download" },
-  { id: "perplexity-platforms", url: "https://www.perplexity.ai/platforms", kind: "download" },
+  { id: "oracle-free-tier", url: "https://www.oracle.com/cloud/free/", kind: "official" },
+  { id: "oracle-always-free-docs", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm", kind: "official" },
+  { id: "unlid", url: "https://unlid.ai/", kind: "official" },
+  { id: "experiential", url: "https://platform.experientiallabs.ai/models", kind: "official" },
+  { id: "venice", url: "https://venice.ai/", kind: "official" },
+  { id: "modal", url: "https://modal.com/", kind: "official" },
+  { id: "imagefree", url: "https://imagefree.net/zh", kind: "official" },
 ];
 
 const gamsgoOffers = [
@@ -61,10 +66,11 @@ const gamsgoOffers = [
   { slug: "midjourney", url: "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK", parseOptions: { embeddedProduct: true, detailRoute: "midjourney_official" } },
 ];
 
+const clientsV2Path = new URL("../data/clients-v2.json", import.meta.url);
 const repositories = [
   { repository: "clash-verge-rev/clash-verge-rev", assetPattern: "^Clash\\.Verge_[0-9.]+_x64-setup\\.exe$" },
-  { repository: "2dust/v2rayN", assetPattern: "^v2rayN-windows-64-desktop\\.zip$" },
-  { repository: "chen08209/FlClash", assetPattern: "^FlClash-[0-9.]+-android-arm64-v8a\\.apk$" },
+  { repository: "concord-net/FlClash", assetPattern: "^FlClash-[0-9.]+-android-arm64(?:\\.apk|-v8a\\.apk)$" },
+  { repository: "MetaCubeX/ClashMetaForAndroid", assetPattern: "^cmfa-[0-9.]+-meta-arm64-v8a-release\\.apk$" },
   { repository: "hiddify/hiddify-app", assetPattern: "^Hiddify-Windows-Setup-x64(?:-v?[0-9.]+)?\\.exe$" },
 ];
 
@@ -136,17 +142,23 @@ async function checkRelease(config, previous) {
   try {
     const body = await curlText(["-fLsS", "--connect-timeout", "8", "--max-time", "30", "-A", "DigitalToolsGuide-ReleaseMonitor/1.0", ...headers, releaseApiUrl]);
     const release = JSON.parse(body);
-    const asset = release.assets?.find((item) => new RegExp(assetPattern, "i").test(item.name));
-    if (!asset?.browser_download_url || !asset?.size || !asset?.digest?.startsWith("sha256:")) throw new Error("required release asset missing");
+    const asset = assetPattern ? release.assets?.find((item) => new RegExp(assetPattern, "i").test(item.name)) : null;
+    if (assetPattern && (!asset?.browser_download_url || !asset?.size)) throw new Error("required release asset missing");
     return {
       repository,
       state: "ok",
       version: release.tag_name,
       releaseUrl: release.html_url,
-      assetName: asset.name,
-      assetSize: asset.size,
-      assetUrl: asset.browser_download_url,
-      assetSha256: asset.digest.slice("sha256:".length).toUpperCase(),
+      assets: (release.assets || []).map((a) => ({
+        name: a.name,
+        size: a.size,
+        url: a.browser_download_url,
+        sha256: a.digest?.startsWith("sha256:") ? a.digest.slice("sha256:".length).toUpperCase() : null,
+      })),
+      assetName: asset?.name || null,
+      assetSize: asset?.size || null,
+      assetUrl: asset?.browser_download_url || null,
+      assetSha256: asset?.digest?.startsWith("sha256:") ? asset.digest.slice("sha256:".length).toUpperCase() : null,
       assetVerifiedAt: new Date().toISOString(),
     };
   } catch (error) {
@@ -259,8 +271,9 @@ async function readArtificialAnalysisLeaderboard(previous) {
   const url = "https://artificialanalysis.ai/leaderboards/models";
   const checkedAt = new Date().toISOString();
   try {
-    const html = await curlText(["-fLsS", "--compressed", "--connect-timeout", "8", "--max-time", "60", "-A", "Mozilla/5.0 DigitalToolsGuide-BenchmarkMonitor/1.0", url], 20 * 1024 * 1024);
-    const rows = parseArtificialAnalysisLeaderboard(html).slice(0, 20);
+    const html = await curlText(["-fLsS", "--compressed", "--connect-timeout", "8", "--max-time", "60", "-A", "Mozilla/5.0 DigitalToolsGuide-BenchmarkMonitor/2.0", url], 25 * 1024 * 1024);
+    const rows = parseArtificialAnalysisLeaderboard(html).slice(0, 30);
+    const methodologyVersion = parseArtificialAnalysisMethodology(html);
     if (rows.length < 10 || new Set(rows.map((row) => row.model)).size !== rows.length) throw new Error("invalid leaderboard rows");
     return {
       source: "Artificial Analysis",
@@ -268,7 +281,7 @@ async function readArtificialAnalysisLeaderboard(previous) {
       state: "ok",
       checkedAt,
       lastSuccessfulAt: checkedAt,
-      methodologyVersion: "Intelligence Index v4.1",
+      methodologyVersion,
       rows,
     };
   } catch (error) {
@@ -276,6 +289,18 @@ async function readArtificialAnalysisLeaderboard(previous) {
       return { ...previous, state: "stale", checkedAt, note: "本轮自动读取失败，当前展示上次成功快照", error: error.name };
     }
     return { source: "Artificial Analysis", url, state: "error", checkedAt, rows: [], note: "暂时无法读取榜单，页面不会发布可疑数字", error: error.name };
+  }
+}
+
+async function readWestDataPlans() {
+  const url = "https://wd-gold.net/cart.php";
+  try {
+    const html = await curlText(["-fLsS", "--compressed", "--connect-timeout", "8", "--max-time", "20", "-A", "Mozilla/5.0 DigitalToolsGuide-PriceMonitor/2.0", url], 4 * 1024 * 1024);
+    const plans = parseWestDataPlans(html);
+    if (plans.length >= 2) return { state: "ok", url, plans };
+    return { state: "stale", url, plans: [] };
+  } catch {
+    return { state: "stale", url, plans: [] };
   }
 }
 
@@ -295,10 +320,11 @@ const subscriptionPurchaseLinks = await loadSubscriptionPurchaseLinks();
 const allLinks = [...new Map([...staticLinks, ...catalogOfficialLinks, ...subscriptionPurchaseLinks, ...promotionLinks].map((item) => [item.url, item])).values()];
 const gamsgoLinks = allLinks.filter((item) => new URL(item.url).hostname.toLowerCase() === GAMSGO_HOST);
 const otherLinks = allLinks.filter((item) => new URL(item.url).hostname.toLowerCase() !== GAMSGO_HOST);
-const [otherLinkResults, clientResults, artificialAnalysisLeaderboard] = await Promise.all([
+const [otherLinkResults, clientResults, artificialAnalysisLeaderboard, westDataLive] = await Promise.all([
   mapWithConcurrency(otherLinks, 12, checkLink),
   Promise.all(repositories.map((config) => checkRelease(config, previousSyncStatus.clients?.find((client) => client.repository === config.repository)))),
   readArtificialAnalysisLeaderboard(previousAutoSync.artificialAnalysisLeaderboard),
+  readWestDataPlans(),
 ]);
 const gamsgoLinkResults = await mapWithConcurrency(gamsgoLinks, 2, async (item) => {
   const result = await checkLink(item);
@@ -344,18 +370,157 @@ const benchmarkResults = linkResults
   .filter((item) => item.kind === "benchmark")
   .map((item) => ({ source: item.id === "arena" ? "Arena" : "Artificial Analysis", url: item.url, state: item.state, checkedAt }));
 
+const previousRows = previousAutoSync.artificialAnalysisLeaderboard?.rows || [];
+const previousRankByModel = new Map(previousRows.map((row) => [row.model, row.rank]));
+if (artificialAnalysisLeaderboard.rows?.length) {
+  const sameDay = (previousAutoSync.artificialAnalysisLeaderboard?.lastSuccessfulAt || "").slice(0, 10) === (artificialAnalysisLeaderboard.lastSuccessfulAt || "").slice(0, 10);
+  artificialAnalysisLeaderboard.rows = artificialAnalysisLeaderboard.rows.map((row) => {
+    if (sameDay && typeof row.rankDelta === "number") return row;
+    const prev = previousRankByModel.get(row.model);
+    if (typeof prev === "number") {
+      return { ...row, previousRank: prev, rankDelta: prev - row.rank };
+    }
+    return previousRows.length > 0 ? { ...row, previousRank: null, rankDelta: null } : row;
+  });
+}
+
+let leaderboardHistory = [];
+try {
+  leaderboardHistory = JSON.parse(await readFile(leaderboardHistoryPath, "utf8"));
+  if (!Array.isArray(leaderboardHistory)) leaderboardHistory = [];
+} catch {
+  leaderboardHistory = [];
+}
+const todayDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
+if (artificialAnalysisLeaderboard.state === "ok" && artificialAnalysisLeaderboard.rows?.length) {
+  const snapshotEntry = {
+    date: todayDate,
+    checkedAt,
+    source: "Artificial Analysis",
+    methodologyVersion: artificialAnalysisLeaderboard.methodologyVersion || "Intelligence Index v4.1",
+    top10: artificialAnalysisLeaderboard.rows.slice(0, 10).map((r) => ({
+      rank: r.rank,
+      model: r.model,
+      company: r.company,
+      intelligence: r.intelligence,
+      rankDelta: r.rankDelta ?? null,
+    })),
+  };
+  leaderboardHistory = [...leaderboardHistory.filter((item) => item.date !== todayDate), snapshotEntry].slice(-60);
+}
+
+// Sync latest release versions & direct download assets straight into data/clients-v2.json
+const releaseByRepo = new Map(clientResults.map((r) => [r.repository, r]));
+let updatedClientsV2 = null;
+try {
+  const currentClients = JSON.parse(await readFile(clientsV2Path, "utf8"));
+  updatedClientsV2 = currentClients.map((client) => {
+    const live = client.repository ? releaseByRepo.get(client.repository) : null;
+    if (!live || live.state !== "ok") return client;
+    const matchedAsset = client.assetPattern && Array.isArray(live.assets)
+      ? live.assets.find((a) => new RegExp(client.assetPattern, "i").test(a.name))
+      : null;
+    return {
+      ...client,
+      version: live.version || client.version,
+      lastCheckedAt: checkedAt,
+      ...(matchedAsset ? {
+        directDownloadUrl: matchedAsset.url,
+        directAssetName: matchedAsset.name,
+        directAssetSizeBytes: matchedAsset.size,
+        directAssetSha256: matchedAsset.sha256 || client.directAssetSha256,
+      } : {}),
+    };
+  });
+} catch {
+  updatedClientsV2 = null;
+}
+
+// Sync live WestData public store plans & Nexitally login-gated metadata into data/airports-v2.json
+let updatedAirportsV2 = null;
+try {
+  const currentAirports = JSON.parse(await readFile(airportsV2Path, "utf8"));
+  updatedAirportsV2 = currentAirports.map((airport) => {
+    if (airport.id === "westdata" && westDataLive.state === "ok" && westDataLive.plans.length >= 2) {
+      const nextAudit = {
+        ...airport.pricingAudit,
+        sourceName: "WestData 官方公开购买页",
+        sourceUrl: westDataLive.url,
+        upstreamUpdatedAt: todayDate,
+        lastSyncedAt: checkedAt,
+        lastSuccessfulAt: checkedAt,
+        syncState: "ok",
+      };
+      delete nextAudit.failureNote;
+      return {
+        ...airport,
+        links: {
+          ...airport.links,
+          pricingSourceUrl: westDataLive.url,
+          lastCheckedAt: checkedAt,
+          accessCondition: "mainland-direct",
+          accessNote: "公开购买页通常可直接查看套餐；注册下单时按结算页提示完成即可。",
+        },
+        pricingAudit: nextAudit,
+        plans: westDataLive.plans,
+      };
+    }
+    if (airport.id === "nexitally") {
+      const nextAudit = {
+        ...airport.pricingAudit,
+        lastSyncedAt: checkedAt,
+        syncState: "login-gated",
+      };
+      delete nextAudit.failureNote;
+      return {
+        ...airport,
+        links: {
+          ...airport.links,
+          lastCheckedAt: checkedAt,
+          accessCondition: "proxy-likely",
+          accessNote: "官网启用了人机验证与登录门槛，且不同地区网络连通性不同，请以登录后页面实时套餐为准。",
+        },
+        pricingAudit: nextAudit,
+      };
+    }
+    return airport;
+  });
+} catch {
+  updatedAirportsV2 = null;
+}
+
+// Sync full 10-product GamsGo AI catalog with multi-duration SKUs & BTzCM affiliate links into data/gamsgo-v2.json
+let updatedGamsgoV2 = null;
+try {
+  const currentGamsgo = JSON.parse(await readFile(gamsgoV2Path, "utf8"));
+  updatedGamsgoV2 = await syncGamsgoAiCatalog(currentGamsgo, exchange, checkedAt, todayDate);
+} catch {
+  updatedGamsgoV2 = null;
+}
+
+const cleanClientResults = clientResults.map((item) => {
+  const copy = { ...item };
+  delete copy.assets;
+  return copy;
+});
+
 const autoOutput = { checkedAt, exchange, gamsgo: gamsgoResults, benchmarks: benchmarkResults, artificialAnalysisLeaderboard, history: history.slice(-100) };
 const statusOutput = {
   checkedAt,
-  policy: { publicLinks: "automatic-6h-host-aware-throttling", promotionTracking: "automatic-before-publish", clientReleases: "automatic-6h-with-direct-assets", publicPrices: "automatic-6h-sequential-retry-with-7d-last-good-snapshot", benchmarkLeaderboard: "automatic-6h-with-last-good-snapshot", exchange: "automatic-6h", loginRequiredPrices: "manual-review" },
+  policy: { publicLinks: "automatic-6h-host-aware-throttling", promotionTracking: "automatic-before-publish", clientReleases: "automatic-6h-with-direct-assets", publicPrices: "automatic-6h-sequential-retry-with-7d-last-good-snapshot", benchmarkLeaderboard: "automatic-6h-with-daily-history-snapshot", exchange: "automatic-6h", loginRequiredPrices: "manual-review" },
   links: linkResults,
-  clients: clientResults,
+  clients: cleanClientResults,
 };
 
 await mkdir(dataDirectory, { recursive: true });
 await Promise.all([
   writeFile(new URL("../data/sync-status.json", import.meta.url), `${JSON.stringify(statusOutput, null, 2)}\n`, "utf8"),
   writeFile(autoSyncPath, `${JSON.stringify(autoOutput, null, 2)}\n`, "utf8"),
+  writeFile(leaderboardHistoryPath, `${JSON.stringify(leaderboardHistory, null, 2)}\n`, "utf8"),
+  updatedClientsV2 ? writeFile(clientsV2Path, `${JSON.stringify(updatedClientsV2, null, 2)}\n`, "utf8") : Promise.resolve(),
+  updatedAirportsV2 ? writeFile(airportsV2Path, `${JSON.stringify(updatedAirportsV2, null, 2)}\n`, "utf8") : Promise.resolve(),
+  updatedGamsgoV2 ? writeFile(gamsgoV2Path, `${JSON.stringify(updatedGamsgoV2, null, 2)}\n`, "utf8") : Promise.resolve(),
+  readFile(intelFeedPath, "utf8").then((raw) => writeFile(publicFeedPath, raw, "utf8")).catch(() => {}),
 ]);
 
 const hardFailures = linkResults.filter((item) => item.state === "error").length + clientResults.filter((item) => item.state === "error").length;

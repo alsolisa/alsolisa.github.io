@@ -1,207 +1,172 @@
-import "../content-styles";
 import autoSync from "../../data/auto-sync.json";
-import { PageIntro, PageShell, QuickSummary, SectionHeading } from "../components/SiteChrome";
+import { PageShell } from "../components/SiteChrome";
 import StructuredData from "../components/StructuredData";
-
-type LeaderboardRow = {
-  rank: number;
-  model: string;
-  company: string;
-  contextWindow: string;
-  intelligence: number;
-  priceUsdPerMillion: number | null;
-  outputTokensPerSecond: number;
-  latencySeconds: number;
-  totalResponseSeconds: number;
-};
+import { AaLeaderboardChart, DualLeaderboardPanels, type AaRow } from "../components/DualLeaderboardView";
+import type { SyncState } from "../../data/upgrade-contracts";
 
 type LeaderboardSnapshot = {
   source: string;
   url: string;
-  state: "ok" | "stale" | "error";
+  state: SyncState;
   checkedAt: string;
   lastSuccessfulAt?: string;
   methodologyVersion?: string;
-  rows: LeaderboardRow[];
+  rows: AaRow[];
 };
 
 const artificialAnalysis = (autoSync as { artificialAnalysisLeaderboard?: LeaderboardSnapshot }).artificialAnalysisLeaderboard;
-const leaderboardRows = artificialAnalysis?.rows?.slice(0, 10) || [];
-const representativeRows = (artificialAnalysis?.rows || []).reduce<LeaderboardRow[]>((selected, row) => {
-  if (!selected.some((item) => item.company === row.company)) selected.push(row);
-  return selected;
-}, []).slice(0, 7);
-
-function formatTime(value?: string) {
-  if (!value) return "暂无成功快照";
-  return new Intl.DateTimeFormat("zh-CN", {
-    timeZone: "Asia/Shanghai",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(new Date(value));
-}
-
-function plainLanguageSignals(row: LeaderboardRow) {
-  const signals = [];
-  if (row.intelligence >= 56) signals.push("能力第一梯队");
-  if (row.outputTokensPerSecond >= 100) signals.push("输出很快");
-  if (row.latencySeconds <= 5) signals.push("开始回答快");
-  if (row.priceUsdPerMillion !== null && row.priceUsdPerMillion <= 2.5) signals.push("API成本较低");
-  return signals.length ? signals.slice(0, 3) : ["表现较均衡"];
-}
-
-function representativeLabel(row: LeaderboardRow) {
-  if (row.intelligence >= 56) return "综合能力领先";
-  if (row.intelligence >= 52) return "主流高水平";
-  return "效率型主流";
-}
+const arenaMeta = (autoSync.benchmarks || []).find((item) => item.source === "Arena");
+const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
 
 export const metadata = {
-  title: "AI模型榜单怎么读",
-  description: "分清Arena真人偏好与Artificial Analysis的能力、速度、延迟和API成本；保留原榜顺序，并自动更新最近可信快照。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/benchmarks/` },
+  title: "AI 模型排行榜｜Artificial Analysis 与 Arena 实时对比",
+  description: "首屏直接查看每 6 小时自动同步重绘的 Artificial Analysis 30 模型彩色柱状图，并讲清 AA 榜与 Arena 盲测榜的区别、优势与选择指南。",
+  alternates: { canonical: `${basePath}/benchmarks/` },
 };
 
 export default function BenchmarksPage() {
-  const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
-  const snapshotTime = artificialAnalysis?.lastSuccessfulAt || artificialAnalysis?.checkedAt;
-  const snapshotState = artificialAnalysis?.state === "ok"
-    ? "自动同步正常"
-    : artificialAnalysis?.state === "stale"
-      ? "本轮读取失败，显示上次成功快照"
-      : "暂时无法核验榜单";
+  const aaRows = artificialAnalysis?.rows || [];
+  const aaState: SyncState = artificialAnalysis?.state || "pending";
+  const snapshotTime = artificialAnalysis?.lastSuccessfulAt || artificialAnalysis?.checkedAt || null;
+  const aaMethod = artificialAnalysis?.methodologyVersion || "Intelligence Index v5.0.2";
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "主流AI模型评测解读与Artificial Analysis榜单快照",
-    description: "Arena真人偏好评测与Artificial Analysis公开能力、速度、延迟和API成本指标的分开展示。",
+    name: "AI 模型排行榜中文观察窗",
+    description: "Artificial Analysis 与 Arena 两大公开 AI 排行榜的实时柱状图、区别解读与明细对比。",
     url: `${publicSiteUrl}/benchmarks/`,
     dateModified: snapshotTime || autoSync.checkedAt,
-    isBasedOn: ["https://arena.ai/leaderboard/text", "https://artificialanalysis.ai/leaderboards/models", "https://artificialanalysis.ai/methodology/intelligence-benchmarking"],
+    isBasedOn: ["https://arena.ai/leaderboard", "https://artificialanalysis.ai/leaderboards/models"],
   };
 
   return (
     <PageShell>
       <StructuredData data={structuredData} />
-      <PageIntro
-        eyebrow="项目 03 · 模型评测"
-        title="两个榜单，其实在回答不同的问题"
-        lead="想知道真人更喜欢哪份回答，看 Arena；想比较能力、输出速度、等待和API成本，看 Artificial Analysis。两边测的不是一回事，名次也不能直接相加。"
-        artwork={{ src: "/illustrations/model-benchmarks-v4.webp", alt: "左侧两份同样匿名的回答等待盲选，右侧四件独立量具分别测量能力、速度、首字等待和成本", caption: "真人偏好与统一测试，回答的是两个问题" }}
-      />
-      <QuickSummary title="第一次看榜单，先记住四件事" points={["Arena回答“人更喜欢哪份回答”，不是严格的事实准确率考试", "Artificial Analysis把能力、速度、延迟和API成本分开测，不能只看一个数字", "榜单里的API价格是开发者调用模型的成本，不是ChatGPT、Claude等会员月费", "同一品牌会出现多个型号和推理档位；名次对应具体型号，不代表整个品牌永久排名"]} />
+      <div className="a3-wrap">
+        {/* Hero: Punchy Title Strip + Live Auto-Tracked 30-Model AA Chart Immediately Above the Fold */}
+        <section style={{ padding: "26px 0 8px", display: "grid", gap: 20 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "14px 24px" }}>
+            <div style={{ maxWidth: "66ch" }}>
+              <span className="a3-kicker">
+                <span className="a3-kicker-dot" aria-hidden="true" />
+                AI 排行榜 · 每 6 小时自动追踪
+              </span>
+              <h1 className="a3-h1" style={{ margin: "12px 0 8px", fontSize: "clamp(28px, 3.8vw, 44px)" }}>
+                AI 大模型排行榜，<em>直接看最新实力。</em>
+              </h1>
+              <p className="a3-lead" style={{ margin: 0, maxWidth: "62ch" }}>
+                进页先看每 6 小时自动同步的 30 款主力模型智力排行；下方紧接着讲清 <strong>Artificial Analysis</strong> 和 <strong>Arena</strong> 两个榜的区别，帮你挑对该查哪一个。
+              </p>
+            </div>
 
-      <section className="content-section benchmark-methods">
-        <SectionHeading index="01" title="先分清：两个网站分别测什么" lead="最简单的记法是：Arena更接近“真人试吃投票”，Artificial Analysis更接近“实验室分项检测”。两者不合并成本站自制总分。" />
-        <div className="benchmark-method-grid">
-          <article className="benchmark-method-card arena-method">
-            <span>真人盲测 · 回答偏好</span>
-            <h2>Arena</h2>
-            <p className="benchmark-question">它回答：面对同一道题，真实用户更喜欢哪一个回答？</p>
-            <p>系统匿名展示两个模型的回答，投票者在不知道模型名称的情况下选出更喜欢的一份，再用大量两两对比计算排名。Text / Overall 综合了数学、编程、创意写作和开放问答等真实提示词。</p>
-            <dl className="benchmark-facts">
-              <div><dt>榜单内容</dt><dd>总榜，以及写作、编程、数学、指令遵循、多轮对话、困难提示词等分类榜</dd></div>
-              <div><dt>重点看法</dt><dd>同时看名次、分数后的“±”不确定范围，以及是否标记 Preliminary</dd></div>
-              <div><dt>不能证明</dt><dd>不能单独证明事实一定正确，也不是专门针对中文或你的个人任务</dd></div>
-            </dl>
-            <a href="https://arena.ai/leaderboard/text" target="_blank" rel="noopener noreferrer">打开 Arena Text 原榜单 ↗</a>
-          </article>
-          <article className="benchmark-method-card analysis-method">
-            <span>统一测试 · 能力与效率</span>
-            <h2>Artificial Analysis</h2>
-            <p className="benchmark-question">它回答：在统一测试和API环境下，模型能力、速度、延迟与成本分别怎样？</p>
-            <p>它用 Intelligence Index 汇总标准化能力测试，同时把输出速度、首段响应延迟、完整响应时间、上下文长度和API价格独立列出。这样能看见“更强”是否伴随“更慢”或“更贵”。</p>
-            <dl className="benchmark-facts">
-              <div><dt>能力测试</dt><dd>当前 v4.1 由九项测试组成，涵盖智能体、编程、科学推理和通用能力</dd></div>
-              <div><dt>效率测试</dt><dd>输出速度、开始回答前的等待、完整响应时间和每百万token的API成本</dd></div>
-              <div><dt>不能证明</dt><dd>英文纯文本测试不等于中文、多模态或会员App的实际体验</dd></div>
-            </dl>
-            <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">打开 Artificial Analysis 原榜单 ↗</a>
-          </article>
-        </div>
-        <div className="benchmark-difference" aria-label="两套评测如何选择">
-          <strong>普通人怎么用：</strong>
-          <span>想看回答读起来是否更好、更符合人类偏好 → 先看 Arena</span>
-          <span>想比较能力、速度、等待和API成本 → 先看 Artificial Analysis</span>
-          <span>准备长期付费 → 最后仍要用自己的真实任务试一次</span>
-        </div>
-      </section>
+            <div className="a3-actions" style={{ marginTop: 0 }}>
+              <a className="a3-btn a3-btn-ghost a3-btn-sm" href="#how-to-choose">先看两榜区别 ↓</a>
+              <a className="a3-btn a3-btn-ghost a3-btn-sm" href="#board-details">看明细对比 ↓</a>
+              <a className="a3-btn a3-btn-primary a3-btn-sm" href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">Arena 盲测原榜 ↗</a>
+            </div>
+          </div>
 
-      <section className="content-section soft-section benchmark-metrics">
-        <SectionHeading index="02" title="Artificial Analysis 榜单里的六个指标，普通人这样看" lead="不要只追第一名。能力更高、启动更快、输出更快和成本更低，往往不是同一个模型。" />
-        <div className="benchmark-metric-grid">
-          <article><span>01 · 越高越好</span><h2>能力指数</h2><p>综合推理、知识、数学和编程等标准测试。适合判断文本模型的总体能力层级，但不代表所有任务都更好。</p></article>
-          <article><span>02 · 不是会员费</span><h2>API成本</h2><p>开发者调用模型时，每百万输入与输出token的混合参考价。普通用户购买App会员时，不按这个数字付款。</p></article>
-          <article><span>03 · 越高越快</span><h2>输出速度</h2><p>模型开始回答后，每秒生成多少token。数值高说明文字吐得快，但不代表开始回答也快。</p></article>
-          <article><span>04 · 越低越快</span><h2>首段延迟</h2><p>提交问题到看到第一段内容前的等待时间。它决定“多久开始有反应”，与完整任务耗时不同。</p></article>
-          <article><span>05 · 越低越快</span><h2>完整响应</h2><p>从提交问题到完成整段测试回答的总时间。推理更深入的档位可能能力高，但整体等待更久。</p></article>
-          <article><span>06 · 容量不是质量</span><h2>上下文长度</h2><p>一次最多可处理的文字、代码或文件容量。窗口更大适合长资料，但不保证对全部内容理解得更准确。</p></article>
-        </div>
-        <p className="benchmark-methodology-note"><strong>能力指数当前权重：</strong>智能体 34%、编程 24%、科学推理 24%、通用能力 18%。这是 Artificial Analysis 的英文纯文本评测方法，不是本站自制评分。<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener noreferrer">查看官方方法说明 ↗</a></p>
-      </section>
+          <AaLeaderboardChart
+            aaRows={aaRows}
+            aaState={aaState}
+            aaUpdatedAt={snapshotTime}
+            aaMethod={aaMethod}
+          />
+        </section>
 
-      <section className="content-section benchmark-live" id="snapshot">
-        <SectionHeading index="03" title="先看每家公司的一个代表模型" lead="同一家公司常有多个模型和推理档位。这里按原榜单顺序，每家公司只保留当前能力指数最高的一项，让普通人先认清主流阵营；下面仍完整保留原榜单前十。" />
-        <div className={`benchmark-live-status ${artificialAnalysis?.state || "error"}`}>
-          <div><span>{snapshotState}</span><strong>最近成功读取：{formatTime(snapshotTime)}</strong></div>
-          <p>每 6 小时自动检查；读取失败时保留上次成功快照，不沿用无法验证的新数字。</p>
-          <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">核对原榜单 ↗</a>
-        </div>
+        {/* Section 01: Clear Plain-Chinese Comparison of Both Leaderboards */}
+        <section className="a3-section" id="how-to-choose">
+          <div className="a3-section-head">
+            <div>
+              <span className="a3-kicker">01 / 先分清两家榜的特点与优势</span>
+              <h2>两个榜有什么区别？我该看哪一个？</h2>
+            </div>
+            <p>一句话记住：看硬实力、写代码、推理深度和省不省钱查左边的 AA 榜；看日常聊天顺不顺手、写作像不像真人查右边的 Arena 榜。</p>
+          </div>
 
-        {representativeRows.length ? (
-          <div className="benchmark-representative-grid" aria-label="每家公司当前代表模型">
-            {representativeRows.map((row) => (
-              <article key={`${row.company}-${row.model}`}>
-                <div><span>原榜第 {row.rank} 名</span><strong>{representativeLabel(row)}</strong></div>
-                <small>{row.company}</small>
-                <h2>{row.model}</h2>
-                <div className="benchmark-scoreline">
-                  <span>综合能力指数</span>
-                  <meter min="0" max="70" value={row.intelligence} aria-label={`${row.model}综合能力指数 ${row.intelligence}`} />
-                  <strong>{row.intelligence}</strong>
+          <div className="a3-grid-2">
+            <article className="a3-card" style={{ padding: 24, display: "grid", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                <span className="a3-pill a3-pill-ok">实验室统一考题 + 实测效率</span>
+                <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "var(--accent)" }}>
+                  打开官网 ↗
+                </a>
+              </div>
+              <h3 style={{ margin: 0, fontSize: 23, fontWeight: 850 }}>Artificial Analysis（简称 AA 榜）</h3>
+              <dl style={{ margin: 0, display: "grid", gap: 10, fontSize: 14, lineHeight: 1.68 }}>
+                <div style={{ padding: "11px 13px", borderRadius: 12, background: "var(--bg-subtle)" }}>
+                  <dt style={{ fontSize: 12, fontWeight: 750, color: "var(--ink-3)", marginBottom: 3 }}>它到底测什么？</dt>
+                  <dd style={{ margin: 0 }}>拿统一一套 9 项高难度客观考题（涵盖复杂编程、终端实操、科学推理、前沿难题与智能体任务）给每个模型打“智力指数”，同时独立测<strong>单任务成本、耗时、首字等待和上下文长度</strong>。</dd>
                 </div>
-                <dl>
-                  <div><dt>上下文</dt><dd>{row.contextWindow}</dd></div>
-                  <div><dt>输出速度</dt><dd>{row.outputTokensPerSecond} token/秒</dd></div>
-                  <div><dt>首段延迟</dt><dd>{row.latencySeconds.toFixed(2)} 秒</dd></div>
-                  <div><dt>API成本</dt><dd>{row.priceUsdPerMillion === null ? "未提供" : `$${row.priceUsdPerMillion.toFixed(2)}/百万token`}</dd></div>
-                </dl>
-                <div className="benchmark-signal-list">{plainLanguageSignals(row).map((signal) => <span key={signal}>{signal}</span>)}</div>
-              </article>
-            ))}
-          </div>
-        ) : <p className="benchmark-empty">当前没有可用快照，因此暂不生成代表模型视图。</p>}
+                <div><strong style={{ color: "var(--ink)" }}>最大优势：</strong><span style={{ color: "var(--ink-2)" }}>客观可复现、分项清清楚楚，而且把同一模型的不同思考档位（如 High / Max）拆开算，一眼就能看出“更强”是不是以“更慢或更贵”换来的。</span></div>
+                <div><strong style={{ color: "var(--ink)" }}>需要注意：</strong><span style={{ color: "var(--ink-2)" }}>考题偏理科与硬核任务，分数高不代表聊天语气一定合你胃口；里面的美元成本是 API 调用成本，不是网页会员月费。</span></div>
+                <div style={{ padding: "10px 12px", borderRadius: 10, background: "var(--accent-soft)", color: "var(--accent)", fontWeight: 700, fontSize: 13.5 }}>
+                  最适合看的人：程序员写代码、做科研/复杂推理、选高性价比 API 的开发者。
+                </div>
+              </dl>
+            </article>
 
-        <div className="benchmark-raw-heading"><div><span>保留原始名次</span><h2>Artificial Analysis 当前综合能力前十</h2></div><p>同一家公司可能重复出现，因为型号和推理档位不同。这里不合并、不重排，也不把API价格解释成会员月费。</p></div>
-        <p className="benchmark-swipe-hint">手机查看：在表格内左右滑动，可以看到成本、速度、延迟和普通人读法。</p>
-
-        {leaderboardRows.length ? (
-          <div className="benchmark-ranking-wrap">
-            <table className="benchmark-ranking-table" aria-label="Artificial Analysis 综合能力前十模型">
-              <thead><tr><th>名次</th><th>具体模型</th><th>能力指数</th><th>上下文</th><th>API成本<br /><small>美元/百万token</small></th><th>输出速度<br /><small>token/秒</small></th><th>首段延迟<br /><small>秒</small></th><th>普通人读法</th></tr></thead>
-              <tbody>
-                {leaderboardRows.map((row) => (
-                  <tr key={`${row.rank}-${row.model}`}>
-                    <td><strong className="benchmark-rank">{String(row.rank).padStart(2, "0")}</strong></td>
-                    <td><strong className="benchmark-model">{row.model}</strong><small>{row.company}</small></td>
-                    <td><strong>{row.intelligence}</strong></td>
-                    <td>{row.contextWindow}</td>
-                    <td>{row.priceUsdPerMillion === null ? "未提供" : `$${row.priceUsdPerMillion.toFixed(2)}`}</td>
-                    <td>{row.outputTokensPerSecond}</td>
-                    <td>{row.latencySeconds.toFixed(2)}</td>
-                    <td><div className="benchmark-signal-list">{plainLanguageSignals(row).map((signal) => <span key={signal}>{signal}</span>)}</div></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <article className="a3-card" style={{ padding: 24, display: "grid", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                <span className="a3-pill a3-pill-info">全球真实用户匿名盲测</span>
+                <a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "var(--sky)" }}>
+                  打开官网 ↗
+                </a>
+              </div>
+              <h3 style={{ margin: 0, fontSize: 23, fontWeight: 850 }}>Arena（大模型竞技场）</h3>
+              <dl style={{ margin: 0, display: "grid", gap: 10, fontSize: 14, lineHeight: 1.68 }}>
+                <div style={{ padding: "11px 13px", borderRadius: 12, background: "var(--bg-subtle)" }}>
+                  <dt style={{ fontSize: 12, fontWeight: 750, color: "var(--ink-3)", marginBottom: 3 }}>它到底测什么？</dt>
+                  <dd style={{ margin: 0 }}>把两个模型的名字全部藏起来，由真实用户提问后对比两份回答，投票选出“哪一份更好看、更实用”，靠海量两两对战算出 Elo 排名。</dd>
+                </div>
+                <div><strong style={{ color: "var(--ink)" }}>最大优势：</strong><span style={{ color: "var(--ink-2)" }}>最贴近普通人真实日常使用手感，能直接反映文风自然度、排版清爽度、创意写作以及听不听得懂人话，很难靠背题库刷榜。</span></div>
+                <div><strong style={{ color: "var(--ink)" }}>需要注意：</strong><span style={{ color: "var(--ink-2)" }}>投票带主观偏好，排版漂亮、语气讨喜的回答有时会占便宜，不能单靠它保证事实百分百严谨。</span></div>
+                <div style={{ padding: "10px 12px", borderRadius: 10, background: "var(--sky-soft)", color: "var(--sky)", fontWeight: 700, fontSize: 13.5 }}>
+                  最适合看的人：日常问答、写文案、做创意、挑一款聊起来最顺手的网页会员。
+                </div>
+              </dl>
+            </article>
           </div>
-        ) : <p className="benchmark-empty">榜单当前无法核验，因此暂不展示具体数字。请通过上方原榜单入口查看最新结果。</p>}
-        <p className="benchmark-caveat">“能力第一梯队、输出很快、开始回答快、API成本较低”只是帮助新手阅读当前数据的阈值标签，不是本站重新计算的总分。实际会员产品还会受到套餐、地区、联网、工具权限和平台负载影响。</p>
-      </section>
+
+          {/* 3-Scenario Instant Decision Bar */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 16 }}>
+            <div className="a3-callout safe">
+              <strong>场景 1：写代码、解难题、读长论文</strong>
+              <p>优先看上方 <strong>Artificial Analysis 智力指数</strong> 前几名，重点盯住高思考档位与大上下文型号。</p>
+            </div>
+            <div className="a3-callout">
+              <strong>场景 2：日常聊天、润色文案、拿主意</strong>
+              <p>优先点进 <strong>Arena 盲测榜</strong> 看 Text 总榜，再挑 2 款免费版拿自己的真实问题试两轮。</p>
+            </div>
+            <div className="a3-callout warn">
+              <strong>场景 3：自己写脚本或接第三方客户端调 API</strong>
+              <p>在上方 <strong>AA 柱状图</strong> 里点选柱子对比「智力分 + 单任务成本 + 首字等待」，性价比一眼明了。</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 02: Side-by-Side Dual Board Detail Cards */}
+        <section className="a3-section" id="board-details">
+          <div className="a3-section-head">
+            <div>
+              <span className="a3-kicker">02 / 两家榜单明细对照</span>
+              <h2>实时明细展开对比，绝不把两家榜混分</h2>
+            </div>
+            <p>定时程序每 6 小时同步一次原站数据并按天保存历史快照，默认先看 Top 5，随时一键展开前 20 名。</p>
+          </div>
+
+          <DualLeaderboardPanels
+            aaRows={aaRows}
+            aaState={aaState}
+            aaMethod={aaMethod}
+            arenaRows={[]}
+            arenaState="pending"
+            arenaUpdatedAt={arenaMeta?.checkedAt || null}
+          />
+        </section>
+      </div>
     </PageShell>
   );
 }

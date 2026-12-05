@@ -2,92 +2,58 @@
   "links": [
     {
       "id": "westdata",
-      "label": "WestData 推广入口",
+      "label": "西部数据 WestData 入口",
       "url": "https://wd-gold.net/aff.php?aff=15433",
       "kind": "affiliate",
       "tracking": { "sourceParameter": "aff", "value": "15433", "requireOnFinalUrl": false }
     },
     {
-      "id": "youtu",
-      "label": "悠兔推广注册",
-      "url": "https://777.youtu6.shop/register?code=2tr1tmSh",
-      "kind": "affiliate",
-      "tracking": { "sourceParameter": "code", "value": "2tr1tmSh", "requireOnFinalUrl": true }
-    },
-    {
-      "id": "boostnet",
-      "label": "BoostNet 推广注册",
-      "url": "https://999.boostnet1.com/register?code=3QtbFZIf",
-      "kind": "affiliate",
-      "tracking": { "sourceParameter": "code", "value": "3QtbFZIf", "requireOnFinalUrl": true }
-    },
-    {
       "id": "nexitally",
-      "label": "Nexitally 官方入口",
+      "label": "奶昔 Nexitally 官方入口",
       "url": "https://nxonearth.com/Main.aspx",
       "kind": "official"
     },
     {
-      "id": "tag",
-      "label": "TAG 当前入口",
-      "url": "https://tagss.pro/",
-      "kind": "official"
-    },
-    {
       "id": "gamsgo",
-      "label": "GamsGo 首页推广入口",
+      "label": "GamsGo 精选订阅总入口",
       "url": "https://www.gamsgo.com/partner/BTzCM",
       "kind": "affiliate",
       "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
     },
     {
       "id": "gamsgo-chatgpt",
-      "label": "ChatGPT 共享与独享账号推广页",
+      "label": "ChatGPT 共享与独享账号入口",
       "url": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
       "kind": "subscription-purchase",
       "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
     },
     {
       "id": "gamsgo-chatgpt-recharge",
-      "label": "ChatGPT 本人账号充值推广页",
+      "label": "ChatGPT 本人账号充值入口",
       "url": "https://www.gamsgo.com/details/chatgpt-recharge/partner/BTzCM",
       "kind": "subscription-purchase",
       "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
     },
     {
-      "id": "gamsgo-claude",
-      "label": "Claude 当前购买推广页",
-      "url": "https://www.gamsgo.com/zh/accounts/claude/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
+      "id": "unlid",
+      "label": "Unlid 无审查开源 API 入口",
+      "url": "https://unlid.ai/r/exjqa3xd",
+      "kind": "affiliate",
+      "tracking": { "sourcePathCode": "exjqa3xd", "requireOnFinalUrl": false }
     },
     {
-      "id": "gamsgo-gemini",
-      "label": "Gemini 商品推广页",
-      "url": "https://www.gamsgo.com/zh/details/gemini/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
+      "id": "experiential",
+      "label": "Experiential Labs 统一网关入口",
+      "url": "https://platform.experientiallabs.ai/r/pnzcvc0y",
+      "kind": "affiliate",
+      "tracking": { "sourcePathCode": "pnzcvc0y", "requireOnFinalUrl": false }
     },
     {
-      "id": "gamsgo-grok",
-      "label": "Grok 商品推广页",
-      "url": "https://www.gamsgo.com/details/grok/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
-    },
-    {
-      "id": "gamsgo-perplexity",
-      "label": "Perplexity 商品推广页",
-      "url": "https://www.gamsgo.com/zh/details/perplexity_ai/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
-    },
-    {
-      "id": "gamsgo-midjourney",
-      "label": "Midjourney 商品推广页",
-      "url": "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK",
-      "kind": "subscription-purchase",
-      "tracking": { "sourcePathCode": "2MGZTK", "finalParameter": "promote", "value": "2MGZTK", "requireOnFinalUrl": true }
+      "id": "venice",
+      "label": "Venice AI 隐私对话与生图入口",
+      "url": "https://venice.ai/chat?ref=sXiiDk",
+      "kind": "affiliate",
+      "tracking": { "sourceParameter": "ref", "value": "sXiiDk", "requireOnFinalUrl": false }
     }
   ]
 }

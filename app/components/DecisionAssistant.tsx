@@ -129,42 +129,26 @@ function getGuardrails(goal: Goal, need: string, priority: string): RouteGuardra
 
 function networkResult(need: string, device: Device, experience: Experience): Result {
   const deviceStep = device === "ios"
-    ? "先确认 Apple ID 地区，再看服务是否支持 Shadowrocket、Stash 等 iOS 客户端"
+    ? "先准备非大陆区 Apple ID，再从官方 App Store 安装免费开源的 Hiddify"
     : device === "android"
-      ? "先确认服务支持 Android 客户端，再从官方项目页下载"
-      : `先确认服务支持 ${device === "windows" ? "Windows" : "macOS"} 客户端，再导入订阅`;
-  const basics = experience === "first" ? "先读懂 VPN、机场、节点和客户端四个概念" : "先确认你真正需要的地区、流量和设备数";
+      ? "从官方 GitHub 发布页下载免费开源的 FlClash（arm64 APK）"
+      : `从官方 GitHub 发布页下载免费开源的 Clash Verge Rev（${device === "windows" ? "Windows x64" : "macOS"}）`;
+  const basics = experience === "first" ? "先按 6 步流程选服务、下软件、导入订阅" : "先确认你真正需要的预算、流量和设备数";
   if (need === "budget") return {
-    title: "先比较 WestData 的已核验月付",
-    reason: "当前已核验的最低月付样本是 ¥20/200G，适合作为低预算或备用线路的起点。",
-    caution: "它不代表速度第一；购买页写明暂不支持退款，先检查倍率、设备数与使用限制。",
-    href: "/nodes#services", action: "查看月付证据", alternative: "如果更怕安装，先看悠兔的自有客户端说明。",
-    whyNot: "不先推荐更贵的服务，因为你把预算放在第一位，而稳定性仍需要自己短期实测。",
-    steps: [basics, "只购买最短周期，不一次购买很长时间", deviceStep], evidence: "购买页人工核验 + 价格按实际月付排序",
-  };
-  if (need === "coverage") return {
-    title: "先看 TAG 的多地区线路",
-    reason: "TAG 的当前月付与流量已经核验，收录重点是多国家和地区覆盖。",
-    caution: "节点多不等于每个节点都快；商店还写明服务仅限中国大陆，海外及新疆不可用。",
-    href: "/nodes#services", action: "查看 TAG 核验资料", alternative: "如果主要看长期稳定而不是覆盖数量，再比较 Nexitally。",
-    whyNot: "不按宣传中的节点数量直接判定最好，真实速度还受到时间、地区和本地网络影响。",
-    steps: [basics, "先列出你必须使用的 2—3 个地区", deviceStep], evidence: "登录后商店人工核验 + 风险限制原文整理",
-  };
-  if (need === "easy") return {
-    title: "先了解悠兔的自有客户端，再决定是否购买",
-    reason: "后台已经确认 Windows、Android、iOS 与 macOS 客户端入口，配置路线相对直观。",
-    caution: "当前月付价格、流量和付款方式仍待实际核验，所以不能只凭旧价下单。",
-    href: "/nodes#pending", action: "查看待核验字段", alternative: "如果你愿意使用第三方客户端，可先看已核验月付服务。",
-    whyNot: "有自有客户端只说明安装可能更简单，不等于套餐、速度和售后已经核验。",
-    steps: [basics, deviceStep, "进入结算页后再确认周期、流量、退款与付款方式"], evidence: "登录后台已确认客户端；价格证据仍明确标为待核验",
+    title: "先看西部数据（WestData）",
+    reason: "低预算和月付试水门槛更低，适合做主力入门或备用线路。",
+    caution: "价格以下单页实时为准，历史记录显示暂不支持退款，建议先买最短周期试一轮。",
+    href: "/nodes#services", action: "去对比两家服务", alternative: "如果更看重长期稳定体验，同时对照奶昔（Nexitally）。",
+    whyNot: "两家平级不排名，预算优先时先试门槛更低的那家更稳妥。",
+    steps: [basics, "先买最短周期试测晚高峰", deviceStep], evidence: "西部数据与奶昔平级对照，价格以下单页为准",
   };
   return {
-    title: "先比较 Nexitally 的 31 天套餐",
-    reason: "购买页已经核验两档 31 天套餐，设备数、流量和周期口径比较清楚。",
-    caution: "老牌不等于永久稳定；先买最短周期，在你自己的网络和常用时间测试。",
-    href: "/nodes#services", action: "查看 Nexitally 资料", alternative: "需要更多地区时，改看 TAG；预算优先时，改看 WestData。",
-    whyNot: "本站不会用品牌历史代替当前实测，也不会保证未来稳定。",
-    steps: [basics, "对比 200G 与 500G 是否真的需要", deviceStep], evidence: "登录后购买页人工核验 + 套餐周期统一换算",
+    title: "平级对照西部数据与奶昔",
+    reason: "本站只留这两家，预算低选西部数据试水，重视长期稳定再看奶昔，两家都不排第一第二。",
+    caution: "奶昔当前在部分网络环境下入口受限，下单前请亲自核对当下套餐周期与是否能打开。",
+    href: "/nodes#services", action: "查看两家平级对比", alternative: "想低预算先试月付，直接先看西部数据。",
+    whyNot: "不同地区和运营商表现不同，只有自己短期实测才最准。",
+    steps: [basics, "对比两家周期与流量是否符合需求", deviceStep], evidence: "两家平级展示 + 四系统单款免费开源客户端",
   };
 }
 

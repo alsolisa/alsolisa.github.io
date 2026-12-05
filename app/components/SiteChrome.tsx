@@ -31,161 +31,231 @@ function publicAsset(path: string) {
 
 const navItems = [
   ["首页", "/"],
-  ["机场指南", "/nodes"],
-  ["AI与应用", "/ai", ["/subscriptions", "/apps", "/downloads"]],
-  ["模型评测", "/benchmarks"],
+  ["机场与客户端", "/nodes"],
+  ["线路测速", "/speedtest"],
+  ["AI 与订阅", "/subscriptions", ["/ai", "/resources", "/oracle", "/muse", "/apps", "/downloads"]],
+  ["AI 榜单", "/benchmarks"],
+  ["今日情报", "/intel"],
 ] as const;
 
-function StaticPrimaryNavigation() {
-  return <>
-    <nav className="global-nav" aria-label="全站导航">
-      {navItems.map(([label, href]) => <Link href={href} key={href} prefetch={false} aria-current={href === "/" ? "page" : undefined}>{label}</Link>)}
-    </nav>
-    <details className="static-mobile-menu">
-      <summary className="mobile-menu-button"><span aria-hidden="true">☰</span> 菜单</summary>
-      <div className="mobile-menu-panel">
-        <header><div><span>数字工具指南</span><strong>你想先解决什么？</strong></div></header>
-        <nav aria-label="手机端全站导航">
-          {navItems.map(([label, href], index) => <Link href={href} key={href} prefetch={false} aria-current={href === "/" ? "page" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{label}<i aria-hidden="true">→</i></Link>)}
-        </nav>
-        <p>再次点击菜单按钮即可收起。本站不会在菜单中收集任何信息。</p>
-      </div>
-    </details>
-  </>;
-}
-
-export function SiteHeader({ staticNavigation = false }: { staticNavigation?: boolean } = {}) {
+export function SiteHeader() {
   return (
-    <><a className="skip-link" href="#main-content">跳到主要内容</a><header className="global-header">
-      <Link className="global-brand" href="/" prefetch={false}>
-        <span className="global-mark">数</span>
-        <span><strong>数字工具指南</strong><small>来源清楚 · 第一次也能懂</small></span>
-      </Link>
-      {staticNavigation ? <StaticPrimaryNavigation /> : <PrimaryNavigation items={navItems} />}
-      <Link className="global-search-link" href="/search" prefetch={false} aria-label="搜索本站内容"><i aria-hidden="true" /><span>搜索</span></Link>
-    </header></>
+    <>
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <PrimaryNavigation items={navItems} />
+    </>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="global-footer">
-      <div className="footer-statement">
-        <span>Digital tools, clearly explained.</span>
-        <strong>把复杂工具，<br />变成清楚选择。</strong>
-        <Link href="/search">搜索你正在使用的工具 <i>↗</i></Link>
-      </div>
-      <div className="footer-intro">
-        <div className="global-brand footer-brand">
-          <span className="global-mark">数</span>
-          <span><strong>数字工具指南</strong><small>把来源放在推荐前面</small></span>
+    <footer className="a3-footer">
+      <div className="a3-wrap">
+        <div className="a3-footer-grid">
+          <div>
+            <Link className="a3-brand" href="/" prefetch={false}>
+              <span className="a3-brand-badge">数</span>
+              <span className="a3-brand-text">
+                <strong>数字工具指南</strong>
+                <small>少而精 · 看明白再用</small>
+              </span>
+            </Link>
+            <p style={{ margin: "14px 0 0", fontSize: 13.5, lineHeight: 1.7, color: "var(--ink-2)", maxWidth: 320 }}>
+              面向新手的中文产品库、上手教程与持续更新清单。不堆杂项、不瞎猜价格，把来源、风险和下一步一次说清楚。
+            </p>
+          </div>
+
+          <div className="a3-footer-col">
+            <strong>网络与工具</strong>
+            <Link href="/nodes">机场与四系统客户端</Link>
+            <Link href="/speedtest">当前线路测速</Link>
+            <Link href="/oracle">永久免费云服务器</Link>
+            <Link href="/downloads">官方下载说明</Link>
+          </div>
+
+          <div className="a3-footer-col">
+            <strong>AI 与情报</strong>
+            <Link href="/subscriptions">AI 共享订阅（GamsGo）</Link>
+            <Link href="/resources">自由模型与生图</Link>
+            <Link href="/benchmarks">AI 模型排行榜</Link>
+            <Link href="/intel">今日情报（羊毛 + AI 前沿）</Link>
+            <Link href="/muse">Muse 助手与额度指南</Link>
+          </div>
+
+          <div className="a3-footer-col">
+            <strong>公开与说明</strong>
+            <Link href="/standards">编辑标准</Link>
+            <Link href="/feedback">纠错与反馈</Link>
+            <Link href="/privacy">隐私说明</Link>
+            <Link href="/disclosure">商业与链接说明</Link>
+          </div>
         </div>
-        <p>把复杂的网络服务、AI产品和模型评测，整理成第一次也能顺着看懂的中文指南。</p>
+
+        <div className="a3-footer-bottom">
+          <div>本站不代收款，不保存你的账号密码、订阅链接、测速历史或银行卡信息。</div>
+          <div>© 2026 数字工具指南 · 本站自身尽量保证中国大陆可正常访问，外部产品是否需要登录或特殊网络均逐项单独标注；部分外部入口可能包含推广关系，最终价格、权益与售后以对应官方或结算页为准。</div>
+        </div>
       </div>
-      <nav className="footer-nav-groups" aria-label="页尾导航">
-        <div><strong>从这里开始</strong><Link href="/nodes">机场指南</Link><Link href="/ai">AI与应用</Link><Link href="/benchmarks">模型评测</Link><Link href="/downloads">下载中心</Link></div>
-        <div><strong>查询与更新</strong><Link href="/search">站内搜索</Link><Link href="/faq">常见问题</Link><Link href="/stores">应用商店与地区</Link><Link href="/status">实时状态</Link><Link href="/changelog">更新记录</Link></div>
-        <div><strong>关于本站</strong><Link href="/standards">编辑标准</Link><Link href="/methodology">核验方法</Link><Link href="/feedback">反馈助手</Link><Link href="/about">关于本站</Link><Link href="/privacy">隐私说明</Link><Link href="/disclosure">推广说明</Link></div>
-      </nav>
-      <p className="footer-service-note">公开资料与新手教程整理站。不销售软件，不保存账号、密码、订阅链接、访问密钥或付款信息。</p>
-      <small className="footer-disclosure">© 2026 数字工具指南 · 部分链接包含推广关系，最终价格与服务以商家结算页为准。产品标志归各自权利人所有，仅用于识别；不代表品牌方认可或合作。</small>
-      <small className="footer-trademark">Midjourney™ is a trademark of Midjourney, Inc. We are not endorsed by or affiliated with Midjourney, Inc.</small>
     </footer>
   );
 }
 
-export function PageShell({ children, staticNavigation = false }: { children: ReactNode; staticNavigation?: boolean }) {
-  return <><SiteHeader staticNavigation={staticNavigation} /><main className="page-main" id="main-content">{children}</main><SiteFooter /></>;
+export function PageShell({ children }: { children: ReactNode; staticNavigation?: boolean }) {
+  return (
+    <>
+      <SiteHeader />
+      <main className="a3-main" id="main-content">
+        {children}
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   const siteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io/digital-tools-guide" : "http://localhost:3000";
-  const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, item: item.href ? `${siteUrl}${item.href === "/" ? "" : item.href}` : undefined })) };
-  return <><StructuredData data={jsonLd} /><nav className="breadcrumbs" aria-label="当前位置">{items.map((item, index) => <span key={`${item.label}-${index}`}>{index > 0 && <i aria-hidden="true">/</i>}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong aria-current="page">{item.label}</strong>}</span>)}</nav></>;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: item.href ? `${siteUrl}${item.href === "/" ? "" : item.href}` : undefined,
+    })),
+  };
+  return (
+    <>
+      <StructuredData data={jsonLd} />
+      <nav className="breadcrumbs" aria-label="当前位置">
+        {items.map((item, index) => (
+          <span key={`${item.label}-${index}`}>
+            {index > 0 && <i aria-hidden="true">/</i>}
+            {item.href ? <Link href={item.href}>{item.label}</Link> : <strong aria-current="page">{item.label}</strong>}
+          </span>
+        ))}
+      </nav>
+    </>
+  );
 }
 
 export function PageIntro({ eyebrow, title, lead, aside, artwork }: { eyebrow: string; title: string; lead: string; aside?: ReactNode; artwork?: { src: string; alt: string; caption: string } }) {
   return (
     <section className={`page-intro${artwork ? " page-intro-with-art" : ""}`}>
-      <div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{lead}</p></div>
+      <div>
+        <span className="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
       {aside && <aside>{aside}</aside>}
-      {artwork && <figure className="page-intro-art"><Image src={publicAsset(artwork.src)} alt={artwork.alt} width={1536} height={1024} sizes="(max-width: 700px) 100vw, 46vw" priority unoptimized /><figcaption>{artwork.caption}</figcaption></figure>}
+      {artwork && (
+        <figure className="page-intro-art">
+          <Image src={publicAsset(artwork.src)} alt={artwork.alt} width={1536} height={1024} sizes="(max-width: 700px) 100vw, 46vw" priority unoptimized />
+          <figcaption>{artwork.caption}</figcaption>
+        </figure>
+      )}
     </section>
   );
 }
 
 export function SectionHeading({ index, title, lead }: { index?: string; title: string; lead?: string }) {
-  return <div className="content-heading">{index && <span>{index}</span>}<div><h2>{title}</h2>{lead && <p>{lead}</p>}</div></div>;
+  return (
+    <div className="content-heading">
+      {index && <span>{index}</span>}
+      <div>
+        <h2>{title}</h2>
+        {lead && <p>{lead}</p>}
+      </div>
+    </div>
+  );
 }
 
 export function QuickSummary({ title, points, action }: { title: string; points: string[]; action?: { label: string; href: string } }) {
   return (
     <aside className="quick-summary" aria-label="30秒结论">
-      <div><span>30秒先看这里</span><h2>{title}</h2></div>
-      <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
-      {action && (action.href.startsWith("http")
-        ? <a href={action.href} target="_blank" rel="noopener noreferrer">{action.label} ↗</a>
-        : <Link href={action.href}>{action.label} →</Link>)}
+      <div>
+        <span>30 秒先看这里</span>
+        <h2>{title}</h2>
+      </div>
+      <ul>
+        {points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+      {action && (
+        action.href.startsWith("http")
+          ? <a href={action.href} target="_blank" rel="noopener noreferrer">{action.label} ↗</a>
+          : <Link href={action.href}>{action.label} →</Link>
+      )}
     </aside>
   );
 }
 
 export function EditorialAccountability({ reviewedAt, evidence, scope }: { reviewedAt: string; evidence: string; scope: string }) {
   return (
-    <aside className="editorial-accountability" aria-label="本页编辑责任与复核范围">
+    <aside className="editorial-accountability" aria-label="本页整理与复核范围">
       <div className="editorial-accountability-intro">
-        <span>编辑责任公开</span>
-        <h2>这页由谁整理，证据能说明到哪里</h2>
-        <p>本站为个人独立整理项目。公开资料由“数字工具指南”维护者核对，尚未经过品牌方或外部专家背书。</p>
+        <span className="a3-pill a3-pill-muted">整理说明</span>
+        <h2 style={{ margin: "10px 0 6px", fontSize: 19 }}>这页的资料从哪来、能说明到哪里</h2>
+        <p style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>本站为个人独立整理项目，资料核对自公开页面，不代表品牌方背书。</p>
       </div>
-      <dl>
-        <div><dt>内容责任</dt><dd>数字工具指南维护者</dd></div>
-        <div><dt>复核依据</dt><dd>{evidence}</dd></div>
-        <div><dt>最近复核</dt><dd>{reviewedAt}</dd></div>
-        <div><dt>适用边界</dt><dd>{scope}</dd></div>
+      <dl style={{ margin: "14px 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, fontSize: 13.5 }}>
+        <div><dt style={{ color: "var(--ink-3)", fontSize: 12 }}>复核依据</dt><dd style={{ margin: "4px 0 0" }}>{evidence}</dd></div>
+        <div><dt style={{ color: "var(--ink-3)", fontSize: 12 }}>最近复核</dt><dd style={{ margin: "4px 0 0" }}>{reviewedAt}</dd></div>
+        <div><dt style={{ color: "var(--ink-3)", fontSize: 12 }}>适用边界</dt><dd style={{ margin: "4px 0 0" }}>{scope}</dd></div>
       </dl>
-      <nav aria-label="编辑责任相关页面"><Link href="/standards">查看编辑标准</Link><Link href="/feedback">报告错误</Link></nav>
     </aside>
   );
 }
 
 const verificationLabels: Record<VerificationStatus, string> = {
-  verified: "已核对资料",
-  automatic: "自动检查",
-  stale: "最近可信核验",
+  verified: "已核对",
+  automatic: "定时同步",
+  stale: "历史快照",
   pending: "待复核",
   error: "读取异常",
   paused: "已暂停",
 };
 
 export function VerificationChip({ status }: { status: VerificationStatus }) {
-  return <span className={`verify-chip ${status}`}><i />{verificationLabels[status]}</span>;
+  return <span className={`verify-chip ${status}`}>{verificationLabels[status]}</span>;
 }
 
 export function BrandIcon({ slug, name, size = "default" }: { slug: string; name: string; size?: "small" | "default" | "large" | "hero" }) {
   const src = officialIcons[slug];
   if (!src) return <span className={`brand-icon brand-icon-${size} brand-icon-fallback`} aria-hidden="true">{name.slice(0, 1)}</span>;
   return (
-    <span className={`brand-icon brand-icon-${size}`} title={`${name} 官方应用图标`}>
+    <span className={`brand-icon brand-icon-${size}`} title={`${name} 图标`}>
       <Image src={publicAsset(src)} alt="" width={96} height={96} unoptimized />
     </span>
   );
 }
 
 export function BrandNotice() {
-  return <p className="brand-notice">品牌图标来自品牌官方资料、官方应用商店或官方项目仓库，仅用于帮助识别产品；本站不是这些品牌的官方网站，也不代表获得其推荐。</p>;
+  return <p className="brand-notice">图标来自对应官方开源仓库或应用商店，仅用于帮助识别软件，不代表品牌合作。</p>;
 }
 
 export function EditorialCover({ slug, name, priority = false }: { slug: string; name: string; priority?: boolean }) {
   const src = publicAsset(`/editorial/${slug}.webp`);
-  return <figure className="editorial-cover-figure"><a href={src} target="_blank" rel="noopener noreferrer" aria-label={`打开${name}高清视觉指南`}><Image src={src} alt={`${name}编辑版视觉指南封面`} width={600} height={750} sizes="(max-width: 720px) 74vw, 430px" unoptimized priority={priority} fetchPriority={priority ? "high" : "auto"} /></a></figure>;
+  return (
+    <figure className="a3-art-card">
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`打开${name}高清视觉图`}>
+        <Image src={src} alt={`${name}视觉图`} width={600} height={750} sizes="(max-width: 720px) 74vw, 430px" unoptimized priority={priority} />
+      </a>
+    </figure>
+  );
 }
 
 export function EditorialCoverFeature({ slug, title, lead }: { slug: string; title: string; lead: string }) {
   const src = publicAsset(`/editorial/${slug}.webp`);
   return (
-    <section className="editorial-cover-feature">
-      <div><span>可保存的视觉版</span><h2>{title}</h2><p>{lead}</p><a href={src} target="_blank" rel="noopener noreferrer">打开高清封面 ↗</a></div>
+    <section className="content-section a3-grid-2" style={{ alignItems: "center" }}>
+      <div>
+        <span className="a3-pill a3-pill-ok">可保存参考图</span>
+        <h2 style={{ margin: "12px 0 8px", fontSize: 26 }}>{title}</h2>
+        <p style={{ margin: "0 0 16px", color: "var(--ink-2)" }}>{lead}</p>
+        <a className="a3-btn a3-btn-ghost a3-btn-sm" href={src} target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
+      </div>
       <EditorialCover slug={slug} name={title} />
     </section>
   );
@@ -195,28 +265,21 @@ export function OfficialScreenshotGallery({ name, screenshots }: { name: string;
   return (
     <div className="official-screenshot-grid">
       {screenshots.map((shot, index) => (
-        <figure key={shot.src}>
-          <div className="official-screenshot-media">
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <a href={publicAsset(shot.src)} target="_blank" rel="noopener noreferrer" aria-label={`打开${name}第${index + 1}张高清官方截图`}>
-              <Image src={publicAsset(shot.src)} alt={shot.alt} width={1179} height={2096} unoptimized />
-            </a>
-          </div>
-          <figcaption>
-            <span className="screenshot-label">官方界面 · 第{index + 1}屏</span>
-            <strong>{shot.title}</strong>
-            <p>{shot.caption}</p>
-            <div className="screenshot-focus"><small>这一屏重点看</small><ul>{shot.focus.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            <div className="screenshot-source-row"><a href={shot.sourceUrl} target="_blank" rel="noopener noreferrer">{shot.sourceLabel}官方条目 ↗</a><small>截图核验 {shot.verifiedAt}</small></div>
+        <figure key={shot.src} className="a3-card" style={{ margin: 0, overflow: "hidden" }}>
+          <a href={publicAsset(shot.src)} target="_blank" rel="noopener noreferrer" aria-label={`查看${name}第${index + 1}张官方截图`}>
+            <Image src={publicAsset(shot.src)} alt={shot.alt} width={1179} height={2096} unoptimized />
+          </a>
+          <figcaption style={{ padding: 14 }}>
+            <strong style={{ display: "block", fontSize: 15, marginBottom: 4 }}>{shot.title}</strong>
+            <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{shot.caption}</p>
           </figcaption>
         </figure>
       ))}
-      <p className="screenshot-source-note">以上图片直接来自{name}的官方资料页或官方应用商店。它们用于识别产品和主要界面，不冒充本站实机操作截图；点击图片可单独放大。实际按钮、语言、功能和套餐会随版本、账号及地区变化。</p>
     </div>
   );
 }
 
-export function FeedbackLink({ label = "报告错误或失效入口" }: { label?: string }) {
+export function FeedbackLink({ label = "发现错误或入口失效？告诉我们" }: { label?: string }) {
   return <Link className="feedback-link" href="/feedback">{label} →</Link>;
 }
 
@@ -229,8 +292,9 @@ export function DownloadButtons({ downloads }: { downloads: DownloadLink[] }) {
     <div className="download-buttons">
       {downloads.map((download) => (
         <a href={download.url} key={`${download.platform}-${download.url}`} target="_blank" rel="noopener noreferrer">
-          <span>{download.platform}</span><strong>{download.label}</strong><small>{download.source === "app-store" ? "Apple App Store" : download.source === "google-play" ? "Google Play" : download.source === "microsoft-store" ? "Microsoft Store" : "产品官网"} · 官方入口 ↗</small>
-          <em>{download.platform === "Web" ? "无需安装，适合先试用" : download.source === "app-store" ? "需要对应地区的Apple ID" : download.source === "google-play" ? "商店能否显示取决于网络与账号地区" : "进入官网后按系统选择"}</em>
+          <span className="a3-pill a3-pill-muted" style={{ width: "fit-content" }}>{download.platform}</span>
+          <strong>{download.label}</strong>
+          <small style={{ color: "var(--ink-3)" }}>{download.source === "app-store" ? "Apple App Store" : download.source === "google-play" ? "Google Play" : download.source === "microsoft-store" ? "Microsoft Store" : "官方网站"} ↗</small>
         </a>
       ))}
     </div>
@@ -242,22 +306,23 @@ export function SourceList({ sources }: { sources: { label: string; url: string 
 }
 
 export function Disclosure() {
-  return <div className="disclosure"><strong>推广关系说明</strong><p>本页部分购买按钮包含推广关系。推广收益不会改变排序、风险等级或核验结论。</p></div>;
+  return <div className="disclosure"><strong>商业与链接说明</strong><p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-2)" }}>部分外部入口包含推广关系，但不会改变我们的介绍顺序或风险提示；最终价格与售后以官方或结算页为准。</p></div>;
 }
 
 export function RegionNotice({ children }: { children: ReactNode }) {
-  return <div className="region-notice"><span>地区提示</span><p>{children}</p></div>;
+  return <div className="region-notice"><span className="a3-pill a3-pill-warn">网络与地区提示</span><p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--ink-2)" }}>{children}</p></div>;
 }
 
 export function TutorialPath({ name, slug, steps }: { name: string; slug: string; steps: string[] }) {
   return (
-    <div className="tutorial-path" aria-label={`${name}关键步骤示意`}>
-      <div className="tutorial-window-bar"><i /><i /><i /><span>{name} · 关键界面路径</span></div>
-      <div className="tutorial-path-body">
-        <div className="tutorial-side"><div className="tutorial-brand"><BrandIcon slug={slug} name={name} size="large" /><strong>{name}</strong></div><span>官方入口</span><span>账号与设置</span><span>隐私检查</span></div>
-        <ol>{steps.slice(0, 4).map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol>
+    <div className="tutorial-path" aria-label={`${name}关键步骤`}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+        <BrandIcon slug={slug} name={name} size="small" />
+        <strong>{name} · 快速上手步骤</strong>
       </div>
-      <small>界面路径示意 · 产品更新后，按钮名称和位置可能变化，请以官方页面为准。</small>
+      <ol style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, fontSize: 14, color: "var(--ink-2)" }}>
+        {steps.slice(0, 4).map((step) => <li key={step}>{step}</li>)}
+      </ol>
     </div>
   );
 }

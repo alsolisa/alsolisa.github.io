@@ -26,31 +26,25 @@ function exportedTarget(urlPath) {
   return path.join(root, decoded, "index.html");
 }
 
-test("GitHub Pages导出包含全部主要页面", async () => {
-  const routes = ["/", "/nodes/", "/subscriptions/", "/ai/", "/ai/chatgpt/", "/ai/claude/", "/ai/gemini/", "/ai/grok/", "/ai/perplexity/", "/ai/midjourney/", "/apps/", "/apps/youtube/", "/apps/x/", "/apps/tiktok/", "/downloads/", "/benchmarks/", "/stores/", "/status/", "/standards/", "/feedback/", "/about/", "/methodology/", "/search/", "/faq/", "/privacy/", "/disclosure/", "/changelog/"];
-  for (const route of routes) assert.equal(await exists(path.join(root, route, "index.html")), true, `缺少导出页面 ${route}`);
-});
-
-test("静态导出包含搜索引擎、PWA与教程图片资源", async () => {
-  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest"]) {
-    assert.equal(await exists(path.join(root, file)), true, `缺少 ${file}`);
+test("GitHub Pages 静态导出包含全部核心新版页面与公开 feed.json", async () => {
+  const routes = [
+    "/", "/nodes/", "/speedtest/", "/benchmarks/", "/subscriptions/",
+    "/resources/", "/oracle/", "/muse/", "/intel/",
+    "/ai/", "/apps/", "/downloads/", "/stores/", "/status/",
+    "/standards/", "/feedback/", "/about/", "/methodology/", "/search/", "/faq/", "/privacy/", "/disclosure/", "/changelog/",
+  ];
+  for (const route of routes) {
+    assert.equal(await exists(path.join(root, route, "index.html")), true, `缺少导出页面 ${route}`);
   }
-  for (const slug of ["chatgpt", "claude", "gemini", "grok", "perplexity", "midjourney", "youtube", "x", "tiktok"]) {
-    const directory = path.join(root, "guides", slug);
-    assert.equal(await exists(directory), true, `缺少${slug}教程图片目录`);
+  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest", "feed.json"]) {
+    assert.equal(await exists(path.join(root, file)), true, `缺少公开文件 ${file}`);
   }
-  for (const slug of ["chatgpt", "claude", "gemini", "grok", "perplexity", "midjourney", "youtube", "x", "tiktok", "nodes", "subscriptions"]) {
-    assert.equal(await exists(path.join(root, "editorial", `${slug}.png`)), true, `缺少${slug}编辑封面`);
-  }
-  for (const file of ["tag-shop.png", "youtu-client-proof.png"]) {
-    assert.equal(await exists(path.join(root, "guides", "nodes", file)), true, `缺少机场核验证据 ${file}`);
-  }
-  for (const file of ["Clash.Verge_2.5.2_x64-setup.exe", "FlClash-0.8.96-android-arm64-v8a.apk", "Hiddify-Windows-Setup-x64-v4.1.1.exe"]) {
-    assert.equal(await exists(path.join(root, "mirror", file)), true, `缺少本站备用安装包 ${file}`);
+  for (const hero of ["nodes-hero-v6.jpg", "speedtest-hero-v6.jpg", "resources-hero-v6.jpg"]) {
+    assert.equal(await exists(path.join(root, "illustrations", hero)), true, `缺少旗舰 3D 主视觉 ${hero}`);
   }
 });
 
-test("全部站内链接保留GitHub Pages子目录并指向真实文件", async () => {
+test("全部站内链接保留 GitHub Pages 子目录并指向真实导出文件", async () => {
   for (const file of await htmlFiles()) {
     const html = await readFile(file, "utf8");
     const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -62,65 +56,37 @@ test("全部站内链接保留GitHub Pages子目录并指向真实文件", async
   }
 });
 
-test("全部导出页面满足基础SEO、可访问性与外链安全门禁", async () => {
+test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", async () => {
   for (const file of await htmlFiles()) {
     const html = await readFile(file, "utf8");
     const relative = path.relative(root, file);
     assert.match(html, /<html[^>]*\blang="zh-CN"/i, `${relative} 缺少中文语言标记`);
     assert.match(html, /<title>[^<]+<\/title>/i, `${relative} 缺少页面标题`);
     assert.match(html, /<meta[^>]*\bname="description"[^>]*\bcontent="[^"]+"/i, `${relative} 缺少页面说明`);
-    assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${relative} 必须且只能有一个H1`);
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${relative} 必须且只能有一个 H1`);
 
     const ids = [...html.matchAll(/\bid="([^"]+)"/gi)].map((match) => match[1]);
-    assert.equal(new Set(ids).size, ids.length, `${relative} 存在重复ID`);
+    assert.equal(new Set(ids).size, ids.length, `${relative} 存在重复 ID`);
 
     for (const image of html.match(/<img\b[^>]*>/gi) || []) {
-      assert.match(image, /\balt="[^"]*"/i, `${relative} 的图片缺少替代文字：${image.slice(0, 120)}`);
+      assert.match(image, /\balt="[^"]*"/i, `${relative} 的图片缺少 alt`);
     }
     for (const anchor of html.match(/<a\b[^>]*\btarget="_blank"[^>]*>/gi) || []) {
       const rel = anchor.match(/\brel="([^"]+)"/i)?.[1] || "";
-      assert.match(rel, /(?:^|\s)noopener(?:\s|$)/i, `${relative} 的新窗口链接缺少noopener`);
+      assert.match(rel, /(?:^|\s)noopener(?:\s|$)/i, `${relative} 的新窗口链接缺少 noopener`);
     }
 
     if (!["404.html", path.join("404", "index.html"), path.join("_not-found", "index.html")].includes(relative)) {
-      assert.match(html, /<link[^>]*\brel="canonical"[^>]*\bhref="https:\/\/alsolisa\.github\.io\/digital-tools-guide\//i, `${relative} 缺少正式站规范网址`);
+      assert.match(html, /<link[^>]*\brel="canonical"[^>]*\bhref="https:\/\/alsolisa\.github\.io\/digital-tools-guide\//i, `${relative} 缺少规范网址`);
     }
   }
 });
 
-test("脚本、样式、图片资源均使用正确子目录", async () => {
-  const home = await readFile(path.join(root, "index.html"), "utf8");
-  const resources = [...home.matchAll(/(?:src|href)=["'](\/[^"']+)["']/g)].map((match) => match[1]);
-  assert.ok(resources.length > 0);
-  for (const resource of resources) assert.equal(resource.startsWith(basePath), true, `资源地址缺少${basePath}：${resource}`);
-  assert.match(home, /https:\/\/alsolisa\.github\.io\/digital-tools-guide\/og-live-proof-v19\.jpg/);
-  assert.match(home, /<meta property="og:image:width" content="1200"\/>/);
-  assert.match(home, /<meta property="og:image:height" content="630"\/>/);
-  assert.equal(await exists(path.join(root, "og-live-proof-v19.jpg")), true, "V19公开检查社交分享图没有进入静态发布包");
-  assert.match(home, /hydration-free static homepage/);
-  assert.doesNotMatch(home, /<script[^>]+src=|self\.__next_f/, "纯静态首页不应下载无用的React运行时");
-  assert.equal((home.match(/type="application\/ld\+json"/g) || []).length >= 2, true, "移除首页运行时后仍须保留结构化数据");
-  assert.equal((home.match(/rel="stylesheet"/g) || []).length, 1, "首页只能加载一份经过拆分的关键样式");
-  assert.match(home, /<details class="static-mobile-menu">[\s\S]*?<summary class="mobile-menu-button">/, "无脚本首页必须保留可键盘操作的移动菜单");
-
-  const subscriptions = await readFile(path.join(root, "subscriptions", "index.html"), "utf8");
-  assert.equal((subscriptions.match(/class="promotion-price-action"[^>]*>打开购买页面<\/a>/g) || []).length, 5, "订阅页的五个主购买按钮文案必须统一");
-  assert.doesNotMatch(subscriptions, /打开我的推广购买页|推广入口已自动核验|推广码已保留/);
-  assert.equal((subscriptions.match(/class="price-evidence-note/g) || []).length, 5, "五张订阅卡片都应解释自动价格检查状态");
-  assert.match(subscriptions, /页面能打开，价格结构暂未读出|暂时无法自动读取价格|同页价格互相冲突/);
-  for (const code of ["BTzCM"]) assert.match(subscriptions, new RegExp(code), `订阅页缺少推广地址中的 ${code}`);
-  for (const qr of ["gamsgo-chatgpt-account.png", "gamsgo-chatgpt-recharge.png"]) {
-    assert.match(subscriptions, new RegExp(`${basePath}/qr/${qr.replace(".", "\\.")}`), `${qr} 缺少GitHub Pages子目录`);
-    assert.equal(await exists(path.join(root, "qr", qr)), true, `缺少二维码文件 ${qr}`);
+test("静态包不包含旧机场残留、私有敏感链接或管理员后台入口", async () => {
+  assert.equal(await exists(path.join(root, "admin", "index.html")), false, "静态公开包绝不能包含 /admin 页面");
+  for (const route of ["index.html", path.join("nodes", "index.html"), path.join("resources", "index.html"), path.join("oracle", "index.html"), path.join("muse", "index.html")]) {
+    const html = await readFile(path.join(root, route), "utf8");
+    assert.doesNotMatch(html, /悠兔|BoostNet|WgetCloud|tagss\.pro|modal\.com\/apps\/malei|cloud\.oracle\.com\/networking\/vcns|go\.88lin\.eu\.org/, `${route} 包含禁止残留内容`);
+    assert.doesNotMatch(html, /href=["'][^"']*\/admin\b/i, `${route} 绝不能暴露 /admin 入口`);
   }
-
-  for (const image of ["gamsgo-coupon-entry.png", "gamsgo-coupon-checkout.png", "gamsgo-get-code.png", "chatgpt-email-login.png", "chatgpt-password.png", "chatgpt-verification.png", "gamsgo-hidden-code.png"]) {
-    assert.equal(await exists(path.join(root, "guides", "subscriptions", image)), true, `缺少订阅教程截图：${image}`);
-  }
-
-  const downloads = await readFile(path.join(root, "downloads", "index.html"), "utf8");
-  for (const release of ["Clash.Verge_", "v2rayN-windows-64-desktop.zip", "FlClash-", "Hiddify-Windows-Setup-x64"]) {
-    assert.match(downloads, new RegExp(release.replace(/[.]/g, "\\.")), `下载中心缺少官方文件：${release}`);
-  }
-  assert.equal((downloads.match(/class="mirror-download"[^>]*>从本站下载已校验文件/g) || []).length, 3, "下载中心应显示三项本站已校验文件");
 });

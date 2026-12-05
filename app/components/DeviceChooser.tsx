@@ -5,27 +5,44 @@ import { useState } from "react";
 type DeviceKey = "windows-x64" | "windows-arm" | "mac-apple" | "mac-intel" | "android" | "ios";
 
 const devices: Record<DeviceKey, { label: string; system: string; file: string; network: string; warning: string }> = {
-  "windows-x64": { label: "Windows普通电脑", system: "Windows x64", file: "Clash Verge Rev 选择 x64-setup.exe；v2rayN 选择 windows-64-desktop.zip", network: "新手优先 Clash Verge Rev 的 x64-setup.exe；需要更多协议时再考虑 v2rayN", warning: "不要选择源码包、ARM版、fixed_webview2大文件或名称不明的压缩包。" },
-  "windows-arm": { label: "Windows ARM电脑", system: "Windows ARM64", file: "选择名称含 arm64 或 aarch64 的正式版本", network: "先确认客户端发布页明确提供Windows ARM64；没有时不要强行安装x64版", warning: "常见于部分高通芯片电脑，与普通Intel/AMD电脑不同。" },
-  "mac-apple": { label: "Mac苹果芯片", system: "macOS Apple Silicon", file: "选择 arm64、aarch64 或 Apple Silicon 版本", network: "Clash Verge Rev、Hiddify等需选择Apple芯片版本", warning: "在“关于本机”看到M1、M2、M3、M4等即属于苹果芯片。" },
-  "mac-intel": { label: "Mac Intel芯片", system: "macOS Intel", file: "选择 x64 或 x86_64 版本", network: "可使用支持Intel Mac的正式客户端；购买前查看最低系统版本", warning: "较老Mac可能无法安装最新版，不能用来历不明的旧安装包替代。" },
-  android: { label: "Android手机/平板", system: "Android", file: "多数近年设备选择 FlClash 的 android-arm64-v8a.apk；较老设备要先确认处理器", network: "FlClash优先选择 android-arm64-v8a.apk；只从项目发布页或本站已校验的备用文件下载", warning: "不要安装群文件、网盘APK或所谓去限制修改版；本站备用文件也要核对版本和SHA-256。" },
-  ios: { label: "iPhone/iPad", system: "iOS / iPadOS", file: "只使用Apple App Store，不下载IPA或共享账号安装包", network: "按需求选择Shadowrocket、Quantumult X、Stash或Surge，并先确认订阅兼容", warning: "商店搜不到通常与Apple ID地区有关，不代表需要安装第三方版本。" },
+  "windows-x64": { label: "Windows 普通电脑", system: "Windows 10/11 (x64)", file: "Clash Verge Rev 选择 x64-setup.exe", network: "Windows 唯一主推免费开源 Clash Verge Rev（选 x64-setup.exe）", warning: "不要下载源码包、ARM 版或来源不明的第三方修改压缩包。" },
+  "windows-arm": { label: "Windows ARM 电脑", system: "Windows 11 (ARM64)", file: "Clash Verge Rev 选择名称含 arm64 的正式安装包", network: "在 Clash Verge Rev 官方发布页选择 arm64 版本", warning: "常见于高通骁龙芯片笔记本，不要强行装错架构。" },
+  "mac-apple": { label: "Mac 苹果芯片", system: "macOS Apple Silicon", file: "Clash Verge Rev 选择 aarch64.dmg", network: "免费开源候选 Clash Verge Rev（M1/M2/M3/M4 选 aarch64.dmg）", warning: "点左上角苹果图标 → 关于本机，看到 Apple M 系列即选 aarch64。" },
+  "mac-intel": { label: "Mac Intel 芯片", system: "macOS Intel", file: "Clash Verge Rev 选择 x64.dmg", network: "免费开源候选 Clash Verge Rev（Intel 老款选 x64.dmg）", warning: "较老系统注意看清发布页标注的最低 macOS 版本要求。" },
+  android: { label: "Android 手机/平板", system: "Android 8.0+", file: "FlClash 选择 android-arm64.apk（老旧 32 位机选 armv7）", network: "免费开源候选 FlClash（直接从 GitHub 官方发布页下 arm64 APK）", warning: "不要装群文件、网盘 APK 或所谓去限制魔改版。" },
+  ios: { label: "iPhone / iPad", system: "iOS / iPadOS", file: "仅从 Apple App Store 安装，绝不装来路不明的 IPA", network: "免费开源候选 Hiddify（App Store 正规上架、免费无广告、兼容 Clash 订阅）", warning: "需要非大陆区 Apple ID 仅在 App Store 商店里登录，切勿登录系统 iCloud。" },
 };
 
 export default function DeviceChooser({ context = "downloads" }: { context?: "downloads" | "network" }) {
   const [selected, setSelected] = useState<DeviceKey>("windows-x64");
   const device = devices[selected];
   return (
-    <div className="device-chooser">
-      <div className="device-chooser-copy"><span>设备助手</span><h2>先选你的设备，再看下载文件</h2><p>不知道芯片或安装包名称时不要猜。这里先给出安全的选择方向，最终仍以官方发布页为准。</p></div>
-      <div className="device-options" aria-label="选择设备">
-        {(Object.keys(devices) as DeviceKey[]).map((key) => <button type="button" aria-pressed={selected === key} key={key} onClick={() => setSelected(key)}>{devices[key].label}</button>)}
+    <div className="a3-card" style={{ padding: 22, display: "grid", gap: 16 }}>
+      <div>
+        <span className="a3-pill a3-pill-ok">设备速选</span>
+        <h2 style={{ margin: "8px 0 4px", fontSize: 21, fontWeight: 800 }}>先点你的设备，直接告诉你选哪个文件</h2>
+        <p style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>四个系统各只留一款免费开源软件，看不懂文件名时对照下面就行。</p>
       </div>
-      <div className="device-result" aria-live="polite">
-        <div><small>识别结果</small><strong>{device.system}</strong></div>
-        <div><small>{context === "network" ? "客户端建议" : "下载文件"}</small><p>{context === "network" ? device.network : device.file}</p></div>
-        <div className="device-warning"><small>不要踩坑</small><p>{device.warning}</p></div>
+      <div className="a3-chips" aria-label="选择设备">
+        {(Object.keys(devices) as DeviceKey[]).map((key) => (
+          <button type="button" className="a3-chip" aria-pressed={selected === key} key={key} onClick={() => setSelected(key)}>
+            {devices[key].label}
+          </button>
+        ))}
+      </div>
+      <div className="a3-grid-3" aria-live="polite">
+        <div style={{ padding: 14, borderRadius: 12, background: "var(--bg-subtle)" }}>
+          <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-3)" }}>设备系统</small>
+          <strong style={{ display: "block", marginTop: 4 }}>{device.system}</strong>
+        </div>
+        <div style={{ padding: 14, borderRadius: 12, background: "var(--bg-subtle)" }}>
+          <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-3)" }}>{context === "network" ? "唯一推荐开源客户端" : "下载哪个包"}</small>
+          <p style={{ margin: "4px 0 0", fontSize: 13.5, lineHeight: 1.55 }}>{context === "network" ? device.network : device.file}</p>
+        </div>
+        <div style={{ padding: 14, borderRadius: 12, background: "var(--amber-soft)" }}>
+          <small style={{ display: "block", fontSize: 11.5, color: "var(--amber)" }}>避坑提醒</small>
+          <p style={{ margin: "4px 0 0", fontSize: 13.5, lineHeight: 1.55 }}>{device.warning}</p>
+        </div>
       </div>
     </div>
   );

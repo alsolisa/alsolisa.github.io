@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "2.0",
+  "feedVersion": "2026-12-06.1",
+  "lastSyncedAt": "2026-12-06T05:30:00+08:00",
+  "syncState": "ok",
+  "items": [
+    {
+      "id": "frontier-openai-gpt62-release",
+      "version": 1,
+      "category": "ai-frontier",
+      "title": "OpenAI 推出 GPT-6.2 Astra / Sol / Cyber 系列，主力对话与推理全线换代",
+      "summary": "2026 年 12 月初 OpenAI 密集更新旗舰模型线：Astra 主打深度推理与复杂工程、Sol 侧重高频对话与写作响应、Cyber 强化代码审计与安全任务，目前已在 AA 智力榜占据头部位置，部分共享订阅平台也已同步切到新模型。",
+      "publishedDate": "2026-12-06",
+      "upstreamPublishedAt": "2026-12-04 09:00",
+      "firstSeenAt": "2026-12-05 18:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "多来源印证",
+      "sources": [
+        {
+          "name": "Artificial Analysis 实时榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "name": "OpenAI 官方发布页",
+          "url": "https://openai.com/news/"
+        }
+      ],
+      "riskNote": "新模型刚上线阶段的高峰期配额与速率上限随时可能微调，买会员或接 API 前建议先看清对应档位说明。",
+      "frontierTag": "新模型"
+    },
+    {
+      "id": "deal-google-aistudio-free-gemini",
+      "version": 1,
+      "category": "deal",
+      "title": "Google AI Studio 免费 Gemini API：免绑信用卡，每天白嫖高频 Flash 调用额度",
+      "summary": "目前个人开发者门槛最低的官方大厂免费 API：无需绑卡即可申请 Key 调用 Gemini Flash 系列轻量模型（每日最高可达千次级请求限额），做个人脚本、翻译插件或轻量测试完全够用。",
+      "publishedDate": "2026-12-06",
+      "upstreamPublishedAt": "2026-12-05 10:00",
+      "firstSeenAt": "2026-12-05 12:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "官方确认",
+      "sources": [
+        {
+          "name": "Google AI Studio 官方入口",
+          "url": "https://aistudio.google.com/"
+        }
+      ],
+      "riskNote": "免费层提交的内容可能被 Google 用于改进产品（付费层默认不训练），且重度 Pro 模型不含在免费档内，切勿发送敏感隐私数据。",
+      "affiliateUrl": null,
+      "dealMeta": {
+        "productName": "Google Gemini API（AI Studio 免费层）",
+        "benefitSummary": "免绑卡直接创建官方 API Key 调用 Flash 模型",
+        "priceOrQuota": "$0 / 月（每日按子模型提供高频免费请求限额）",
+        "requirements": "普通 Google 账号 + 可访问海外服务的网络",
+        "needsInviteOrNewAccount": "无需邀请码，新老 Google 账号均可开启",
+        "couponCode": null,
+        "windowText": "长期官方免费档，具体 RPM/RPD 以后台配额页为准"
+      },
+      "initialQuickCounts": {
+        "stillWorks": 0,
+        "expired": 0,
+        "claimed": 0
+      },
+      "initialShortNotes": []
+    },
+    {
+      "id": "frontier-claude-fable52-and-credits",
+      "version": 1,
+      "category": "ai-frontier",
+      "title": "Claude Fable 5.2 领跑智力榜，另附 Claude 高级会员隐藏月度 API 赠金提醒",
+      "summary": "Anthropic 新一代 Claude Fable 5.2 在复杂编程与推理基准表现强势，同时上线 Amazon Bedrock 托管智能体支持；另提醒已订阅 Claude Team / Max / Ultra 的用户：关联 Claude Console 组织后通常可手动激活每月配套 API 额度，别白白浪费。",
+      "publishedDate": "2026-12-06",
+      "upstreamPublishedAt": "2026-12-04 14:00",
+      "firstSeenAt": "2026-12-05 20:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "多来源印证",
+      "sources": [
+        {
+          "name": "Artificial Analysis 实时榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "name": "Anthropic 官方动态",
+          "url": "https://www.anthropic.com/news"
+        }
+      ],
+      "riskNote": "配套 API 额度不会自动到账聊天账号，需按官网要求手动绑定 Console 组织，且仅限高阶套餐档位。",
+      "frontierTag": "额度调整"
+    },
+    {
+      "id": "deal-modal-30-monthly-gpu",
+      "version": 1,
+      "category": "deal",
+      "title": "Modal 无服务器 GPU 云算力：注册基础档每月白送 $30 算力，空闲归零不计费",
+      "summary": "由前 Spotify 工程高管创立的 Serverless GPU 平台，Starter 免费层每月自带 $30 算力额度，写几行 Python 就能秒级拉起云端显卡跑开源模型或生图接口，停跑即归零扣费。",
+      "publishedDate": "2026-12-05",
+      "upstreamPublishedAt": "2026-12-05 08:00",
+      "firstSeenAt": "2026-12-05 16:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "官方确认",
+      "sources": [
+        {
+          "name": "Modal 官方定价页",
+          "url": "https://modal.com/pricing"
+        }
+      ],
+      "riskNote": "高度弹性计费下务必在代码里加最大并发数和超时上限，避免脚本死循环瞬间刷完当月额度。",
+      "affiliateUrl": null,
+      "dealMeta": {
+        "productName": "Modal Starter 免费月度算力",
+        "benefitSummary": "每月 $30 Serverless CPU/GPU 免费算力",
+        "priceOrQuota": "$30 / 月（按实际运行秒数抵扣）",
+        "requirements": "会基础 Python 命令行，需注册账号（部分功能可能需绑卡验证）",
+        "needsInviteOrNewAccount": "无需邀请码",
+        "couponCode": null,
+        "windowText": "长期官方入门档，细则以 Modal 定价页为准"
+      },
+      "initialQuickCounts": {
+        "stillWorks": 0,
+        "expired": 0,
+        "claimed": 0
+      },
+      "initialShortNotes": []
+    },
+    {
+      "id": "deal-meta-muse-48h-1b-tokens",
+      "version": 1,
+      "category": "deal",
+      "title": "Meta Muse 开放多地区注册：新号 48 小时内填邀请码立领 10 亿 Token（附防锁区要点）",
+      "summary": "Meta 云端智能体 Muse（搭载 AA 50 分 Muse Wonder 模型，支持关机后台跑网页任务）已拓展至美/加/新/日等地区；新账号注册后 48 小时内进 Settings → Redeem Token 填有效码，双方立得 10 亿免费额度。",
+      "publishedDate": "2026-12-05",
+      "upstreamPublishedAt": "2026-12-05 12:00",
+      "firstSeenAt": "2026-12-05 20:30",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "多来源印证",
+      "sources": [
+        {
+          "name": "Artificial Analysis（Muse Wonder 评测）",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        }
+      ],
+      "riskNote": "每号仅限填 1 次且超时 48 小时入口自动关闭；注册须用纯净开放区 IP 并通过 18+ 验证，避开候补名单。",
+      "affiliateUrl": null,
+      "dealMeta": {
+        "productName": "Meta Muse 新号邀请奖励",
+        "benefitSummary": "注册 48 小时内填码，新老双方各得 10 亿 Token",
+        "priceOrQuota": "+10 亿 Token / 新号（满 30 位新用户上限可达 300 亿）",
+        "requirements": "美 / 加 / 新 / 日纯净节点 + 常用海外邮箱 + 18+ 年龄核验",
+        "needsInviteOrNewAccount": "仅限全新注册且 48 小时内未填过码的账号",
+        "couponCode": null,
+        "windowText": "官方邀请活动进行中，风控与开放区随时可能调整"
+      },
+      "initialQuickCounts": {
+        "stillWorks": 0,
+        "expired": 0,
+        "claimed": 0
+      },
+      "initialShortNotes": []
+    },
+    {
+      "id": "deal-experiential-0markup-gateway",
+      "version": 1,
+      "category": "deal",
+      "title": "Experiential Labs 0% 加价统一网关：$1 验卡解锁免费核心模型与赠送测试额度",
+      "summary": "开源 AI 网关 Experiential Labs 支持一个 Key 调用近千款模型且对官方价 0% 加价；通过 $1 银行卡防刷验证后，可解锁免费档核心模型（如 DeepSeek V4.1 Flash）与入门测试积分，也支持自带上游 Key（BYOK）。",
+      "publishedDate": "2026-12-05",
+      "upstreamPublishedAt": "2026-12-04 20:00",
+      "firstSeenAt": "2026-12-05 22:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "官方确认",
+      "sources": [
+        {
+          "name": "Experiential Labs 平台入口",
+          "url": "https://platform.experientiallabs.ai/r/pnzcvc0y"
+        }
+      ],
+      "riskNote": "海外社区普遍提醒：完成 $1 验卡后务必进 Credits 页面设置预算上限，并关闭不需要的自动续充或超额扣费开关。",
+      "affiliateUrl": "https://platform.experientiallabs.ai/r/pnzcvc0y",
+      "dealMeta": {
+        "productName": "Experiential Labs 统一模型网关",
+        "benefitSummary": "0% 加价透明路由 + 验卡解锁免费核心模型车道",
+        "priceOrQuota": "Free $0/月（需 $1 验卡） / Pro $20/月含等值额度",
+        "requirements": "支持外币结算的银行卡（用于防刷验卡）与海外常用邮箱",
+        "needsInviteOrNewAccount": "通过推广链接注册即可，不影响官方活动权益",
+        "couponCode": null,
+        "windowText": "长期开放，具体赠送额度与模型名单以官网 Credits 页为准",
+        "affiliateDisclosure": "此入口包含本站推广关系，不会增加你的任何费用。"
+      },
+      "initialQuickCounts": {
+        "stillWorks": 0,
+        "expired": 0,
+        "claimed": 0
+      },
+      "initialShortNotes": []
+    },
+    {
+      "id": "frontier-deepseek-v41-flash-cost",
+      "version": 1,
+      "category": "ai-frontier",
+      "title": "DeepSeek-V4.1-Flash 铺开多家无审查与聚合网关：百万 Token 成本下探至 $0.011 起",
+      "summary": "DeepSeek 面向高频编码与自动化代理优化的 V4.1-Flash 已迅速上线 Unlid、Experiential Labs 等第三方 API 平台，输入端价格压到每百万 Token 美分级，大幅拉低长任务 Agent 的批量跑单成本。",
+      "publishedDate": "2026-12-04",
+      "upstreamPublishedAt": "2026-12-04 06:00",
+      "firstSeenAt": "2026-12-05 10:00",
+      "lastVerifiedAt": "2026-12-06 05:20",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "多来源印证",
+      "sources": [
+        {
+          "name": "Unlid 模型价格入口",
+          "url": "https://unlid.ai/r/exjqa3xd"
+        },
+        {
+          "name": "Artificial Analysis 实时榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        }
+      ],
+      "riskNote": "第三方托管节点的并发限流和输出速度各不相同，投入高频脚本前建议先小额压测实际吞吐。",
+      "frontierTag": "价格变化"
+    }
+  ]
+}

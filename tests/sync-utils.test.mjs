@@ -313,10 +313,13 @@ test("定时发布在构建前执行文案与资料新鲜度门禁", async () =>
   assert.match(packageJson.scripts["verify:publish"], /lint:copy/);
   assert.match(copyGate, /发布上限为 45 天/);
   assert.match(copyGate, /推广入口已自动核验/);
-  assert.match(preflightGate, /link\.kind === "client"/);
-  assert.match(preflightGate, /客户端直链未通过安全核验，禁止发布/);
-  assert.match(preflightGate, /证书域名不匹配的旧客户端下载地址/);
+  assert.match(preflightGate, /scanPublishableTextForSecrets/);
+  assert.match(preflightGate, /机场数据必须且只能包含 westdata 与 nexitally/);
+  assert.match(preflightGate, /开源客户端必须覆盖四个平台/);
+  assert.match(preflightGate, /GamsGo AI 订阅清单必须为指定 10 款/);
+  assert.match(preflightGate, /缺少推广码 BTzCM/);
   const syncSource = await readFile(new URL("../scripts/sync-public-data.mjs", import.meta.url), "utf8");
-  assert.match(syncSource, /https:\/\/666\.youtu6\.shop\/#downloads/);
-  assert.doesNotMatch(syncSource, /d\.yoututz\.top/);
+  assert.match(syncSource, /leaderboard-history\.json/);
+  assert.match(syncSource, /public\/feed\.json/);
+  assert.doesNotMatch(syncSource, /youtu6\.shop|d\.yoututz\.top/);
 });

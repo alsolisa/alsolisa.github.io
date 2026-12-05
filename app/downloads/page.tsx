@@ -1,79 +1,242 @@
-import "../content-styles";
-import { allDownloads, type Platform } from "../../data/catalog";
-import localMirrors from "../../data/local-mirrors.json";
-import syncStatus from "../../data/sync-status.json";
-import { getLiveLinkStatus } from "../../data/live-verification";
 import Link from "next/link";
-import { BrandIcon, BrandNotice, PageIntro, PageShell, QuickSummary, SectionHeading, VerificationChip } from "../components/SiteChrome";
-import DeviceChooser from "../components/DeviceChooser";
+import { allDownloads } from "../../data/catalog";
+import clientsData from "../../data/clients-v2.json";
+import type { PlatformClient } from "../../data/upgrade-contracts";
+import { getLiveLinkStatus } from "../../data/live-verification";
+import { PageShell } from "../components/SiteChrome";
+import DownloadsHubClient, { type DownloadAppEntry } from "../components/DownloadsHubClient";
 
-const platforms: Platform[] = ["Windows", "macOS", "Android", "iOS", "Web"];
-const releaseChecks: Record<string, (typeof syncStatus.clients)[number]> = Object.fromEntries(syncStatus.clients.map((client) => [client.repository, client]));
+const clients = clientsData as PlatformClient[];
+const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
 
-const mirrorDownloads = localMirrors;
-const clientLabels: Record<string, { product: string; platform: string }> = {
-  "clash-verge-rev/clash-verge-rev": { product: "Clash Verge Rev", platform: "Windows x64" },
-  "2dust/v2rayN": { product: "v2rayN", platform: "Windows x64 桌面版" },
-  "chen08209/FlClash": { product: "FlClash", platform: "Android ARM64" },
-  "hiddify/hiddify-app": { product: "Hiddify", platform: "Windows x64" },
+const brandIconPaths: Record<string, string> = {
+  chatgpt: `${basePath}/brands/chatgpt.jpg`,
+  claude: `${basePath}/brands/claude.jpg`,
+  gemini: `${basePath}/brands/gemini.jpg`,
+  grok: `${basePath}/brands/grok.jpg`,
+  perplexity: `${basePath}/brands/perplexity.jpg`,
+  midjourney: `${basePath}/brands/midjourney.jpg`,
+  youtube: `${basePath}/brands/youtube.jpg`,
+  x: `${basePath}/brands/x.jpg`,
+  tiktok: `${basePath}/brands/tiktok.jpg`,
 };
 
-function formatFileSize(size: number) {
+const clientIconPaths: Record<string, string> = {
+  "clash-verge": `${basePath}/clients/clash-verge.png`,
+  flclash: `${basePath}/clients/flclash.png`,
+  hiddify: `${basePath}/clients/hiddify.svg`,
+};
+
+const downloadRules = [
+  {
+    step: "01",
+    title: "先点你的系统，不看无关链接",
+    desc: "普通 Windows 选 x64、Apple M 系列 Mac 选 aarch64、主流安卓选 arm64，切到对应标签一眼选对包。",
+  },
+  {
+    step: "02",
+    title: "100% 走官方发布页与正版商店",
+    desc: "网络软件全部直连 GitHub 官方 Releases 并附 SHA-256 指纹；手机应用只给 App Store / Google Play 链接。",
+  },
+  {
+    step: "03",
+    title: "客户端免费开源，但需导入订阅",
+    desc: "代理客户端本身完全免费且无广告，装好后导入你的机场订阅链接或自建节点配置才能正常联网。",
+  },
+];
+
+function formatFileSize(size?: number | null) {
+  if (!size) return "商店安装";
   return size >= 1024 * 1024 ? `${(size / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(size / 1024)} KB`;
 }
 
 export const metadata = {
-  title: "官方下载与已校验文件",
-  description: "先选设备，再打开官网、应用商店或项目发布页；开源客户端直接列出当前文件、大小和SHA-256，状态随自动检查更新。",
-  alternates: { canonical: `${process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : ""}/downloads/` },
+  title: "官方下载中心｜四系统免费开源客户端与正版软件直达",
+  description: "按 Windows、Mac、Android、iPhone/iPad 与网页版一键切换：精选免费开源网络客户端直链（附 SHA-256 指纹一键复制）及主流 AI、海外应用官网正版入口。",
+  alternates: { canonical: `${basePath}/downloads/` },
 };
 
 export default function DownloadsPage() {
-  const basePath = process.env.GITHUB_PAGES === "true" ? "/digital-tools-guide" : "";
+  const appEntries: DownloadAppEntry[] = allDownloads
+    .filter((d): d is typeof d & { category: "AI" | "常用应用" } => d.category === "AI" || d.category === "常用应用")
+    .map((d) => ({
+      platform: d.platform,
+      product: d.product,
+      slug: d.slug,
+      category: d.category,
+      label: d.label,
+      url: d.url,
+      source: d.source,
+      verified: getLiveLinkStatus([d.url]) === "verified",
+      iconSrc: brandIconPaths[d.slug] || null,
+    }));
+
   return (
     <PageShell>
-      <PageIntro eyebrow="下载中心 · 先选设备" title="下载只认官方入口" lead="这里整理 AI、常用应用和网络客户端：闭源应用只指向官网或应用商店；开源客户端直接给出当前官方文件，并标出版本、大小和文件指纹。" artwork={{ src: "/illustrations/official-downloads-v4.webp", alt: "唯一官方母档沿保管轨道经过两条孔位完全一致的完整性检查带，再分配到四种尺寸不同的本地文件包", caption: "先确认来源，再选择与你设备对应的版本" }} />
-      <QuickSummary title="下载前只记住三条" points={["先选自己的系统，不要凭文件名猜", "核对官网域名、开发者名称和版本", "商店搜不到时先看地区教程，不下载破解版", "四项开源客户端都有官方文件直链；其中三项另有本站校验备份"]} action={{ label: "看应用商店地区教程", href: "/stores" }} />
-      <div className="download-brand-note"><BrandNotice /></div>
-      <section className="content-section device-section"><DeviceChooser /></section>
-      <section className="content-section mirror-section" id="mirror">
-        <SectionHeading index="直接下载" title="当前版开源客户端，直接给出对应的官方文件" lead="发布程序会从每个项目的官方Release自动选中指定设备文件，并核对版本、大小与SHA-256。无需先进入GitHub页面寻找文件。" />
-        <div className="official-file-grid">{syncStatus.clients.map((release) => {
-          const label = clientLabels[release.repository];
-          const assetUrl = "assetUrl" in release && typeof release.assetUrl === "string" ? release.assetUrl : null;
-          const assetName = "assetName" in release && typeof release.assetName === "string" ? release.assetName : null;
-          const assetSize = "assetSize" in release && typeof release.assetSize === "number" ? release.assetSize : null;
-          const assetSha256 = "assetSha256" in release && typeof release.assetSha256 === "string" ? release.assetSha256 : null;
-          if (!label || !assetUrl || !assetName || !assetSize || !assetSha256) return null;
-          return <article key={release.repository}><div><span>{label.platform}</span><strong>官方文件已自动核验</strong></div><h2>{label.product}</h2><p>{assetName}</p><dl><div><dt>当前版本</dt><dd>{"version" in release ? release.version : "已核验"}</dd></div><div><dt>文件大小</dt><dd>{formatFileSize(assetSize)}</dd></div><div><dt>SHA-256</dt><dd><code>{assetSha256}</code></dd></div></dl><a href={assetUrl}>直接下载官方文件 ↓</a></article>;
-        })}</div>
-        <div className="mirror-safety-note"><strong>本站备用文件是什么？</strong><p>下方三项文件同样取自项目官方Release，并保存在本站，适合GitHub下载不稳定时使用。v2rayN的Windows文件超过本站单文件限制，所以提供上方的官方ZIP直链；苹果商店软件、ChatGPT、YouTube等闭源产品仍必须通过官方入口安装。</p></div>
-        <SectionHeading index="本站备用" title="GitHub下载不稳定时，使用本站三项已校验备份" lead="只有备份版本与本轮官方当前版本完全一致时，下载按钮才会显示。新版发布、读取失败或文件校验不一致都会自动阻止发布。" />
-        <div className="mirror-grid">{mirrorDownloads.map((item) => {
-          const release = releaseChecks[item.repository];
-          const observedVersion = release && "version" in release && typeof release.version === "string" ? release.version : null;
-          const sameVersionSnapshot = release?.state === "ok" || (release?.state === "stale" && "detectedVersion" in release && release.detectedVersion === observedVersion);
-          const currentVersion = sameVersionSnapshot ? observedVersion : null;
-          const fresh = Boolean(currentVersion) && currentVersion === item.version;
-          const versionState = !sameVersionSnapshot ? "本轮官方版本检查失败，备用文件暂停" : fresh ? (release?.state === "stale" ? "版本一致 · 使用最近可信校验" : "版本已核对") : "新版已发布，备用文件暂停";
-          return <article key={item.product} className={!fresh ? "mirror-stale" : ""}><div className="mirror-head"><span>{item.platform}</span><strong>{versionState}</strong></div><h2>{item.product}</h2><p className="mirror-file">{item.file}</p><dl><div><dt>本站文件</dt><dd>{item.version} · {formatFileSize(item.sizeBytes)}</dd></div><div><dt>官方当前版</dt><dd>{currentVersion || (observedVersion ? `${observedVersion}（上次核验）` : "本轮未读取成功")}</dd></div><div><dt>SHA-256</dt><dd><code>{item.sha256}</code></dd></div></dl>{fresh ? <a className="mirror-download" href={`${basePath}/mirror/${item.file}`} download>从本站下载已校验文件 ↓</a> : <p className="mirror-paused">为避免提供无法确认是否最新的文件，本站下载已自动隐藏。请先使用官方发布页。</p>}<div className="mirror-links"><a href={item.official} target="_blank" rel="noopener noreferrer">官方发布页 ↗</a><a href={item.project} target="_blank" rel="noopener noreferrer">源码 ↗</a><a href={item.license} target="_blank" rel="noopener noreferrer">许可证 ↗</a></div></article>;
-        })}</div>
-        <div className="checksum-help"><strong>SHA-256是什么？</strong><div><p>它像文件的“指纹”。下载后计算出的字符串与页面完全一致，说明文件在传输中没有发生变化；它不能代替杀毒扫描，也不代表软件绝对没有风险。</p><details className="checksum-steps"><summary>Windows小白：展开查看校验步骤</summary><ol><li>打开下载文件所在的文件夹。</li><li>在文件夹地址栏输入 <code>powershell</code> 并按回车。</li><li>输入 <code>Get-FileHash &quot;.\文件名.exe&quot; -Algorithm SHA256</code>，把“文件名”换成实际名称。</li><li>把出现的Hash与本页SHA-256逐字比较；不一致就删除文件，不要安装。</li></ol></details><p className="android-check-note"><strong>Android：</strong>如果不会在手机上校验，优先从官方项目页直接下载，并在安装前让系统安全检查；不要为了安装而关闭所有安全保护。</p></div></div>
-      </section>
-      <section className="content-section download-explainer"><div className="selection-disclosure"><strong>网络客户端不是网络套餐</strong><p>Clash Verge、v2rayN、Shadowrocket等软件负责建立连接，但通常还需要你从服务商获得自己的订阅链接。只安装软件不会自动获得节点。</p></div></section>
-      <nav className="platform-nav" aria-label="按系统查看下载">{platforms.map((platform) => <a href={`#${platform.toLowerCase()}`} key={platform}>{platform}</a>)}</nav>
-      {platforms.map((platform, index) => {
-        const downloads = allDownloads.filter((download) => download.platform === platform);
-        return (
-          <section className={`content-section download-platform ${index % 2 ? "soft-section" : ""}`} id={platform.toLowerCase()} key={platform}>
-            <SectionHeading index={String(index + 1).padStart(2, "0")} title={platform === "Web" ? "网页版入口" : `${platform} 官方下载`} lead={`${downloads.length} 个已经整理的官方入口`} />
-            <div className="download-directory">
-              {downloads.map((download) => <article key={`${download.platform}-${download.product}-${download.url}`}><BrandIcon slug={download.slug} name={download.product} size="small" /><div><span className="directory-category">{download.category}</span><h2>{download.product}</h2><p>{download.label}</p></div><VerificationChip status={getLiveLinkStatus([download.url])} /><a href={download.url} target="_blank" rel="noopener noreferrer">打开官方来源 ↗</a><Link className="guide-link" href={download.category === "AI" ? `/ai/${download.slug}` : download.category === "常用应用" ? `/apps/${download.slug}` : "/nodes#downloads"}>{download.category === "网络客户端" ? "先看使用说明" : "查看教程"}</Link></article>)}
+      <div className="a3-wrap">
+        {/* Flagship Hero */}
+        <section className="a3-hero-split">
+          <div>
+            <span className="a3-kicker">
+              <span className="a3-kicker-dot" aria-hidden="true" />
+              官方下载中心 · 拒绝山寨打包与破解木马
+            </span>
+            <h1 className="a3-h1">
+              先选你的设备，
+              <br />
+              <em>只下官方正版与开源包。</em>
+            </h1>
+            <p className="a3-lead">
+              不再把几十个杂乱链接堆成一长页——在下方点一下你手里的设备系统，直接拿到最新同步的免费开源网络客户端（附 <strong>SHA-256 一键复制校验</strong>）以及主流 AI 和常用海外应用的正版官方入口。
+            </p>
+            <div className="a3-actions">
+              <a className="a3-btn a3-btn-primary" href="#download-hub">选设备立即下载 ↓</a>
+              <Link className="a3-btn a3-btn-dark" href="/nodes#downloads" prefetch={false}>
+                客户端导入教程 →
+              </Link>
+              <Link className="a3-btn a3-btn-ghost" href="/stores" prefetch={false}>
+                外区应用商店攻略
+              </Link>
             </div>
-          </section>
-        );
-      })}
-      <section className="content-section security-alert-wide"><span>!</span><div><h2>看到这些情况先不要安装</h2><p>页面要求关闭杀毒软件、安装描述文件、输入Apple ID密码、使用共享账号或从网盘下载“特别版”时，请立即停止。回到本页重新打开官方入口。</p></div></section>
+          </div>
+
+          {/* Right Clean 3-Rule Trust Card */}
+          <aside
+            className="a3-card"
+            style={{ padding: 24, display: "grid", gap: 14, boxShadow: "var(--shadow-md)" }}
+            aria-label="下载前三条安全原则"
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+              <strong style={{ fontSize: 16 }}>下载前记住这 3 条，绝不踩坑</strong>
+              <span className="a3-pill a3-pill-ok tabular" style={{ fontSize: 11.5 }}>6 小时自动同步版本</span>
+            </div>
+
+            <div style={{ display: "grid", gap: 10 }}>
+              {downloadRules.map((rule) => (
+                <div
+                  key={rule.step}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "32px minmax(0, 1fr)",
+                    gap: 12,
+                    alignItems: "start",
+                    padding: "12px 14px",
+                    borderRadius: 12,
+                    background: "var(--bg-subtle)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <span
+                    className="tabular"
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 9,
+                      background: "var(--accent-soft)",
+                      color: "var(--accent)",
+                      fontSize: 12.5,
+                      fontWeight: 850,
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    {rule.step}
+                  </span>
+                  <div>
+                    <strong style={{ display: "block", fontSize: 14.5, marginBottom: 3 }}>{rule.title}</strong>
+                    <span style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--ink-2)" }}>{rule.desc}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </section>
+
+        {/* Section 01: Interactive Device-First Download Console */}
+        <section className="a3-section" id="download-hub">
+          <div className="a3-section-head">
+            <div>
+              <span className="a3-kicker">01 / 按设备一键筛出可用安装包</span>
+              <h2>点一下你正在用的系统，直接下官方包</h2>
+            </div>
+            <p>每个系统只展示你真正用得上的开源主力客户端与官方正版应用，彻底告别满屏重复链接。</p>
+          </div>
+
+          <DownloadsHubClient clients={clients} apps={appEntries} clientIcons={clientIconPaths} />
+        </section>
+
+        {/* Section 02: Bird's-Eye Version Matrix for All 4 Systems */}
+        <section className="a3-section" id="clients">
+          <div className="a3-section-head">
+            <div>
+              <span className="a3-kicker">02 / 全平台开源版本速查表</span>
+              <h2>四系统 5 款开源主力最新同步版本一览</h2>
+            </div>
+            <p>适合多设备用户一次核对最新版本号、安装包大小与官方仓库入口。</p>
+          </div>
+
+          <div className="a3-card" style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 680, fontSize: 13.5 }} className="tabular">
+              <thead>
+                <tr style={{ background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", textAlign: "left" }}>
+                  <th style={{ padding: "13px 16px", fontWeight: 800 }}>平台</th>
+                  <th style={{ padding: "13px 16px", fontWeight: 800 }}>免费开源客户端</th>
+                  <th style={{ padding: "13px 16px", fontWeight: 800 }}>当前版本</th>
+                  <th style={{ padding: "13px 16px", fontWeight: 800 }}>推荐包 / 大小</th>
+                  <th style={{ padding: "13px 16px", fontWeight: 800 }}>官方直达</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clients.map((client, idx) => (
+                  <tr
+                    key={`summary-${client.id}`}
+                    style={{ borderBottom: idx < clients.length - 1 ? "1px solid var(--border)" : "none" }}
+                  >
+                    <td style={{ padding: "13px 16px", fontWeight: 750, whiteSpace: "nowrap" }}>{client.platformLabel}</td>
+                    <td style={{ padding: "13px 16px", fontWeight: 800, color: "var(--ink)" }}>{client.name}</td>
+                    <td style={{ padding: "13px 16px" }}>
+                      <span className="a3-pill a3-pill-ok" style={{ fontSize: 11.5 }}>{client.version || "最新"}</span>
+                    </td>
+                    <td style={{ padding: "13px 16px", color: "var(--ink-2)" }}>
+                      {client.directAssetName ? `${client.directAssetName} (${formatFileSize(client.directAssetSizeBytes)})` : "Apple App Store 官方版"}
+                    </td>
+                    <td style={{ padding: "13px 16px", whiteSpace: "nowrap" }}>
+                      {client.directDownloadUrl ? (
+                        <a
+                          href={client.directDownloadUrl}
+                          style={{ color: "var(--accent)", fontWeight: 750, marginRight: 12 }}
+                        >
+                          直接下载 ↓
+                        </a>
+                      ) : null}
+                      {client.officialReleaseUrl && (
+                        <a
+                          href={client.officialReleaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--ink-2)", fontWeight: 700 }}
+                        >
+                          发布页 / 商店 ↗
+                        </a>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="a3-callout" style={{ marginTop: 18, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
+            <div>
+              <strong>苹果 App Store 搜不到软件，或需要准备美区 / 外区商店账号？</strong>
+              <p>查看我们单独整理的外区 Apple ID 与 Google Play 合规切换指南，避免误登 iCloud 造成锁机风险。</p>
+            </div>
+            <Link className="a3-btn a3-btn-primary a3-btn-sm" href="/stores" prefetch={false}>
+              查看外区应用商店教程 →
+            </Link>
+          </div>
+        </section>
+      </div>
     </PageShell>
   );
 }

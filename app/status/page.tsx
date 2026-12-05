@@ -22,7 +22,7 @@ const stateLabels: Record<string, string> = {
   conflict: "同页价格冲突，已隐藏",
 };
 
-const networkSampleTargets = ["Nexitally", "WestData", "TAG", "悠兔 Youtu", "BoostNet"];
+const networkSampleTargets = ["西部数据 WestData", "奶昔 Nexitally"];
 type PriceHistoryItem = { changedAt: string; type: "gamsgo-price"; slug: string; before: { currency: string; value: number } | null; after: { currency: string; value: number }; sourceUrl: string };
 
 function timeLabel(value: string) {

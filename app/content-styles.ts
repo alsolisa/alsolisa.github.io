@@ -1,2 +1,1 @@
-import "./globals.css";
-import "./award-system.css";
+import "./site.css";

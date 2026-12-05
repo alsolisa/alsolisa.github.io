@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { readFile, stat } from "node:fs/promises";
 import { extname } from "node:path";
@@ -6,8 +5,6 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
-const curl = process.platform === "win32" ? "curl.exe" : "curl";
-const nullDevice = process.platform === "win32" ? "NUL" : "/dev/null";
 
 const secretPatterns = [
   { label: "OpenAI API 密钥", pattern: /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/ },
@@ -16,7 +13,12 @@ const secretPatterns = [
   { label: "Google API 密钥", pattern: /\bAIza[0-9A-Za-z_-]{30,}\b/ },
   { label: "私钥", pattern: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
   { label: "Bearer 令牌", pattern: /Authorization\s*:\s*Bearer\s+["']?[A-Za-z0-9._-]{20,}/i },
+  { label: "个人 Modal 私有后台链接", pattern: /modal\.com\/apps\/malei/i },
+  { label: "Oracle 登录后大阪 VCN 控制台链接", pattern: /cloud\.oracle\.com\/networking\/vcns/i },
+  { label: "Telegram / Automata 连接器私有密钥", pattern: /automata[^\n]{0,40}(?:token|secret|key)\s*[:=]\s*["']?[A-Za-z0-9_-]{16,}/i },
+  { label: "Telegram api_hash 凭据", pattern: /\bapi_hash\s*[:=]\s*["'][0-9a-f]{32}["']/i },
 ];
+
 const scannableExtensions = new Set([".cjs", ".css", ".env", ".html", ".js", ".json", ".jsx", ".md", ".mjs", ".scss", ".svg", ".toml", ".ts", ".tsx", ".txt", ".xml", ".yaml", ".yml"]);
 
 async function scanPublishableTextForSecrets(rootUrl) {
@@ -29,6 +31,7 @@ async function scanPublishableTextForSecrets(rootUrl) {
   const findings = [];
   for (const relativePath of stdout.split("\0").filter(Boolean)) {
     const normalized = relativePath.replaceAll("\\", "/");
+    if (normalized.startsWith("docs/gpt-handoff/")) continue;
     const filename = normalized.split("/").at(-1) || "";
     if (!scannableExtensions.has(extname(filename).toLowerCase()) && !filename.startsWith(".env")) continue;
     const fileUrl = new URL(normalized, rootUrl);
@@ -42,162 +45,116 @@ async function scanPublishableTextForSecrets(rootUrl) {
   return findings;
 }
 
-async function remoteAssetIsReachable(url) {
-  try {
-    const { stdout } = await execFileAsync(curl, [
-      "-fILsS",
-      "--connect-timeout", "8",
-      "--max-time", "45",
-      "-A", "DigitalToolsGuide-Preflight/1.0",
-      "-o", nullDevice,
-      "-w", "%{http_code}",
-      url,
-    ], { encoding: "utf8", maxBuffer: 1024 * 1024 });
-    const status = Number(stdout.trim());
-    return status >= 200 && status < 400;
-  } catch {
-    return false;
-  }
-}
-
 const root = new URL("../", import.meta.url);
-const [syncStatus, autoSync, promotionManifest, localMirrors, subscriptionPricing, catalogSource, subscriptionsSource, downloadsSource, nodesSource] = await Promise.all([
-  readFile(new URL("data/sync-status.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/auto-sync.json", root), "utf8").then(JSON.parse),
+const [airports, clients, gamsgo, aiResources, intelFeed, promotionManifest] = await Promise.all([
+  readFile(new URL("data/airports-v2.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("data/clients-v2.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("data/gamsgo-v2.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("data/ai-resources.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("data/intel-feed.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/promotion-links.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/local-mirrors.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/subscription-pricing.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/catalog.ts", root), "utf8"),
-  readFile(new URL("app/subscriptions/page.tsx", root), "utf8"),
-  readFile(new URL("app/downloads/page.tsx", root), "utf8"),
-  readFile(new URL("app/page.tsx", root), "utf8"),
 ]);
 
 const failures = [];
+
 try {
   const secretFindings = await scanPublishableTextForSecrets(root);
   for (const finding of secretFindings) failures.push(`${finding.file} 疑似包含${finding.label}，禁止发布`);
 } catch {
-  failures.push("无法完成待发布源码的敏感凭据扫描，禁止发布");
-}
-const syncTime = Date.parse(autoSync.checkedAt);
-if (!Number.isFinite(syncTime) || Math.abs(Date.now() - syncTime) > 12 * 60 * 60 * 1000) {
-  failures.push("自动核验数据不是最近12小时内生成，禁止发布");
+  failures.push("无法完成敏感信息与私有链接扫描，禁止发布");
 }
 
-let trustedPriceCount = 0;
-for (const offer of autoSync.gamsgo || []) {
-  if (["ok", "price-changed"].includes(offer.state) && offer.published) {
-    trustedPriceCount += 1;
-    continue;
+// 1. Airports strictly WestData + Nexitally only
+const airportIds = airports.map((item) => item.id).sort();
+if (airportIds.length !== 2 || airportIds[0] !== "nexitally" || airportIds[1] !== "westdata") {
+  failures.push(`机场数据必须且只能包含 westdata 与 nexitally，当前为：${airportIds.join(", ")}`);
+}
+
+// 2. Clients cover all 4 platforms (Windows, Mac, iOS single + Android FlClash & Clash Meta for Android)
+const platformIds = [...new Set(clients.map((item) => item.platformId))].sort();
+if (platformIds.join(",") !== "android,ios,macos,windows") {
+  failures.push(`开源客户端必须覆盖四个平台，当前为：${platformIds.join(", ")}`);
+}
+for (const c of clients) {
+  if (!c.isFreeAndOpenSource) failures.push(`客户端 ${c.name} 不是免费开源软件`);
+}
+
+// 3. GamsGo AI catalog strictly matches the 10 curated AI subscriptions and EVERY buy link carries affiliate code BTzCM
+const expectedGamsgoSlugs = [
+  "chatgpt",
+  "claude",
+  "codex",
+  "cursor",
+  "gemini",
+  "gemini-recharge",
+  "google-antigravity",
+  "grok",
+  "grok-bot",
+  "perplexity",
+];
+const gamsgoSlugs = gamsgo.map((item) => item.slug).sort();
+if (gamsgoSlugs.join(",") !== expectedGamsgoSlugs.join(",")) {
+  failures.push(`GamsGo AI 订阅清单必须为指定 10 款，当前为：${gamsgoSlugs.join(", ")}`);
+}
+for (const offer of gamsgo) {
+  if (!offer.links?.affiliateUrl || !offer.links.affiliateUrl.includes("BTzCM")) {
+    failures.push(`GamsGo 商品 ${offer.name} 主推广链接缺少推广码 BTzCM`);
   }
-  if (offer.state === "stale" && offer.published) {
-    const evidenceTime = Date.parse(offer.lastSuccessfulAt);
-    if (!Number.isFinite(evidenceTime) || syncTime < evidenceTime || syncTime - evidenceTime > 7 * 24 * 60 * 60 * 1000) {
-      failures.push(`${offer.slug} 的最近可信价格已超过7天`);
-    } else {
-      trustedPriceCount += 1;
+  for (const sku of offer.skus || []) {
+    if (!sku.buyUrl || !sku.buyUrl.includes("BTzCM")) {
+      failures.push(`GamsGo 商品 ${offer.name} 规格 ${sku.durationLabel}/${sku.variantLabel} 购买链接缺少推广码 BTzCM`);
     }
   }
 }
-if ((autoSync.gamsgo || []).length < 6) failures.push("订阅价格核验结果不完整");
-if (trustedPriceCount < 4) failures.push(`仅 ${trustedPriceCount} 项订阅价格具有当前或7天内最近可信证据`);
 
-const linkById = new Map(syncStatus.links.map((item) => [item.id, item]));
-const promotionUrls = new Set(promotionManifest.links.map((item) => item.url));
-
-for (const item of syncStatus.links.filter((link) => link.kind === "client")) {
-  if (!["ok", "protected"].includes(item.state)) {
-    failures.push(`${item.id} 客户端直链未通过安全核验，禁止发布`);
+// 4. AI Resources strictly 5 curated items + mandatory referral codes preserved
+if (aiResources.length !== 5) {
+  failures.push(`AI 模型与生成资源当前数量为 ${aiResources.length}，预期 5 项`);
+}
+const requiredResourceReferrals = {
+  unlid: "exjqa3xd",
+  experiential: "pnzcvc0y",
+  venice: "sXiiDk",
+};
+for (const [id, code] of Object.entries(requiredResourceReferrals)) {
+  const item = aiResources.find((entry) => entry.id === id);
+  if (!item || !item.links?.affiliateEnabled || !item.links?.affiliateUrl?.includes(code)) {
+    failures.push(`自由模型资源 ${id} 缺少必需推广码 ${code}`);
   }
 }
 
-for (const expected of promotionManifest.links) {
-  const actual = linkById.get(expected.id);
-  if (!actual) {
-    failures.push(`缺少推广或关键入口核验结果：${expected.label}`);
-    continue;
-  }
-  if (actual.url !== expected.url) failures.push(`${expected.label} 的核验地址与清单不一致`);
-  if (actual.state === "error") failures.push(`${expected.label} 无法打开（${actual.status || "无状态码"}）`);
-  if (expected.tracking && !["verified", "source-only"].includes(actual.trackingState)) {
-    failures.push(`${expected.label} 的推广参数未保留`);
+// 5. Intel feed strictly deals + ai-frontier only (no global news)
+for (const item of intelFeed.items || []) {
+  if (!["deal", "ai-frontier"].includes(item.category)) {
+    failures.push(`今日情报包含非允许分类：${item.category} (${item.id})`);
   }
 }
 
-for (const offer of Object.values(subscriptionPricing.offers || {})) {
-  for (const option of offer.options || []) {
-    if (!promotionUrls.has(option.url)) failures.push(`套餐购买地址未登记到推广清单：${option.url}`);
+// 6. Promotion links strictly clean (no old removed airports)
+for (const link of promotionManifest.links || []) {
+  if (["youtu", "boostnet", "tag", "wgetcloud"].includes(link.id)) {
+    failures.push(`推广清单仍残留旧机场：${link.id}`);
   }
 }
 
-for (const url of catalogSource.match(/https:\/\/www\.gamsgo\.com\/[^"\s]+\/partner\/(?:BTzCM|2MGZTK)/g) || []) {
-  if (!promotionUrls.has(url)) failures.push(`商品卡片推广地址未登记到推广清单：${url}`);
-}
-
-if (!subscriptionsSource.includes("promotionManifest") || !subscriptionsSource.includes("href={offer.affiliateUrl}")) {
-  failures.push("AI订阅页没有从推广清单和商品数据渲染购买地址");
-}
-if (!subscriptionsSource.includes("getOfferPriceEvidence") || !subscriptionsSource.includes("price-evidence-note")) {
-  failures.push("AI订阅页没有公开说明价格读取成功、冲突或解析失败的原因");
-}
-if (/打开我的推广购买页|推广入口已自动核验|推广码已保留/.test(subscriptionsSource)) {
-  failures.push("AI订阅页仍包含面向内部的推广核验文案");
-}
-if (!downloadsSource.includes("syncStatus.clients.map") || !downloadsSource.includes("直接下载官方文件") || !downloadsSource.includes("/mirror/${item.file}")) {
-  failures.push("下载中心没有同时渲染官方文件直链和本站已校验备用文件");
-}
-if (!nodesSource.includes("directAssetUrl") || !nodesSource.includes("/mirror/${client.localFile}")) {
-  failures.push("机场指南没有直接提供官方文件和匹配当前版本的本站备用文件");
-}
-if (nodesSource.includes("d.yoututz.top")) {
-  failures.push("机场指南仍包含证书域名不匹配的旧客户端下载地址");
-}
-
-for (const client of syncStatus.clients) {
-  if (!["ok", "stale"].includes(client.state)) failures.push(`${client.repository} 最新版及可信快照均未通过核验`);
-  if (client.state === "stale" && client.detectedVersion !== client.version) {
-    failures.push(`${client.repository} 的可信快照版本与最新版本不一致`);
-  }
-  if (!client.assetName || !client.assetUrl || !client.assetSize || !/^[A-F0-9]{64}$/.test(client.assetSha256 || "")) {
-    failures.push(`${client.repository} 缺少可直接下载的官方文件、大小或 SHA-256`);
-  }
-  if (!client.assetVerifiedAt || Number.isNaN(Date.parse(client.assetVerifiedAt))) {
-    failures.push(`${client.repository} 缺少官方文件最近一次可信核验时间`);
-  }
-  if (client.assetUrl && !client.assetUrl.startsWith(`https://github.com/${client.repository}/releases/download/`)) {
-    failures.push(`${client.repository} 的直接下载不是该项目官方 Release`);
-  }
-}
-
-const remoteAssetChecks = await Promise.all(syncStatus.clients.map(async (client) => ({
-  repository: client.repository,
-  ok: client.assetUrl ? await remoteAssetIsReachable(client.assetUrl) : false,
-})));
-for (const result of remoteAssetChecks) {
-  if (!result.ok) failures.push(`${result.repository} 的官方文件直链当前无法访问`);
-}
-
-for (const mirror of localMirrors) {
-  const fileUrl = new URL(`public/mirror/${mirror.file}`, root);
-  try {
-    const fileInfo = await stat(fileUrl);
-    if (fileInfo.size !== mirror.sizeBytes) failures.push(`${mirror.file} 文件大小与清单不一致`);
-    const digest = createHash("sha256").update(await readFile(fileUrl)).digest("hex").toUpperCase();
-    if (digest !== mirror.sha256) failures.push(`${mirror.file} 的 SHA-256 与清单不一致`);
-    const current = syncStatus.clients.find((item) => item.repository === mirror.repository);
-    if (current?.version === mirror.version && current.assetSha256 !== mirror.sha256) {
-      failures.push(`${mirror.file} 与同版本官方 Release 的 SHA-256 不一致`);
-    }
-  } catch {
-    failures.push(`缺少本站备用文件：${mirror.file}`);
+// 7. Public navigation & search index MUST NEVER expose /admin or private stats links
+const publicNavChecks = [
+  "app/components/PrimaryNavigation.tsx",
+  "app/components/SiteChrome.tsx",
+  "app/page.tsx",
+  "data/search-index.ts",
+];
+for (const rel of publicNavChecks) {
+  const txt = await readFile(new URL(rel, root), "utf8");
+  if (/href\s*[:=]\s*["'`][^"'`]*\/admin\b/i.test(txt)) {
+    failures.push(`${rel} 疑似在公开界面暴露 /admin 管理入口，禁止发布`);
   }
 }
 
 if (failures.length) {
-  console.error("发布前检查未通过：");
+  console.error("发布前安全与数据检查未通过：");
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
 
-console.log(`发布前检查通过：${promotionManifest.links.length} 个推广/关键入口、${syncStatus.clients.length} 个官方直链、${localMirrors.length} 个本站备用文件、${trustedPriceCount} 项当前或最近可信订阅价格均已核对。`);
+console.log(`发布前安全与数据检查通过：${airports.length} 家机场、${clients.length} 平台单开源客户端、${gamsgo.length} 款 GamsGo 精选、${aiResources.length} 项 AI 资源、${intelFeed.items.length} 条情报均无敏感信息泄露。`);

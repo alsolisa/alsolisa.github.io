@@ -133,7 +133,7 @@ export interface AppProfile {
   verifiedAt: string;
 }
 
-const checkedAt = "2026-08-14";
+const checkedAt = "2026-12-05";
 const syncedUsdCnyRate = Number(autoSync.exchange?.rates?.CNY);
 const hasSyncedUsdCnyRate = Number.isFinite(syncedUsdCnyRate) && syncedUsdCnyRate > 0;
 
@@ -689,16 +689,11 @@ export const commonApps: AppProfile[] = [
 ];
 
 export const networkClientDownloads = [
-  { platform: "Windows" as Platform, label: "GitHub正式版发布页", url: "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Clash Verge Rev", slug: "clash-verge", category: "网络客户端" as const },
-  { platform: "macOS" as Platform, label: "GitHub正式版发布页", url: "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Clash Verge Rev", slug: "clash-verge", category: "网络客户端" as const },
-  { platform: "Windows" as Platform, label: "GitHub正式版发布页", url: "https://github.com/2dust/v2rayN/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "v2rayN", slug: "v2rayn", category: "网络客户端" as const },
-  { platform: "Android" as Platform, label: "GitHub正式版发布页", url: "https://github.com/chen08209/FlClash/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "FlClash", slug: "flclash", category: "网络客户端" as const },
-  { platform: "Android" as Platform, label: "官方项目发布页", url: "https://github.com/hiddify/hiddify-app/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Hiddify", slug: "hiddify", category: "网络客户端" as const },
-  { platform: "macOS" as Platform, label: "官方项目发布页", url: "https://github.com/hiddify/hiddify-app/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Hiddify", slug: "hiddify", category: "网络客户端" as const },
-  { platform: "iOS" as Platform, label: "Apple App Store", url: "https://apps.apple.com/us/app/shadowrocket/id932747118", source: "app-store" as const, status: "verified" as VerificationStatus, verifiedAt: checkedAt, product: "Shadowrocket", slug: "shadowrocket", category: "网络客户端" as const },
-  { platform: "iOS" as Platform, label: "Apple App Store", url: "https://apps.apple.com/us/app/quantumult-x/id1443988620", source: "app-store" as const, status: "verified" as VerificationStatus, verifiedAt: checkedAt, product: "Quantumult X", slug: "quantumult-x", category: "网络客户端" as const },
-  { platform: "iOS" as Platform, label: "Apple App Store", url: "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349", source: "app-store" as const, status: "verified" as VerificationStatus, verifiedAt: checkedAt, product: "Stash", slug: "stash", category: "网络客户端" as const },
-  { platform: "macOS" as Platform, label: "官方网站", url: "https://nssurge.com/", source: "official" as const, status: "verified" as VerificationStatus, verifiedAt: checkedAt, product: "Surge", slug: "surge", category: "网络客户端" as const },
+  { platform: "Windows" as Platform, label: "GitHub 正式版发布页（免费开源）", url: "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Clash Verge Rev", slug: "clash-verge", category: "网络客户端" as const },
+  { platform: "macOS" as Platform, label: "GitHub 正式版发布页（免费开源）", url: "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Clash Verge Rev", slug: "clash-verge", category: "网络客户端" as const },
+  { platform: "Android" as Platform, label: "GitHub 正式版发布页（免费开源 · 现代界面）", url: "https://github.com/concord-net/FlClash/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "FlClash", slug: "flclash", category: "网络客户端" as const },
+  { platform: "Android" as Platform, label: "GitHub 正式版发布页（免费开源 · 经典主力）", url: "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest", source: "official" as const, status: "automatic" as VerificationStatus, verifiedAt: checkedAt, product: "Clash Meta for Android", slug: "clash-verge", category: "网络客户端" as const },
+  { platform: "iOS" as Platform, label: "Apple App Store 官方免费开源版", url: "https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532", source: "app-store" as const, status: "verified" as VerificationStatus, verifiedAt: checkedAt, product: "Hiddify", slug: "hiddify", category: "网络客户端" as const },
 ];
 
 export const allDownloads = [

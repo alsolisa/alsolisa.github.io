@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   basePath: isGitHubPages ? "/digital-tools-guide" : "",
   assetPrefix: isGitHubPages ? "/digital-tools-guide/" : undefined,
   trailingSlash: isGitHubPages,
+  devIndicators: false,
   images: { unoptimized: true },
   turbopack: { root: process.cwd() },
 };

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "windows-clash-verge",
+    "platformId": "windows",
+    "platformLabel": "Windows",
+    "confirmationState": "confirmed",
+    "confirmationNote": "免费开源（GPL-3.0），与官方仓库 clash-verge-rev/clash-verge-rev 每 6 小时自动同步最新正式版与校验指纹。",
+    "name": "Clash Verge Rev",
+    "iconSlug": "clash-verge",
+    "repository": "clash-verge-rev/clash-verge-rev",
+    "assetPattern": "^Clash\\.Verge_[0-9.]+_x64-setup\\.exe$",
+    "license": "GPL-3.0",
+    "isFreeAndOpenSource": true,
+    "summary": "目前 Windows 上界面最清爽、上手最省心的免费开源客户端。中文界面完善，导入订阅、选节点、开系统代理几步就能跑通。",
+    "systemRequirements": "Windows 10 / 11（普通电脑选 x64；ARM 笔记本选 arm64，已不支持 Win7）",
+    "downloadRegionOrFeeNote": "完全免费开源 · 自动同步 GitHub 官方最新正式版安装包与 SHA-256 指纹。",
+    "officialReleaseUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest",
+    "directDownloadUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe",
+    "directAssetName": "Clash.Verge_2.5.10_x64-setup.exe",
+    "directAssetSizeBytes": 60045702,
+    "directAssetSha256": "929DA9303B643B80CE309AB29F618E37A5562F515D1FA55EBF5B86C822504450",
+    "localMirrorFile": null,
+    "version": "v2.5.10",
+    "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+    "setupSteps": [
+      "下载并安装 Windows x64 安装包（如遇系统 SmartScreen 提示，核对来自官方仓库后再点“仍要运行”）。",
+      "打开软件进入左侧「订阅」，把服务商后台复制的订阅链接粘贴进顶部输入框并点击「导入」。",
+      "导入完成后点一下刚出现的订阅卡片，确认已处于选中状态。",
+      "切到左侧「代理」，选一个延迟较低的地区节点（日常用「规则」模式即可）。",
+      "切到左侧「设置」，打开「系统代理」开关，浏览器马上就能连通。"
+    ],
+    "faq": [
+      {
+        "q": "导入订阅一直转圈或提示超时怎么办？",
+        "a": "检查链接首尾有没有多余空格，先关闭电脑上其他代理工具；如果订阅域名在本地网络受阻，去服务商后台换备用订阅链接再导。"
+      },
+      {
+        "q": "平时选「规则」还是「全局」？",
+        "a": "日常用「规则」就行：国内网站直连不耗节点流量，海外网站自动走节点；只有个别软件怎么都打不开时才临时切「全局」测试。"
+      }
+    ]
+  },
+  {
+    "id": "android-flclash",
+    "platformId": "android",
+    "platformLabel": "Android",
+    "confirmationState": "confirmed",
+    "confirmationNote": "安卓颜控首选：免费开源（GPL-3.0），与官方仓库 concord-net/FlClash 每 6 小时自动同步最新版本。",
+    "name": "FlClash",
+    "iconSlug": "flclash",
+    "repository": "concord-net/FlClash",
+    "assetPattern": "^FlClash-[0-9.]+-android-arm64(?:\\.apk|-v8a\\.apk)$",
+    "license": "GPL-3.0",
+    "isFreeAndOpenSource": true,
+    "summary": "Flutter 现代界面 + Mihomo（ClashMeta）内核的免费开源安卓客户端，颜值高、切换顺滑，直接兼容常见机场的 Clash 订阅。",
+    "systemRequirements": "Android 8.0 及以上（近几年主流安卓机直接选 arm64 安装包）",
+    "downloadRegionOrFeeNote": "完全免费开源 · 无需 Google Play，自动同步 GitHub 官方最新 APK 与 SHA-256。",
+    "officialReleaseUrl": "https://github.com/concord-net/FlClash/releases/latest",
+    "directDownloadUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk",
+    "directAssetName": "FlClash-0.9.5-android-arm64.apk",
+    "directAssetSizeBytes": 61099059,
+    "directAssetSha256": "A5B6D3A59F307C1689B96B757086C59ECD8F3ADDD99CBC707999DB7FBA08BD06",
+    "localMirrorFile": null,
+    "version": "v0.9.5",
+    "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+    "setupSteps": [
+      "下载 arm64 版本 APK 文件，安装时按手机提示允许安装应用。",
+      "打开 FlClash 进入「配置」页，点右下角「+」，选择「通过 URL 导入」。",
+      "粘贴服务商后台复制的个人订阅链接并保存，等待节点拉取完毕。",
+      "切到「代理」选好节点，点右下角启动按钮，首次启动允许创建 VPN 连接。"
+    ],
+    "faq": [
+      {
+        "q": "FlClash 和下面的 Clash Meta for Android 怎么选？",
+        "a": "两个都免费开源、都用 ClashMeta（Mihomo）内核。喜欢现代清爽界面选 FlClash；习惯经典 Clash 布局或看老教程对照操作选 Clash Meta for Android。"
+      },
+      {
+        "q": "息屏一会儿就自动断开怎么办？",
+        "a": "去手机系统的电池管理里把应用设为“不受电池优化限制 / 允许后台运行”，防止系统自动杀后台。"
+      }
+    ]
+  },
+  {
+    "id": "android-clash-meta",
+    "platformId": "android",
+    "platformLabel": "Android",
+    "confirmationState": "confirmed",
+    "confirmationNote": "安卓经典主力：免费开源（GPL-3.0），与官方仓库 MetaCubeX/ClashMetaForAndroid 每 6 小时自动同步最新版本。",
+    "name": "Clash Meta for Android",
+    "iconSlug": "clash-verge",
+    "repository": "MetaCubeX/ClashMetaForAndroid",
+    "assetPattern": "^cmfa-[0-9.]+-meta-arm64-v8a-release\\.apk$",
+    "license": "GPL-3.0",
+    "isFreeAndOpenSource": true,
+    "summary": "MetaCubeX 官方维护的经典安卓 Clash Meta 客户端，轻量省电、兼容性极强，市面上绝大多数机场的安卓图文教程都直接以它为模板。",
+    "systemRequirements": "Android 7.0 及以上（主流手机选 arm64-v8a，不确定型号可在发布页选 universal 通用版）",
+    "downloadRegionOrFeeNote": "完全免费开源 · 无需 Google Play，自动同步 MetaCubeX 官方 GitHub 最新正式版 APK。",
+    "officialReleaseUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest",
+    "directDownloadUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-arm64-v8a-release.apk",
+    "directAssetName": "cmfa-2.11.37-meta-arm64-v8a-release.apk",
+    "directAssetSizeBytes": 47672833,
+    "directAssetSha256": "84BE4F17A166A966828F1674A5E9A063211E855C6D066D660C72FC7489B053A4",
+    "localMirrorFile": null,
+    "version": "v2.11.37",
+    "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+    "setupSteps": [
+      "下载 arm64-v8a 正式版 APK 并安装到手机。",
+      "打开软件点「配置」→ 右上角「+」→「从 URL 导入」。",
+      "名称随便填（比如机场名字），URL 粘贴你自己的订阅链接，自动更新填 1440 分钟后点右上角保存。",
+      "点中刚刚导入的配置，返回首页点顶部「已停止 · 点此启动」并允许创建 VPN，再去「代理」选好节点即可。"
+    ],
+    "faq": [
+      {
+        "q": "导入订阅后首页点启动没反应或没节点？",
+        "a": "回到「配置」确认你已经点中刚导入的那一行（左侧亮起小圆点），然后再点首页启动并进入「代理」选节点。"
+      }
+    ]
+  },
+  {
+    "id": "ios-hiddify",
+    "platformId": "ios",
+    "platformLabel": "iPhone / iPad",
+    "confirmationState": "confirmed",
+    "confirmationNote": "免费开源（GPL-3.0）、无广告、App Store 正规上架且直接兼容 Clash 订阅，版本号与官方仓库 hiddify/hiddify-app 每 6 小时自动同步。",
+    "name": "Hiddify",
+    "iconSlug": "hiddify",
+    "repository": "hiddify/hiddify-app",
+    "assetPattern": null,
+    "license": "GPL-3.0",
+    "isFreeAndOpenSource": true,
+    "summary": "苹果 App Store 正规上架的免费开源客户端，无广告、中文界面直观，原生支持直接导入 Clash、sing-box 与 V2Ray 订阅链接。",
+    "systemRequirements": "iOS / iPadOS（以 App Store 页面标注的最低系统版本为准）",
+    "downloadRegionOrFeeNote": "完全免费开源 · 需用非大陆区 Apple ID 在 App Store 下载（仅在商店内切换登录，切勿在系统 iCloud 登录他人共享号）。",
+    "officialReleaseUrl": "https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532",
+    "directDownloadUrl": null,
+    "directAssetName": null,
+    "directAssetSizeBytes": null,
+    "directAssetSha256": null,
+    "localMirrorFile": null,
+    "version": "v5.9.15",
+    "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+    "setupSteps": [
+      "打开 App Store 点右上角头像退出国区，仅在商店里登录你自己的非大陆区 Apple ID。",
+      "点下方官方商店按钮安装免费的 Hiddify Proxy & VPN。",
+      "打开软件点右上角「+」→「从剪贴板添加」，粘贴服务商后台复制的订阅链接。",
+      "点页面中央大按钮连接，首次启动同意系统添加 VPN 配置即可。"
+    ],
+    "faq": [
+      {
+        "q": "为什么这里不放小火箭（Shadowrocket）？",
+        "a": "小火箭是付费闭源软件（美区约 $2.99）。本站四个系统坚持只留免费开源软件，绝不把付费闭源软件写成免费开源。"
+      }
+    ]
+  },
+  {
+    "id": "macos-clash-verge",
+    "platformId": "macos",
+    "platformLabel": "Mac",
+    "confirmationState": "confirmed",
+    "confirmationNote": "免费开源（GPL-3.0），与官方仓库 clash-verge-rev/clash-verge-rev 每 6 小时自动同步最新 Apple 芯片安装包与校验指纹。",
+    "name": "Clash Verge Rev (macOS)",
+    "iconSlug": "clash-verge",
+    "repository": "clash-verge-rev/clash-verge-rev",
+    "assetPattern": "^Clash\\.Verge_[0-9.]+_aarch64\\.dmg$",
+    "license": "GPL-3.0",
+    "isFreeAndOpenSource": true,
+    "summary": "免费开源、菜单栏切节点顺手，Apple M 系列芯片和 Intel 老款 Mac 都有官方独立 .dmg 安装包，和 Windows 版操作几乎一致。",
+    "systemRequirements": "macOS 11+（点屏幕左上角苹果图标 →「关于本机」：M1/M2/M3/M4 选 aarch64，Intel 选 x64）",
+    "downloadRegionOrFeeNote": "完全免费开源 · 自动同步 Apple 芯片官方 .dmg（Intel 老款 Mac 请在 GitHub 发布页选 x64.dmg）。",
+    "officialReleaseUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest",
+    "directDownloadUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_aarch64.dmg",
+    "directAssetName": "Clash.Verge_2.5.10_aarch64.dmg",
+    "directAssetSizeBytes": 80769307,
+    "directAssetSha256": "40D4A7DA4543D75F573A5CFCC31543B0B4BF7E02CAA122A9CA50654859585839",
+    "localMirrorFile": null,
+    "version": "v2.5.10",
+    "lastCheckedAt": "2026-12-05T20:10:09.597Z",
+    "setupSteps": [
+      "点左上角苹果图标 →「关于本机」，确认是 Apple 芯片（选 aarch64.dmg）还是 Intel 芯片（选 x64.dmg）。",
+      "下载对应 .dmg 文件双击打开，把应用图标拖进「应用程序」文件夹。",
+      "打开软件进入「订阅」，粘贴服务商订阅链接点击导入并选中。",
+      "在「代理」里选好节点，打开「系统代理」开关或直接点顶部菜单栏图标快速开关。"
+    ],
+    "faq": [
+      {
+        "q": "打开时 Mac 提示“无法验证开发者”或“已损坏”怎么办？",
+        "a": "开源软件未经过苹果商业公证时常见此提示。核对文件来自官方 GitHub Releases 后，在「系统设置 → 隐私与安全性」里允许打开即可。"
+      }
+    ]
+  }
+]
