@@ -90,7 +90,7 @@
       "pricingSourceUrl": null,
       "affiliateUrl": null,
       "affiliateEnabled": false,
-      "lastCheckedAt": "2026-12-05T23:09:16.988Z",
+      "lastCheckedAt": "2026-12-05T23:33:58.051Z",
       "accessCondition": "proxy-likely",
       "accessNote": "官网启用了人机验证与登录门槛，且不同地区网络连通性不同，请以登录后页面实时套餐为准。"
     },
@@ -98,7 +98,7 @@
       "sourceName": "Nexitally 购买页历史人工记录",
       "sourceUrl": "https://nxonearth.com/Main.aspx",
       "upstreamUpdatedAt": "2026-07-12",
-      "lastSyncedAt": "2026-12-05T23:09:16.988Z",
+      "lastSyncedAt": "2026-12-05T23:33:58.051Z",
       "lastSuccessfulAt": "2026-07-12T00:00:00+08:00",
       "syncState": "login-gated"
     },

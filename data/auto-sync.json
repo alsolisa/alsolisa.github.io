@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T23:09:16.988Z",
+  "checkedAt": "2026-12-05T23:33:58.051Z",
   "exchange": {
     "state": "ok",
     "date": "2026-12-04",
@@ -17,15 +17,15 @@
     {
       "slug": "chatgpt-recharge",
       "url": "https://www.gamsgo.com/details/chatgpt",
-      "state": "ok",
       "published": {
         "currency": "USD",
         "value": 4.83
       },
+      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:07.313Z",
-      "lastSuccessfulAt": "2026-12-05T23:09:07.313Z",
+      "checkedAt": "2026-12-05T23:33:48.314Z",
+      "lastSuccessfulAt": "2026-12-05T23:33:48.314Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -50,21 +50,21 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:08.898Z",
+      "checkedAt": "2026-12-05T23:33:49.892Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
       "slug": "gemini",
       "url": "https://www.gamsgo.com/details/gemini",
-      "state": "ok",
       "published": {
         "currency": "USD",
         "value": 3.5
       },
+      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:10.468Z",
-      "lastSuccessfulAt": "2026-12-05T23:09:10.468Z",
+      "checkedAt": "2026-12-05T23:33:51.548Z",
+      "lastSuccessfulAt": "2026-12-05T23:33:51.548Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -82,15 +82,15 @@
     {
       "slug": "grok",
       "url": "https://www.gamsgo.com/details/grok",
-      "state": "ok",
       "published": {
         "currency": "USD",
         "value": 26.49
       },
+      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:12.019Z",
-      "lastSuccessfulAt": "2026-12-05T23:09:12.019Z",
+      "checkedAt": "2026-12-05T23:33:53.146Z",
+      "lastSuccessfulAt": "2026-12-05T23:33:53.146Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -108,15 +108,15 @@
     {
       "slug": "perplexity",
       "url": "https://www.gamsgo.com/details/Perplexity_AI",
-      "state": "ok",
       "published": {
         "currency": "USD",
         "value": 4.09
       },
+      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:13.657Z",
-      "lastSuccessfulAt": "2026-12-05T23:09:13.657Z",
+      "checkedAt": "2026-12-05T23:33:54.736Z",
+      "lastSuccessfulAt": "2026-12-05T23:33:54.736Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -134,15 +134,15 @@
     {
       "slug": "midjourney",
       "url": "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK",
-      "state": "ok",
       "published": {
         "currency": "USD",
         "value": 24.99
       },
+      "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-05T23:09:15.327Z",
-      "lastSuccessfulAt": "2026-12-05T23:09:15.327Z",
+      "checkedAt": "2026-12-05T23:33:56.401Z",
+      "lastSuccessfulAt": "2026-12-05T23:33:56.401Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-05T23:09:16.988Z"
+      "checkedAt": "2026-12-05T23:33:58.051Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-05T23:09:16.988Z"
+      "checkedAt": "2026-12-05T23:33:58.051Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-05T23:08:55.463Z",
-    "lastSuccessfulAt": "2026-12-05T23:08:55.463Z",
+    "checkedAt": "2026-12-05T23:33:37.149Z",
+    "lastSuccessfulAt": "2026-12-05T23:33:37.149Z",
     "methodologyVersion": "Intelligence Index v5.0.2",
     "rows": [
       {
