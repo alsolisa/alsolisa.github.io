@@ -264,7 +264,14 @@ function DirectoryCard({ item }: { item: DirectoryItem }) {
 export default function Home() {
   const verifiedLinks = syncStatus.links.filter((link) => link.state === "ok").length;
   const benchmarkModels = autoSync.artificialAnalysisLeaderboard?.rows?.length || 0;
-  const latestIntel = intelFeed.items.slice(0, 3);
+  const activeIntel = intelFeed.items.filter((i) => i.status !== "已过期");
+  const topVerifiedDeals = activeIntel
+    .filter((i) => i.category === "deal" && (i.credibility === "官方确认" || i.credibility === "多来源印证"))
+    .slice(0, 2);
+  const topFrontier = activeIntel
+    .filter((i) => i.category === "ai-frontier" && i.credibility === "官方确认")
+    .slice(0, 2);
+  const latestIntel = [...topVerifiedDeals, ...topFrontier].slice(0, 4);
   const winClient = clients.find((c) => c.platformId === "windows");
   const androidClient = clients.find((c) => c.platformId === "android");
   const iosClient = clients.find((c) => c.platformId === "ios");
@@ -507,7 +514,7 @@ export default function Home() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <span className="a3-pill a3-pill-ok"><i aria-hidden="true" />定时自动同步中</span>
                   <small style={{ fontSize: 12, color: "var(--ink-3)" }} className="tabular">
-                    每 6 小时检查
+                    每 2 小时检查
                   </small>
                 </div>
 

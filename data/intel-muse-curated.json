@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.0",
+  "note": "站内人工复核或 Muse 审核后保留的高价值情报条目；自动抓取时会与全网公开源合并去重，不重复生成。",
+  "items": [
+    {
+      "id": "deal-meta-muse-48h-1b-tokens",
+      "version": 2,
+      "category": "deal",
+      "title": "Meta Muse 多地区开放注册：新号 48 小时内填邀请码立领 10 亿 Token",
+      "summary": "Meta 云端浏览器智能体 Muse（搭载 Muse Wonder 50 分模型，支持关机后台跑网页任务）开放美/加/新/日注册；新号 48 小时内进 Settings → Redeem Token 填码，双方各得 10 亿额度（邀满 30 人上限 300 亿）。",
+      "publishedDate": "2026-12-06",
+      "upstreamPublishedAt": "2026-12-05 12:00",
+      "firstSeenAt": "2026-12-05 20:30",
+      "lastVerifiedAt": "2026-12-06 16:50",
+      "expiresAt": null,
+      "status": "进行中",
+      "credibility": "多来源印证",
+      "originType": "站内精选",
+      "vendor": "Meta Muse",
+      "primaryActionUrl": "https://alsolisa.github.io/muse/",
+      "primaryActionLabel": "看防锁区注册与 300 亿指南 →",
+      "sources": [
+        {
+          "name": "本站 Muse 实测指南",
+          "url": "https://alsolisa.github.io/muse/"
+        },
+        {
+          "name": "Artificial Analysis 榜单",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        }
+      ],
+      "riskNote": "每号仅限填 1 次且超时 48 小时入口自动关闭；注册须用美/加/新/日纯净节点并通过 18+ 核验，切勿轻信未核实的低价代充承诺。",
+      "affiliateUrl": null,
+      "dealMeta": {
+        "productName": "Meta Muse 云端智能体",
+        "benefitSummary": "注册 48 小时内填有效邀请码，新老双方各得 10 亿 Token",
+        "priceOrQuota": "+10 亿 Token / 新号（满 30 人最高 300 亿）",
+        "requirements": "美 / 加 / 新 / 日纯净节点 + 常用海外邮箱 + 18+ 验证（免绑卡）",
+        "needsInviteOrNewAccount": "仅限全新注册且 48 小时内未填过码的账号",
+        "noCardRequired": true,
+        "couponCode": null,
+        "windowText": "官方邀请活动进行中，地区与风控政策随时可能微调"
+      },
+      "initialQuickCounts": {
+        "stillWorks": 0,
+        "expired": 0,
+        "claimed": 0
+      },
+      "initialShortNotes": []
+    }
+  ]
+}

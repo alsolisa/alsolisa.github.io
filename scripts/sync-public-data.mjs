@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { cnyValue, decidePublishedPrice, describeExecError, isAllowedOfficialDownload, mapWithConcurrency, normalizePriceToUsd, parseArtificialAnalysisLeaderboard, parseArtificialAnalysisMethodology, parseGamsgoPrice, parseLatestReleaseUrl, parseWestDataPlans, retainGamsgoSnapshot, retainReleaseSnapshot, validatePublicPrice } from "./sync-utils.mjs";
 import { syncGamsgoAiCatalog } from "./sync-gamsgo-ai.mjs";
+import { syncIntelFeed } from "./sync-intel-feed.mjs";
 
 const execFileAsync = promisify(execFile);
 const curl = process.platform === "win32" ? "curl.exe" : "curl";
@@ -505,12 +506,31 @@ const cleanClientResults = clientResults.map((item) => {
 });
 
 const autoOutput = { checkedAt, exchange, gamsgo: gamsgoResults, benchmarks: benchmarkResults, artificialAnalysisLeaderboard, history: history.slice(-100) };
+
+// Live multi-source intel feed sync (deals + AI frontier only; retains last-good snapshot on total failure)
+let previousIntelFeed = null;
+try {
+  previousIntelFeed = JSON.parse(await readFile(intelFeedPath, "utf8"));
+} catch {}
+let updatedIntelFeed = null;
+try {
+  updatedIntelFeed = await syncIntelFeed({
+    previousFeed: previousIntelFeed,
+    autoSyncData: autoOutput,
+    githubToken: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "",
+  });
+} catch (error) {
+  console.warn(`今日情报同步异常，已保留上次成功快照：${error?.message || error}`);
+}
+
 const statusOutput = {
   checkedAt,
-  policy: { publicLinks: "automatic-6h-host-aware-throttling", promotionTracking: "automatic-before-publish", clientReleases: "automatic-6h-with-direct-assets", publicPrices: "automatic-6h-sequential-retry-with-7d-last-good-snapshot", benchmarkLeaderboard: "automatic-6h-with-daily-history-snapshot", exchange: "automatic-6h", loginRequiredPrices: "manual-review" },
+  policy: { publicLinks: "automatic-2h-host-aware-throttling", promotionTracking: "automatic-before-publish", clientReleases: "automatic-2h-with-direct-assets", publicPrices: "automatic-2h-sequential-retry-with-7d-last-good-snapshot", benchmarkLeaderboard: "automatic-2h-with-daily-history-snapshot", intelFeed: "automatic-2h-multi-source-public-rss-api-and-mirror", exchange: "automatic-2h", loginRequiredPrices: "manual-review" },
   links: linkResults,
   clients: cleanClientResults,
 };
+
+const serializedIntel = updatedIntelFeed ? `${JSON.stringify(updatedIntelFeed, null, 2)}\n` : null;
 
 await mkdir(dataDirectory, { recursive: true });
 await Promise.all([
@@ -520,10 +540,13 @@ await Promise.all([
   updatedClientsV2 ? writeFile(clientsV2Path, `${JSON.stringify(updatedClientsV2, null, 2)}\n`, "utf8") : Promise.resolve(),
   updatedAirportsV2 ? writeFile(airportsV2Path, `${JSON.stringify(updatedAirportsV2, null, 2)}\n`, "utf8") : Promise.resolve(),
   updatedGamsgoV2 ? writeFile(gamsgoV2Path, `${JSON.stringify(updatedGamsgoV2, null, 2)}\n`, "utf8") : Promise.resolve(),
-  readFile(intelFeedPath, "utf8").then((raw) => writeFile(publicFeedPath, raw, "utf8")).catch(() => {}),
+  serializedIntel
+    ? Promise.all([writeFile(intelFeedPath, serializedIntel, "utf8"), writeFile(publicFeedPath, serializedIntel, "utf8")])
+    : readFile(intelFeedPath, "utf8").then((raw) => writeFile(publicFeedPath, raw, "utf8")).catch(() => {}),
 ]);
 
 const hardFailures = linkResults.filter((item) => item.state === "error").length + clientResults.filter((item) => item.state === "error").length;
 const readablePrices = gamsgoResults.filter((item) => ["ok", "price-changed", "stale"].includes(item.state) && item.published).length;
-console.log(`同步完成：${linkResults.length} 个公开入口，${clientResults.length} 个客户端项目，${readablePrices}/${gamsgoResults.length} 项保留当前或7日内最近可信价格证据，Artificial Analysis 读取 ${artificialAnalysisLeaderboard.rows?.length || 0} 个模型。`);
+const intelCount = updatedIntelFeed?.items?.length || previousIntelFeed?.items?.length || 0;
+console.log(`同步完成：${linkResults.length} 个公开入口，${clientResults.length} 个客户端项目，${readablePrices}/${gamsgoResults.length} 项保留当前或7日内最近可信价格证据，Artificial Analysis 读取 ${artificialAnalysisLeaderboard.rows?.length || 0} 个模型，今日情报收录 ${intelCount} 条。`);
 if (hardFailures > 0) console.warn(`${hardFailures} 个入口或客户端版本检查失败，页面会保留异常标记。`);

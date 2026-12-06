@@ -641,6 +641,22 @@ const standaloneWorker = {
     if (url.pathname === "/api/publish/intel-feed") {
       return withSecurityHeaders(await handleControlledIntelPublish(request, env), { "Cache-Control": "no-store" });
     }
+    if (url.pathname === "/api/internal/muse-intel") {
+      if (!isAuthorizedInternal) {
+        return withSecurityHeaders(Response.json({ error: "Unauthorized" }, { status: 401 }), { "Cache-Control": "no-store" });
+      }
+      if (!env.DB) return withSecurityHeaders(Response.json({ schemaVersion: "2.0", items: [] }), { "Cache-Control": "no-store" });
+      const latest = await env.DB.prepare(
+        "SELECT payload_json FROM intel_feed_versions ORDER BY published_at DESC LIMIT 1",
+      ).first<{ payload_json: string }>();
+      if (!latest?.payload_json) {
+        return withSecurityHeaders(Response.json({ schemaVersion: "2.0", items: [] }), { "Cache-Control": "no-store" });
+      }
+      return withSecurityHeaders(
+        new Response(latest.payload_json, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } }),
+        { "Cache-Control": "no-store" },
+      );
+    }
     if (url.pathname === "/api/t") {
       const cors = getPublicCorsHeaders(request);
       if (request.method === "OPTIONS") {

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
       - run: node --test tests/sync-utils.test.mjs
       - run: node --test tests/rendered-html.test.mjs
       - run: node --test tests/security-and-admin.test.mjs
+      - run: node --test tests/intel-sync.test.mjs
       - name: 生成静态网站
         run: npm run build:pages
         env:
@@ -44,12 +45,12 @@ jobs:
       - run: npm run test:pages
       - name: 保存可信的自动核验变化
         run: |
-          if git diff --quiet -- data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json public/feed.json; then
+          if git diff --quiet -- data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json data/intel-feed.json public/feed.json; then
             exit 0
           fi
           git config user.name "digital-tools-guide-sync"
           git config user.email "digital-tools-guide-sync@users.noreply.github.com"
-          git add data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json public/feed.json
+          git add data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json data/intel-feed.json public/feed.json
           git commit -m "chore: 更新公开核验数据"
           git push
       - uses: actions/configure-pages@v6

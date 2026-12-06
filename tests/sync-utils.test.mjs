@@ -308,7 +308,8 @@ test("定时发布在构建前执行文案与资料新鲜度门禁", async () =>
   const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   const copyGate = await readFile(new URL("../scripts/lint-editorial-copy.mjs", import.meta.url), "utf8");
   const preflightGate = await readFile(new URL("../scripts/preflight-publication.mjs", import.meta.url), "utf8");
-  assert.match(workflow, /cron: "17 \*\/6 \* \* \*"/);
+  assert.match(workflow, /cron: "23 \*\/2 \* \* \*"/);
+  assert.match(workflow, /data\/intel-feed\.json/);
   assert.ok(workflow.indexOf("npm run lint:copy") < workflow.indexOf("npm run build"));
   assert.match(packageJson.scripts["verify:publish"], /lint:copy/);
   assert.match(copyGate, /发布上限为 45 天/);

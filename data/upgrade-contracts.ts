@@ -213,6 +213,18 @@ export interface IntelSourceRef {
   url: string;
 }
 
+export type IntelOriginType = "官方源" | "核验聚合" | "社区线索" | "榜单异动" | "站内精选";
+
+export interface IntelSourceHealth {
+  id: string;
+  name: string;
+  scope: "deal" | "ai-frontier" | "both";
+  state: "ok" | "partial" | "blocked" | "error";
+  fetchedCount: number;
+  keptCount: number;
+  note?: string;
+}
+
 export interface IntelItem {
   id: string;
   version: number;
@@ -226,6 +238,11 @@ export interface IntelItem {
   expiresAt?: string | null;
   status: IntelStatus;
   credibility: IntelCredibility;
+  originType?: IntelOriginType;
+  vendor?: string | null;
+  primaryActionUrl?: string | null;
+  primaryActionLabel?: string | null;
+  benchmarkHref?: string | null;
   sources: IntelSourceRef[];
   riskNote?: string;
   affiliateUrl?: string | null;
@@ -236,6 +253,7 @@ export interface IntelItem {
     priceOrQuota: string;
     requirements: string;
     needsInviteOrNewAccount: string;
+    noCardRequired?: boolean;
     couponCode?: string | null;
     windowText: string;
     affiliateDisclosure?: string;
@@ -261,5 +279,7 @@ export interface IntelFeedDocument {
   feedVersion: string;
   lastSyncedAt: string | null;
   syncState: SyncState;
+  sourceHealth?: IntelSourceHealth[];
+  syncNote?: string;
   items: IntelItem[];
 }
