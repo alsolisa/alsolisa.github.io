@@ -112,8 +112,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 124px;
   overflow-x: clip;
   background: var(--bg);
   color: var(--ink);

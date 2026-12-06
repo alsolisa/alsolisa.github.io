@@ -67,27 +67,27 @@ export function SiteFooter() {
 
           <div className="a3-footer-col">
             <strong>网络与工具</strong>
-            <Link href="/nodes">机场与四系统客户端</Link>
-            <Link href="/speedtest">当前线路测速</Link>
-            <Link href="/oracle">永久免费云服务器</Link>
-            <Link href="/downloads">官方下载说明</Link>
+            <Link href="/nodes" prefetch={false}>机场与四系统客户端</Link>
+            <Link href="/speedtest" prefetch={false}>当前线路测速</Link>
+            <Link href="/oracle" prefetch={false}>永久免费云服务器</Link>
+            <Link href="/downloads" prefetch={false}>官方下载说明</Link>
           </div>
 
           <div className="a3-footer-col">
             <strong>AI 与情报</strong>
-            <Link href="/subscriptions">AI 共享订阅（GamsGo）</Link>
-            <Link href="/resources">自由模型与生图</Link>
-            <Link href="/benchmarks">AI 模型排行榜</Link>
-            <Link href="/intel">今日情报（羊毛 + AI 前沿）</Link>
-            <Link href="/muse">Muse 助手与额度指南</Link>
+            <Link href="/subscriptions" prefetch={false}>AI 共享订阅（GamsGo）</Link>
+            <Link href="/resources" prefetch={false}>自由模型与生图</Link>
+            <Link href="/benchmarks" prefetch={false}>AI 模型排行榜</Link>
+            <Link href="/intel" prefetch={false}>今日情报（羊毛 + AI 前沿）</Link>
+            <Link href="/muse" prefetch={false}>Muse 助手与额度指南</Link>
           </div>
 
           <div className="a3-footer-col">
             <strong>公开与说明</strong>
-            <Link href="/standards">编辑标准</Link>
-            <Link href="/feedback">纠错与反馈</Link>
-            <Link href="/privacy">隐私说明</Link>
-            <Link href="/disclosure">商业与链接说明</Link>
+            <Link href="/standards" prefetch={false}>编辑标准</Link>
+            <Link href="/feedback" prefetch={false}>纠错与反馈</Link>
+            <Link href="/privacy" prefetch={false}>隐私说明</Link>
+            <Link href="/disclosure" prefetch={false}>商业与链接说明</Link>
           </div>
         </div>
 
@@ -103,6 +103,7 @@ export function SiteFooter() {
 export function PageShell({ children }: { children: ReactNode; staticNavigation?: boolean }) {
   return (
     <>
+      <div aria-hidden="true" style={{ height: 0, overflow: "hidden" }} />
       <SiteHeader />
       <main className="a3-main" id="main-content">
         {children}
