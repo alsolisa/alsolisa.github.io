@@ -137,7 +137,7 @@ const aiDirectory: DirectoryItem[] = [
     badge: "每月 10TB 流量",
     title: "永久免费云服务器",
     whatItIs: "手把手申请甲骨文 Always Free 永久免费云主机，搭专属备用网络。",
-    whatYouGet: "2 台 1C1G + 4 核 24G ARM + 国内卡注册 + PAYG $100 预授权真相与 WireGuard",
+    whatYouGet: "2 台 1C1G + 2 核 12G ARM + 国内卡注册 + PAYG $100 预授权真相与 WireGuard",
     accentBg: "var(--amber-soft)",
     accentFg: "var(--amber)",
     icon: (

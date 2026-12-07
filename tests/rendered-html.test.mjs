@@ -87,10 +87,12 @@ test("测速页、双榜页、GamsGo 精选、AI 资源与 Oracle 全部符合�
   const oracle = await (await render("/oracle")).text();
   assert.match(oracle, /https:\/\/www\.oracle\.com\/cloud\/free\//);
   assert.match(oracle, /10 TB/);
+  assert.match(oracle, /2\s*核\s*12G|2核 12G/);
+  assert.match(oracle, /1,500 OCPU/);
   assert.match(oracle, /PAYG/);
   assert.match(oracle, /WireGuard/);
   assert.match(oracle, /VM\.Standard\.A1\.Flex/);
-  assert.doesNotMatch(oracle, /cloud\.oracle\.com\/networking\/vcns/);
+  assert.doesNotMatch(oracle, /cloud\.oracle\.com\/networking\/vcns|最高 4\s*核\s*24G|3000 OCPU/);
 });
 
 test("已移除的 Muse、情报及不存在页面均返回 404", async () => {

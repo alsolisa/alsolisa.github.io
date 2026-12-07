@@ -3,7 +3,7 @@ import { PageShell } from "../components/SiteChrome";
 
 export const metadata = {
   title: "永久免费云服务器｜每月 10TB 流量，甲骨文云注册与备用节点完整教程",
-  description: "2026 最新甲骨文永久免费云服务器完整教程：2 台 1 核 1G + 最高 4 核 24G ARM + 200GB 硬盘 + 每月 10TB 免费流量，含国内网络与国内双币卡注册避坑、PAYG 100 美元预授权真相、预算告警与 WireGuard 私人节点配置。",
+  description: "2026 最新甲骨文永久免费云服务器完整教程：2 台 1 核 1G + 2 核 12G ARM（每月 1,500 OCPU 小时）+ 200GB 硬盘 + 每月 10TB 免费流量，含国内网络与国内双币卡注册避坑、PAYG 100 美元预授权真相、预算告警与 WireGuard 私人节点配置。",
   alternates: { canonical: `${""}/oracle/` },
 };
 
@@ -19,9 +19,9 @@ const highlights = [
     desc: "审核通过后直接就能申请 2 台 VM.Standard.E2.1.Micro（1 核 1G），虽然内存不大，但搭个轻量 WireGuard 备用节点、小探针或个人小站绰绰有余。",
   },
   {
-    tag: "性能天花板",
-    title: "最高 4 核 24G ARM 云主机 + 200 GB 免费硬盘",
-    desc: "VM.Standard.A1.Flex 免费额度高达 4 核 24G（建议先开 2 核 12G 留余量更稳），同等配置放普通云厂商一年往往要几百上千元，这里只要不超限就永久 0 元。",
+    tag: "高性价比 ARM",
+    title: "2 核 12G ARM 云主机 + 200 GB 免费硬盘",
+    desc: "按 Oracle 2026 最新 Always Free 官方文档，VM.Standard.A1.Flex 免费额度已调整为每月 1,500 OCPU 小时与 9,000 GB 小时（7×24 全月稳妥折合 2 核 12G，可拆 1 核 6G × 2 台），不超限即可长期 0 元。",
   },
 ];
 
@@ -63,8 +63,8 @@ const steps = [
     title: "总开不出 ARM 或怕 7 天闲置回收？了解升级 PAYG 的真相",
     points: [
       "升级为 Pay As You Go（按量付费）并不是开始收月租：提交时银行卡会被发起一笔约 100 美元（或等值当地货币）的临时预授权验资，验证通过后通常几分钟到几个工作日内自动冲正退还，不会产生真实消费。",
-      "升级 PAYG 的两大好处：① 资源池优先级大增，热门地区开 2 核 12G / 4 核 24G 成功率大幅提高；② 豁免官方「7 天闲置回收」规则。",
-      "【必做防扣费红线】升级后第一时间进 Governance & Administration → Cost Management → Budgets 创建一个每月 $5 预算邮件告警，并死守免费上限：AMD ≤ 2 台、ARM 总计 ≤ 4 核 24G（3000 OCPU小时/月）、总硬盘 ≤ 200GB、出站流量 ≤ 10TB/月——不超红线就永远 0 元。",
+      "升级 PAYG 的两大好处：① 资源池优先级大增，热门地区开 2 核 12G ARM 成功率大幅提高；② 豁免官方「7 天闲置回收」规则。",
+      "【必做防扣费红线】升级后第一时间进 Governance & Administration → Cost Management → Budgets 创建一个每月 $1 预算邮件告警，并死守最新免费安全线：AMD ≤ 2 台、ARM 总计 ≤ 2 核 12G（1,500 OCPU 小时 / 9,000 GB 小时，切勿轻信老教程拉满 4 核 24G 以防后半月超额扣费）、总硬盘 ≤ 200GB、出站流量 ≤ 10TB/月——不超红线就稳稳 0 元。",
     ],
   },
   {
@@ -95,7 +95,7 @@ export default function OracleVpsPage() {
               <em>每月 10TB 流量搭备用网。</em>
             </h1>
             <p className="a3-lead">
-              Oracle Cloud（甲骨文云）提供业内罕见的<strong>永久免费（Always Free）</strong>云主机：审核通过就能拿 2 台 1 核 1G + 最高 4 核 24G ARM 主机和每月 10TB 流量——搭成自己的专属备用线路看 4K YouTube 或和一两位亲友轻度共用都游刃有余。
+              Oracle Cloud（甲骨文云）提供业内罕见的<strong>永久免费（Always Free）</strong>云主机：审核通过就能拿 2 台 1 核 1G + 2 核 12G ARM 主机和每月 10TB 流量——搭成自己的专属备用线路看 4K YouTube 或和一两位亲友轻度共用都游刃有余。
             </p>
             <div className="a3-actions">
               <a
@@ -125,9 +125,9 @@ export default function OracleVpsPage() {
                 <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-2)" }}>看 4K YouTube 无压力</small>
               </div>
               <div style={{ padding: "13px 14px", borderRadius: 12, background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
-                <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-3)", fontWeight: 700 }}>ARM 高性能额度</small>
-                <strong style={{ fontSize: 20, fontWeight: 850 }}>最高 4核 24G</strong>
-                <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-2)" }}>推荐先开 2核 12G 更稳</small>
+                <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-3)", fontWeight: 700 }}>ARM 稳妥免费额度</small>
+                <strong style={{ fontSize: 20, fontWeight: 850 }}>2核 12G</strong>
+                <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-2)" }}>1,500 OCPU 小时/月（2026 最新）</small>
               </div>
               <div style={{ padding: "13px 14px", borderRadius: 12, background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
                 <small style={{ display: "block", fontSize: 11.5, color: "var(--ink-3)", fontWeight: 700 }}>AMD 随开随有主机</small>
@@ -179,7 +179,7 @@ export default function OracleVpsPage() {
               {[
                 { n: "01", t: "国内宽带 + 双币卡", d: "关闭代理直连注册，预授权 $1–2 验卡后自动退" },
                 { n: "02", t: "选主区域 & 开小鸡", d: "先开 2 台 1核1G 练手，再开 ARM 2核12G" },
-                { n: "03", t: "可选升级 PAYG", d: "预授权 $100 会退还，必设 $5 预算告警防超额" },
+                { n: "03", t: "可选升级 PAYG", d: "预授权 $100 会退还，必设 $1 预算告警防超额" },
                 { n: "04", t: "部署 WireGuard", d: "仅开放 SSH + 单一 UDP 端口，手机电脑扫码连" },
                 { n: "05", t: "测速验成果", d: "连上后去本站测速页验证速度与延迟" },
               ].map((node) => (
@@ -247,10 +247,10 @@ export default function OracleVpsPage() {
               <span className="a3-pill a3-pill-ok" style={{ width: "fit-content" }}>升级 PAYG（按量付费）</span>
               <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>免闲置回收 · 不超限永远 0 元</h3>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.72, color: "var(--ink-2)" }}>
-                升级时仅临时预授权约 <strong>$100 美元</strong>验资并会自动退还；升级后不受 7 天闲置回收影响，且热门区 ARM 开机更稳。只要资源严格控制在 <strong>2 台 AMD + 4C/24G ARM + 200GB 硬盘 + 10TB 流量</strong>以内，就不会产生扣费。
+                升级时仅临时预授权约 <strong>$100 美元</strong>验资并会自动退还；升级后不受 7 天闲置回收影响，且热门区 ARM 开机更稳。按 2026 年最新 Always Free 文档口径，请把资源严格控制在 <strong>2 台 AMD + 2 核 12G ARM（1,500 OCPU 小时/月）+ 200GB 硬盘 + 10TB 流量</strong>以内（网上旧教程写的 4 核 24G 已有超额扣费风险，不建议冒险拉满）。
               </p>
               <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-3)" }}>
-                务必在控制台 <code>Cost Management → Budgets</code> 设好 $5 邮件告警，做到心里完全有底。
+                务必在控制台 <code>Cost Management → Budgets</code> 设好 $1 邮件告警，做到心里完全有底。
               </p>
             </article>
           </div>
