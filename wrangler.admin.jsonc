@@ -4,6 +4,10 @@
   "main": "./worker/standalone-admin-worker.ts",
   "compatibility_date": "2026-12-05",
   "workers_dev": true,
+  "vars": {
+    "ADMIN_REQUIRE_TOTP": "true",
+    "SECURITY_BLOCK_TTL_SECONDS": "1800"
+  },
   "observability": {
     "enabled": true,
     "traces": {

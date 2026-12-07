@@ -3,9 +3,45 @@ import "./site.css";
 import StructuredData from "./components/StructuredData";
 import HashScrollRestorer from "./components/HashScrollRestorer";
 import AnonymousTelemetry from "./components/AnonymousTelemetry";
+import FrameGuard from "./components/FrameGuard";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const publicBasePath = "";
+
+function buildPublicMetaCsp(): string {
+  const connectSources = [
+    "'self'",
+    "https://speed.cloudflare.com",
+    "https://*.cloudflare.com",
+    "https://api.gamsgo2.com",
+  ];
+  const telemetryEndpoint = process.env.NEXT_PUBLIC_ANALYTICS_ENDPOINT || "";
+  if (telemetryEndpoint) {
+    try {
+      const origin = new URL(telemetryEndpoint).origin;
+      if (origin && !connectSources.includes(origin)) connectSources.push(origin);
+    } catch {
+      // Ignore malformed build-time telemetry URL
+    }
+  }
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    `connect-src ${connectSources.join(" ")}`,
+    "media-src 'self'",
+    "manifest-src 'self'",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
+
+const publicMetaCsp = buildPublicMetaCsp();
 
 export const metadata: Metadata = {
   metadataBase: new URL(isGitHubPages ? "https://alsolisa.github.io" : "http://localhost:3000"),
@@ -68,7 +104,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   };
   return (
     <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={publicMetaCsp} />
+      </head>
       <body>
+        <FrameGuard />
         <StructuredData data={websiteJsonLd} />
         <HashScrollRestorer />
         <AnonymousTelemetry />

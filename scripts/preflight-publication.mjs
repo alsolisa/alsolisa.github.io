@@ -17,6 +17,10 @@ const secretPatterns = [
   { label: "Oracle 登录后大阪 VCN 控制台链接", pattern: /cloud\.oracle\.com\/networking\/vcns/i },
   { label: "Telegram / Automata 连接器私有密钥", pattern: /automata[^\n]{0,40}(?:token|secret|key)\s*[:=]\s*["']?[A-Za-z0-9_-]{16,}/i },
   { label: "Telegram api_hash 凭据", pattern: /\bapi_hash\s*[:=]\s*["'][0-9a-f]{32}["']/i },
+  { label: "Cloudflare API 令牌", pattern: /\bcf(?:ut|at)_[A-Za-z0-9_-]{20,}\b/ },
+  { label: "TOTP 2FA 密钥链接", pattern: /otpauth:\/\/totp\//i },
+  { label: "PBKDF2 密码哈希", pattern: /pbkdf2_sha256\$\d+\$[0-9a-f]{32,}\$[0-9a-f]{64}/i },
+  { label: "个人隐私子域名前缀", pattern: new RegExp(["1502608", "7259ml"].join(""), "i") },
 ];
 
 const scannableExtensions = new Set([".cjs", ".css", ".env", ".html", ".js", ".json", ".jsx", ".md", ".mjs", ".scss", ".svg", ".toml", ".ts", ".tsx", ".txt", ".xml", ".yaml", ".yml"]);

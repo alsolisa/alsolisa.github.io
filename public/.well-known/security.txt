@@ -1,0 +1,5 @@
+Contact: https://github.com/alsolisa/alsolisa.github.io/security/advisories/new
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: zh-CN, en
+Canonical: https://alsolisa.github.io/.well-known/security.txt
+Policy: https://alsolisa.github.io/privacy/

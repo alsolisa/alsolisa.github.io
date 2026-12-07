@@ -39,7 +39,7 @@ test("GitHub Pages 静态导出包含全部核心页面且不再生成已移除�
   for (const removed of ["muse/index.html", "muse/shop/index.html", "intel/index.html", "feed.json"]) {
     assert.equal(await exists(path.join(root, removed)), false, `不应继续导出已移除文件 ${removed}`);
   }
-  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest"]) {
+  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest", ".nojekyll", path.join(".well-known", "security.txt")]) {
     assert.equal(await exists(path.join(root, file)), true, `缺少公开文件 ${file}`);
   }
   for (const hero of ["nodes-hero-v6.jpg", "speedtest-hero-v6.jpg", "resources-hero-v6.jpg"]) {
@@ -66,6 +66,9 @@ test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", a
     assert.match(html, /<html[^>]*\blang="zh-CN"/i, `${relative} 缺少中文语言标记`);
     assert.match(html, /<title>[^<]+<\/title>/i, `${relative} 缺少页面标题`);
     assert.match(html, /<meta[^>]*\bname="description"[^>]*\bcontent="[^"]+"/i, `${relative} 缺少页面说明`);
+    assert.match(html, /<meta[^>]*\bhttp-equiv="Content-Security-Policy"[^>]*\bupgrade-insecure-requests/i, `${relative} 缺少严格前端 CSP 声明`);
+    assert.match(html, /<meta[^>]*\bname="referrer"[^>]*\bcontent="strict-origin-when-cross-origin"/i, `${relative} 缺少安全 Referrer-Policy`);
+    assert.doesNotMatch(html, /unsafe-eval|otpauth:\/\/|pbkdf2_sha256\$/i, `${relative} 包含不安全指令或敏感凭据`);
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${relative} 必须且只能有一个 H1`);
 
     const ids = [...html.matchAll(/\bid="([^"]+)"/gi)].map((match) => match[1]);
