@@ -21,7 +21,7 @@
     "directAssetSha256": "929DA9303B643B80CE309AB29F618E37A5562F515D1FA55EBF5B86C822504450",
     "localMirrorFile": null,
     "version": "v2.5.10",
-    "lastCheckedAt": "2026-12-07T12:04:15.177Z",
+    "lastCheckedAt": "2026-12-07T13:00:07.825Z",
     "setupSteps": [
       "下载并安装 Windows x64 安装包（如遇系统 SmartScreen 提示，核对来自官方仓库后再点“仍要运行”）。",
       "打开软件进入左侧「订阅」，把服务商后台复制的订阅链接粘贴进顶部输入框并点击「导入」。",
@@ -62,7 +62,7 @@
     "directAssetSha256": "A5B6D3A59F307C1689B96B757086C59ECD8F3ADDD99CBC707999DB7FBA08BD06",
     "localMirrorFile": null,
     "version": "v0.9.5",
-    "lastCheckedAt": "2026-12-07T12:04:15.177Z",
+    "lastCheckedAt": "2026-12-07T13:00:07.825Z",
     "setupSteps": [
       "下载 arm64 版本 APK 文件，安装时按手机提示允许安装应用。",
       "打开 FlClash 进入「配置」页，点右下角「+」，选择「通过 URL 导入」。",
@@ -102,7 +102,7 @@
     "directAssetSha256": "84BE4F17A166A966828F1674A5E9A063211E855C6D066D660C72FC7489B053A4",
     "localMirrorFile": null,
     "version": "v2.11.37",
-    "lastCheckedAt": "2026-12-07T12:04:15.177Z",
+    "lastCheckedAt": "2026-12-07T13:00:07.825Z",
     "setupSteps": [
       "下载 arm64-v8a 正式版 APK 并安装到手机。",
       "打开软件点「配置」→ 右上角「+」→「从 URL 导入」。",
@@ -138,7 +138,7 @@
     "directAssetSha256": null,
     "localMirrorFile": null,
     "version": "v5.9.15",
-    "lastCheckedAt": "2026-12-07T12:04:15.177Z",
+    "lastCheckedAt": "2026-12-07T13:00:07.825Z",
     "setupSteps": [
       "打开 App Store 点右上角头像退出国区，仅在商店里登录你自己的非大陆区 Apple ID。",
       "点下方官方商店按钮安装免费的 Hiddify Proxy & VPN。",
@@ -174,7 +174,7 @@
     "directAssetSha256": "40D4A7DA4543D75F573A5CFCC31543B0B4BF7E02CAA122A9CA50654859585839",
     "localMirrorFile": null,
     "version": "v2.5.10",
-    "lastCheckedAt": "2026-12-07T12:04:15.177Z",
+    "lastCheckedAt": "2026-12-07T13:00:07.825Z",
     "setupSteps": [
       "点左上角苹果图标 →「关于本机」，确认是 Apple 芯片（选 aarch64.dmg）还是 Intel 芯片（选 x64.dmg）。",
       "下载对应 .dmg 文件双击打开，把应用图标拖进「应用程序」文件夹。",
