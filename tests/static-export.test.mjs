@@ -26,17 +26,20 @@ function exportedTarget(urlPath) {
   return path.join(root, decoded, "index.html");
 }
 
-test("GitHub Pages 静态导出包含全部核心新版页面与公开 feed.json", async () => {
+test("GitHub Pages 静态导出包含全部核心页面且不再生成已移除的 Muse/情报页", async () => {
   const routes = [
     "/", "/nodes/", "/speedtest/", "/benchmarks/", "/subscriptions/",
-    "/resources/", "/oracle/", "/muse/", "/intel/",
+    "/resources/", "/oracle/",
     "/ai/", "/apps/", "/downloads/", "/stores/", "/status/",
     "/standards/", "/feedback/", "/about/", "/methodology/", "/search/", "/faq/", "/privacy/", "/disclosure/", "/changelog/",
   ];
   for (const route of routes) {
     assert.equal(await exists(path.join(root, route, "index.html")), true, `缺少导出页面 ${route}`);
   }
-  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest", "feed.json"]) {
+  for (const removed of ["muse/index.html", "muse/shop/index.html", "intel/index.html", "feed.json"]) {
+    assert.equal(await exists(path.join(root, removed)), false, `不应继续导出已移除文件 ${removed}`);
+  }
+  for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest"]) {
     assert.equal(await exists(path.join(root, file)), true, `缺少公开文件 ${file}`);
   }
   for (const hero of ["nodes-hero-v6.jpg", "speedtest-hero-v6.jpg", "resources-hero-v6.jpg"]) {
@@ -84,7 +87,7 @@ test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", a
 
 test("静态包不包含旧机场残留、私有敏感链接或管理员后台入口", async () => {
   assert.equal(await exists(path.join(root, "admin", "index.html")), false, "静态公开包绝不能包含 /admin 页面");
-  for (const route of ["index.html", path.join("nodes", "index.html"), path.join("resources", "index.html"), path.join("oracle", "index.html"), path.join("muse", "index.html")]) {
+  for (const route of ["index.html", path.join("nodes", "index.html"), path.join("resources", "index.html"), path.join("oracle", "index.html")]) {
     const html = await readFile(path.join(root, route), "utf8");
     assert.doesNotMatch(html, /悠兔|BoostNet|WgetCloud|tagss\.pro|modal\.com\/apps\/malei|cloud\.oracle\.com\/networking\/vcns|go\.88lin\.eu\.org/, `${route} 包含禁止残留内容`);
     assert.doesNotMatch(html, /href=["'][^"']*\/admin\b/i, `${route} 绝不能暴露 /admin 入口`);

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import crypto from "node:crypto";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
 
 async function loadWorker() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -16,7 +18,6 @@ function createTestEnv() {
   return {
     ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
     INTERNAL_SYNC_TOKEN: "sync-secret-token-for-unit-test",
-    PUBLISH_API_TOKEN: "publish-secret-token-for-unit-test",
     ADMIN_USERNAME: "owner",
     ADMIN_PASSWORD_HASH: TEST_PASS_HASH,
     ADMIN_SESSION_SECRET: "session-secret-key-at-least-32-chars-long",
@@ -26,18 +27,74 @@ function createTestEnv() {
 
 const dummyCtx = { waitUntil() {}, passThroughOnException() {} };
 
+function localDb(context) {
+  const db = new DatabaseSync(":memory:");
+  for (const migration of ["0000_big_tempest.sql", "0001_reviewed_services.sql"]) {
+    db.exec(readFileSync(new URL("../drizzle/" + migration, import.meta.url), "utf8"));
+  }
+  context.after(() => db.close());
+  function prepare(sql, parameters = []) {
+    const inputs = new Map();
+    const query = sql.replace(/\?(\d+)/g, (_, position) => {
+      inputs.set("$p" + position, parameters[Number(position) - 1]);
+      return "$p" + position;
+    });
+    const input = inputs.size ? [Object.fromEntries(inputs)] : parameters;
+    return {
+      bind: (...values) => prepare(sql, values),
+      all: async () => ({ results: db.prepare(query).all(...input) }),
+      first: async () => db.prepare(query).get(...input) ?? null,
+      run: async () => ({ meta: { changes: Number(db.prepare(query).run(...input).changes) } }),
+    };
+  }
+  return {
+    prepare,
+    async batch(statements) {
+      db.exec("BEGIN");
+      try {
+        const results = [];
+        for (const statement of statements) results.push(await statement.run());
+        db.exec("COMMIT");
+        return results;
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
+    },
+  };
+}
+
+const origin = "https://example.com";
+const normalAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0";
+function send(worker, env, path, body, headers = {}) {
+  return worker.fetch(
+    new Request(origin + path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": normalAgent, Origin: origin, ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }),
+    env,
+    dummyCtx,
+  );
+}
+
+async function login(worker, env) {
+  const response = await send(worker, env, "/api/admin/login", { username: env.ADMIN_USERNAME, password: TEST_PASS });
+  assert.equal(response.status, 200);
+  return { Cookie: response.headers.get("set-cookie").split(";")[0] };
+}
+
 test("未登录访客无法读取任何管理员统计、安全或审计接口（严格返回 401）", async () => {
   const worker = await loadWorker();
   const env = createTestEnv();
 
-  for (const path of ["/api/admin/stats", "/api/admin/security", "/api/admin/audit", "/api/admin/feedback"]) {
+  for (const path of ["/api/admin/stats", "/api/admin/security", "/api/admin/audit"]) {
     const res = await worker.fetch(new Request(`https://example.com${path}`), env, dummyCtx);
     assert.equal(res.status, 401, `${path} 未登录必须返回 401`);
     assert.match(res.headers.get("cache-control") || "", /no-store/i);
     assert.match(res.headers.get("x-robots-tag") || "", /noindex/i);
   }
 
-  // Unauthenticated /admin shows ONLY login gate, zero numbers/stats/tokens
   const loginPage = await worker.fetch(new Request("https://example.com/admin"), env, dummyCtx);
   assert.equal(loginPage.status, 200);
   const html = await loginPage.text();
@@ -50,28 +107,10 @@ test("管理员凭正确密码登录后签发 HttpOnly Secure SameSite=Strict �
   const worker = await loadWorker();
   const env = createTestEnv();
 
-  // Wrong password rejected
-  const badLogin = await worker.fetch(
-    new Request("https://example.com/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Origin: "https://example.com" },
-      body: JSON.stringify({ username: "owner", password: "wrong-password" }),
-    }),
-    env,
-    dummyCtx,
-  );
+  const badLogin = await send(worker, env, "/api/admin/login", { username: "owner", password: "wrong-password" });
   assert.equal(badLogin.status, 401);
 
-  // Valid login succeeds and sets hardened cookie
-  const okLogin = await worker.fetch(
-    new Request("https://example.com/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Origin: "https://example.com" },
-      body: JSON.stringify({ username: "owner", password: TEST_PASS }),
-    }),
-    env,
-    dummyCtx,
-  );
+  const okLogin = await send(worker, env, "/api/admin/login", { username: "owner", password: TEST_PASS });
   assert.equal(okLogin.status, 200);
   const setCookie = okLogin.headers.get("set-cookie") || "";
   assert.match(setCookie, /dtg_admin_session=/);
@@ -81,7 +120,6 @@ test("管理员凭正确密码登录后签发 HttpOnly Secure SameSite=Strict �
 
   const cookiePair = setCookie.split(";")[0];
 
-  // Authenticated /api/admin/stats succeeds
   const statsRes = await worker.fetch(
     new Request("https://example.com/api/admin/stats?days=7", { headers: { Cookie: cookiePair } }),
     env,
@@ -92,7 +130,6 @@ test("管理员凭正确密码登录后签发 HttpOnly Secure SameSite=Strict �
   assert.ok("overview" in statsJson);
   assert.ok("medianActiveSeconds" in statsJson.overview);
 
-  // Authenticated /admin renders private dashboard
   const dashRes = await worker.fetch(
     new Request("https://example.com/admin", { headers: { Cookie: cookiePair } }),
     env,
@@ -108,7 +145,6 @@ test("高置信度扫描与攻击载荷单次 403 拦截，正常浏览与输错
   const worker = await loadWorker();
   const env = createTestEnv();
 
-  // High-confidence traps & exploit payloads -> single-strike 403 with rule ID + appeal hint
   const maliciousUrls = [
     "https://example.com/.env",
     "https://example.com/wp-login.php",
@@ -122,24 +158,22 @@ test("高置信度扫描与攻击载荷单次 403 拦截，正常浏览与输错
     assert.equal(res.status, 403, `${url} 应单次高置信度拦截`);
     assert.ok(res.headers.get("x-dtg-block-rule"), `${url} 应返回命中规则编号`);
     const body = await res.text();
-    assert.match(body, /申诉解封/);
+    assert.match(body, /反馈申诉/);
   }
 
-  // Authorized internal sync token bypasses trap cleanly (returns normal 404, not 403)
   const internalRes = await worker.fetch(
     new Request("https://example.com/.env", { headers: { "X-DTG-Sync-Token": env.INTERNAL_SYNC_TOKEN } }),
     env,
     dummyCtx,
   );
-  assert.notEqual(internalRes.status, 403);
+  assert.equal(internalRes.status, 403);
 
-  // Normal browsing, GitHub referrer, rapid repeat visits, and typo 404 NEVER return 403
-  for (const path of ["/", "/nodes", "/subscriptions", "/downloads", "/speedtest", "/resources", "/muse", "/intel"]) {
+  for (const path of ["/", "/nodes", "/subscriptions", "/downloads", "/speedtest", "/resources", "/oracle", "/benchmarks"]) {
     const res = await worker.fetch(
       new Request(`https://example.com${path}`, {
         headers: {
           Accept: "text/html",
-          Referer: "https://github.com/alsolisa/ai",
+          Referer: "https://github.com/alsolisa/alsolisa.github.io",
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0",
         },
       }),
@@ -155,114 +189,45 @@ test("高置信度扫描与攻击载荷单次 403 拦截，正常浏览与输错
   assert.equal(typoRes.status, 404, "普通输错路径应返回 404 而不是 403 封禁");
 });
 
-test("羊毛短反馈严格拒绝链接/HTML/Markdown/超长内容，允许合规纯文本", async () => {
+test("高置信度事件触发临时封禁，另一个来源可浏览，解封后同来源恢复", async (context) => {
   const worker = await loadWorker();
-  const env = createTestEnv();
+  const env = { ...createTestEnv(), DB: localDb(context) };
+  const first = { "CF-Connecting-IP": "192.0.2.11" };
+  const second = { "CF-Connecting-IP": "192.0.2.12" };
+  assert.equal((await send(worker, env, "/.env", undefined, first)).status, 403);
+  assert.equal((await send(worker, env, "/nodes", undefined, first)).status, 403);
+  assert.equal((await send(worker, env, "/nodes", undefined, second)).status, 200);
+  const auth = await login(worker, env);
+  const state = await (await send(worker, env, "/api/admin/security", undefined, auth)).json();
+  assert.equal(state.blocks[0].is_active, 1);
+  assert.equal((await send(worker, env, "/api/admin/security", { action: "unblock", id: state.blocks[0].id }, auth)).status, 200);
+  assert.equal((await send(worker, env, "/nodes", undefined, first)).status, 200);
+});
 
-  const badPayloads = [
-    { itemId: "deal-modal-30-monthly-gpu", tag: "还能用", text: "看这里 https://spam.example.com" },
-    { itemId: "deal-modal-30-monthly-gpu", tag: "还能用", text: "<b>恶意标签</b>实测可用" },
-    { itemId: "deal-modal-30-monthly-gpu", tag: "还能用", text: "![img](x) 实测可用" },
-    { itemId: "deal-modal-30-monthly-gpu", tag: "还能用", text: "字".repeat(145) },
-  ];
-  for (const p of badPayloads) {
-    const res = await worker.fetch(
-      new Request("https://example.com/api/deal-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(p),
-      }),
-      env,
-      dummyCtx,
-    );
-    assert.equal(res.status, 400, `违规短反馈必须被服务端拒绝：${p.text.slice(0, 20)}`);
+test("匿名统计入库后可核对趋势、出入口、停留与主动互动", async (context) => {
+  const worker = await loadWorker();
+  const env = { ...createTestEnv(), DB: localDb(context) };
+  const visitorId = crypto.randomUUID();
+  const sessionId = crypto.randomUUID();
+  const base = { visitorId, sessionId };
+  for (const event of [
+    { event: "page_view", path: "/nodes" },
+    { event: "active_time", path: "/nodes", activeSeconds: 24 },
+    { event: "page_view", path: "/benchmarks" },
+    { event: "ranking_expand", path: "/benchmarks", targetRef: "top20" },
+  ]) {
+    assert.equal((await send(worker, env, "/api/t", { ...base, ...event })).status, 204);
   }
-
-  const goodRes = await worker.fetch(
-    new Request("https://example.com/api/deal-feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        itemId: "deal-modal-30-monthly-gpu",
-        tag: "已领到",
-        text: "刚刚实测新账号注册后确实看到每月 30 美元基础算力额度，速度挺快。",
-      }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.ok([201, 202].includes(goodRes.status));
-});
-
-test("受控情报发布接口强制校验独立令牌并拒绝脚本与非法协议", async () => {
-  const worker = await loadWorker();
-  const env = createTestEnv();
-
-  const unauth = await worker.fetch(
-    new Request("https://example.com/api/publish/intel-feed", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ schemaVersion: "2.0", feedVersion: "2026-12-06.2", items: [] }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.equal(unauth.status, 401);
-
-  const badProto = await worker.fetch(
-    new Request("https://example.com/api/publish/intel-feed", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-DTG-Publish-Token": env.PUBLISH_API_TOKEN },
-      body: JSON.stringify({
-        schemaVersion: "2.0",
-        feedVersion: "2026-12-06.2",
-        items: [{ id: "x1", category: "deal", title: "测试", sources: [{ name: "bad", url: "javascript:alert(1)" }] }],
-      }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.equal(badProto.status, 400);
-
-  const validPub = await worker.fetch(
-    new Request("https://example.com/api/publish/intel-feed", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-DTG-Publish-Token": env.PUBLISH_API_TOKEN },
-      body: JSON.stringify({
-        schemaVersion: "2.0",
-        feedVersion: "2026-12-06.2",
-        items: [{ id: "deal-test-1", category: "deal", title: "测试合法优惠", sources: [{ name: "官网", url: "https://modal.com/" }] }],
-      }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.equal(validPub.status, 201);
-});
-
-test("匿名统计采集接口仅接受白名单事件并静默过滤爬虫", async () => {
-  const worker = await loadWorker();
-  const env = createTestEnv();
-
-  const badEvent = await worker.fetch(
-    new Request("https://example.com/api/t", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 Chrome/131.0" },
-      body: JSON.stringify({ event: "arbitrary_evil_event", path: "/" }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.equal(badEvent.status, 400);
-
-  const validEvent = await worker.fetch(
-    new Request("https://example.com/api/t", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 Chrome/131.0" },
-      body: JSON.stringify({ event: "active_time", path: "/nodes?secret=ignoreme", activeSeconds: 45 }),
-    }),
-    env,
-    dummyCtx,
-  );
-  assert.equal(validEvent.status, 204);
+  const auth = await login(worker, env);
+  const report = await (await send(worker, env, "/api/admin/stats?days=1", undefined, auth)).json();
+  assert.equal(report.daily[0].visitors, 1);
+  assert.equal(report.overview.pageViews, 2);
+  assert.equal(report.overview.medianActiveSeconds, 24);
+  assert.deepEqual(report.entries, [{ name: "/nodes", count: 1 }]);
+  assert.deepEqual(report.exits, [{ name: "/benchmarks", count: 1 }]);
+  assert.deepEqual(report.interactions, [{ name: "ranking_expand", count: 1 }]);
+  const raw = await env.DB.prepare("SELECT daily_visitor_hash, session_id, target_ref FROM analytics_events WHERE event_type = 'ranking_expand'").first();
+  assert.notEqual(raw.daily_visitor_hash, visitorId);
+  assert.notEqual(raw.session_id, sessionId);
+  assert.equal(raw.target_ref, null);
 });

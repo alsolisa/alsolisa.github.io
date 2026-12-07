@@ -12,8 +12,6 @@ const editorialFiles = [
   "app/subscriptions/page.tsx",
   "app/resources/page.tsx",
   "app/oracle/page.tsx",
-  "app/muse/page.tsx",
-  "app/intel/page.tsx",
 ];
 
 const forbidden = [

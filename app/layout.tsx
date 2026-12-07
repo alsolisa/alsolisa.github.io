@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "数字工具指南｜少而精、看明白再用",
     template: "%s｜数字工具指南",
   },
-  description: "面向新手的数字工具产品库、上手教程与持续更新榜单：机场与四平台开源客户端、站内测速、AI 模型双榜、GamsGo 精选与今日情报。",
+  description: "面向新手的数字工具产品库、上手教程与持续更新榜单：机场与四平台开源客户端、站内测速、AI 模型双榜、GamsGo 精选与永久免费云服务器。",
   referrer: "strict-origin-when-cross-origin",
   manifest: `${publicBasePath}/manifest.webmanifest`,
   openGraph: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     siteName: "数字工具指南",
     title: "数字工具指南｜少而精、看明白再用",
-    description: "机场与四系统开源客户端、当前线路测速、AI 模型双榜、GamsGo 精选订阅与今日情报。",
+    description: "机场与四系统开源客户端、当前线路测速、AI 模型双榜、GamsGo 精选订阅与自由模型横评。",
     images: [{ url: `${publicBasePath}/og-live-proof-v19.jpg`, width: 1200, height: 630, alt: "数字工具指南" }],
   },
   twitter: {
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     name: "数字工具指南",
     url: siteUrl,
     inLanguage: "zh-CN",
-    description: "面向新手的中文数字工具库、免费开源客户端、线路测速、AI 模型双榜与今日情报。",
+    description: "面向新手的中文数字工具库、免费开源客户端、线路测速、AI 模型双榜与 GamsGo 低价订阅。",
     publisher: { "@type": "Organization", name: "数字工具指南", url: siteUrl },
     potentialAction: {
       "@type": "SearchAction",

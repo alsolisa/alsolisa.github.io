@@ -1,199 +1,157 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/**
- * Privacy-First, Fault-Tolerant Anonymous Telemetry Beacon
- *
- * Guarantees (per spec Section 4):
- * - Silent no-op unless NEXT_PUBLIC_ANALYTICS_ENDPOINT is explicitly configured (0 failed requests on static Pages).
- * - Never renders any UI, never embeds any admin URL/token, never reads speedtest notes or personal inputs.
- * - Foreground active reading time pauses immediately on tab hide, blur, or 30s inactivity.
- * - Uses navigator.sendBeacon / keepalive inside try/catch so telemetry failure NEVER affects site browsing.
- */
-
 const ENDPOINT = process.env.NEXT_PUBLIC_ANALYTICS_ENDPOINT || "";
-const IDLE_THRESHOLD_MS = 30_000;
-const RETURN_FLAG_KEY = "dtg_seen_flag_v1";
-const SESSION_KEY = "dtg_tab_session_v1";
+const IDLE_MS = 30_000;
+const shanghaiDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" });
+const browserKey = "dtg_analytics_browser_v2";
+const tabKey = "dtg_analytics_tab_v2";
 
-function getOrCreateTabSession(): string {
+type Attribution = { referrerDomain: string; utmSource: string; utmMedium: string; utmCampaign: string };
+type DailyIdentity = { day: string; id: string; returning?: boolean; attribution?: Attribution };
+const memory: Record<string, DailyIdentity> = {};
+
+function dailyIdentity(key: string, day: string): DailyIdentity {
+  let storage: Storage | undefined;
+  let previous: DailyIdentity | undefined;
   try {
-    const existing = window.sessionStorage.getItem(SESSION_KEY);
-    if (existing) return existing;
-    const id = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID().slice(0, 16) : String(Date.now());
-    window.sessionStorage.setItem(SESSION_KEY, id);
-    return id;
+    storage = key === browserKey ? window.localStorage : window.sessionStorage;
+    const saved = storage.getItem(key);
+    previous = saved ? JSON.parse(saved) as DailyIdentity : memory[key];
   } catch {
-    return "ephemeral";
+    previous = memory[key];
   }
+  if (previous?.day === day && /^[a-f0-9-]{36}$/i.test(previous.id || "")) return previous;
+  const next: DailyIdentity = { day, id: crypto.randomUUID(), returning: key === browserKey && Boolean(previous?.day && previous.day < day) };
+  if (key === tabKey) next.attribution = getAttribution();
+  memory[key] = next;
+  try { storage?.setItem(key, JSON.stringify(next)); } catch { /* storage is optional */ }
+  return next;
 }
 
-function detectReturnEstimate(): boolean {
+function getAttribution(): Attribution {
+  let referrerDomain = "direct";
   try {
-    const seen = window.localStorage.getItem(RETURN_FLAG_KEY);
-    if (!seen) {
-      window.localStorage.setItem(RETURN_FLAG_KEY, "1");
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
+    const host = new URL(document.referrer).hostname;
+    if (host && host !== window.location.hostname) referrerDomain = host;
+  } catch { /* A direct visit has no referrer. */ }
+  const params = new URLSearchParams(window.location.search);
+  return {
+    referrerDomain,
+    utmSource: (params.get("utm_source") || "").slice(0, 40),
+    utmMedium: (params.get("utm_medium") || "").slice(0, 40),
+    utmCampaign: (params.get("utm_campaign") || "").slice(0, 60),
+  };
 }
 
-function sendAnonymousEvent(payload: Record<string, unknown>) {
-  if (!ENDPOINT) return;
+export function recordTelemetry(event: string, payload: Record<string, unknown> = {}) {
+  if (!ENDPOINT || typeof window === "undefined" || navigator.doNotTrack === "1") return;
   try {
-    if (typeof navigator !== "undefined" && navigator.doNotTrack === "1") return;
-    const body = JSON.stringify(payload);
-    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([body], { type: "application/json" });
-      navigator.sendBeacon(ENDPOINT, blob);
-      return;
-    }
+    const day = shanghaiDay.format(new Date());
+    const browser = dailyIdentity(browserKey, day);
+    const tab = dailyIdentity(tabKey, day);
+    const body = JSON.stringify({
+      ...tab.attribution,
+      ...payload,
+      event,
+      path: payload.path || window.location.pathname,
+      visitorId: browser.id,
+      sessionId: tab.id,
+      isReturnEstimate: browser.returning === true,
+    });
+    if (navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "application/json" }))) return;
     void fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body,
       keepalive: true,
+      credentials: "omit",
     }).catch(() => {});
   } catch {
-    // Telemetry errors are always swallowed silently
+    // Collecting anonymous statistics never blocks browsing.
   }
 }
 
 export default function AnonymousTelemetry() {
   const pathname = usePathname() || "/";
-  const activeMsRef = useRef(0);
-  const lastTickRef = useRef<number | null>(null);
-  const lastActivityRef = useRef(0);
 
   useEffect(() => {
     if (!ENDPOINT || typeof window === "undefined") return;
+    const path = pathname.replace(/^\/digital-tools-guide(?=\/|$)/, "") || "/";
+    recordTelemetry("page_view", { path });
 
-    const sessionId = getOrCreateTabSession();
-    const isReturnEstimate = detectReturnEstimate();
-    const cleanPath = pathname.replace(/^\/digital-tools-guide(?=\/|$)/, "") || "/";
+    const isForeground = () => document.visibilityState === "visible" && document.hasFocus();
+    let lastActivity = performance.now();
+    let lastTick = lastActivity;
+    let foreground = isForeground();
+    let activeMs = 0;
 
-    let referrerDomain = "direct";
-    try {
-      if (document.referrer) {
-        const refHost = new URL(document.referrer).hostname;
-        if (refHost && refHost !== window.location.hostname) referrerDomain = refHost;
-      }
-    } catch {
-      referrerDomain = "direct";
+    function tick() {
+      const now = performance.now();
+      if (foreground) activeMs += Math.max(0, Math.min(now, lastActivity + IDLE_MS) - lastTick);
+      lastTick = now;
     }
 
-    let utmSource = "";
-    let utmMedium = "";
-    let utmCampaign = "";
-    try {
-      const params = new URLSearchParams(window.location.search);
-      utmSource = (params.get("utm_source") || "").slice(0, 40);
-      utmMedium = (params.get("utm_medium") || "").slice(0, 40);
-      utmCampaign = (params.get("utm_campaign") || "").slice(0, 60);
-    } catch {
-      // Ignore query parse failures
+    function activity() {
+      tick();
+      lastActivity = lastTick;
     }
 
-    sendAnonymousEvent({
-      event: "page_view",
-      path: cleanPath,
-      sessionId,
-      referrerDomain,
-      utmSource,
-      utmMedium,
-      utmCampaign,
-      isReturnEstimate,
-    });
-
-    // Foreground active time tracking (pauses when hidden, blurred, or idle > 30s)
-    activeMsRef.current = 0;
-    const now = Date.now();
-    lastActivityRef.current = now;
-    lastTickRef.current = document.visibilityState === "visible" ? now : null;
-
-    const accrue = () => {
-      const current = Date.now();
-      if (lastTickRef.current !== null && document.visibilityState === "visible") {
-        const delta = current - lastTickRef.current;
-        if (current - lastActivityRef.current <= IDLE_THRESHOLD_MS && delta > 0 && delta < 60_000) {
-          activeMsRef.current += delta;
-        }
+    function flush() {
+      tick();
+      const seconds = Math.floor(activeMs / 1000);
+      if (seconds >= 2) {
+        activeMs -= seconds * 1000;
+        recordTelemetry("active_time", { path, activeSeconds: seconds });
       }
-      lastTickRef.current = document.visibilityState === "visible" ? current : null;
-    };
+    }
 
-    const markActivity = () => {
-      accrue();
-      lastActivityRef.current = Date.now();
-    };
-
-    const handleVisibility = () => {
-      accrue();
-      if (document.visibilityState !== "visible") {
-        lastTickRef.current = null;
+    function changeForeground() {
+      const next = isForeground();
+      if (foreground === next) return;
+      if (next) {
+        lastTick = performance.now();
+        lastActivity = lastTick;
       } else {
-        lastActivityRef.current = Date.now();
-        lastTickRef.current = Date.now();
+        flush();
       }
-    };
+      foreground = next;
+    }
 
-    const flushActiveTime = () => {
-      accrue();
-      const secs = Math.round(activeMsRef.current / 1000);
-      activeMsRef.current = 0;
-      if (secs >= 2) {
-        sendAnonymousEvent({
-          event: "active_time",
-          path: cleanPath,
-          sessionId,
-          activeSeconds: secs,
-        });
-      }
-    };
-
-    const handleClick = (ev: MouseEvent) => {
-      markActivity();
-      const target = ev.target instanceof Element ? ev.target.closest("a") : null;
+    function handleClick(event: MouseEvent) {
+      activity();
+      const target = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!target) return;
-      const href = target.getAttribute("href") || "";
-      if (!/^https?:\/\//i.test(href)) return;
       try {
-        const u = new URL(href);
-        if (u.hostname === window.location.hostname) return;
-        const isDownload = /\.(exe|dmg|apk|zip|tar\.gz)$/i.test(u.pathname) || u.pathname.includes("/releases/download/");
-        sendAnonymousEvent({
-          event: isDownload ? "download_click" : "outbound_click",
-          path: cleanPath,
-          sessionId,
-          targetRef: isDownload ? `${u.hostname}/${u.pathname.split("/").at(-1) || ""}`.slice(0, 80) : u.hostname,
-        });
-      } catch {
-        // Ignore invalid href
-      }
-    };
+        const url = new URL(target.getAttribute("href") || "", window.location.href);
+        if (!["https:", "http:"].includes(url.protocol) || url.origin === window.location.origin) return;
+        const download = /\.(exe|dmg|apk|zip|tar\.gz)$/i.test(url.pathname) || url.pathname.includes("/releases/download/");
+        recordTelemetry(download ? "download_click" : "outbound_click", { path, targetRef: url.hostname });
+      } catch { /* Ignore invalid links. */ }
+    }
 
-    const interval = window.setInterval(accrue, 5000);
-    window.addEventListener("scroll", markActivity, { passive: true });
-    window.addEventListener("keydown", markActivity, { passive: true });
-    window.addEventListener("pointerdown", markActivity, { passive: true });
+    const timer = window.setInterval(tick, 5000);
+    window.addEventListener("scroll", activity, { passive: true });
+    window.addEventListener("keydown", activity, { passive: true });
+    window.addEventListener("pointerdown", activity, { passive: true });
     document.addEventListener("click", handleClick, { passive: true });
-    document.addEventListener("visibilitychange", handleVisibility);
-    window.addEventListener("pagehide", flushActiveTime);
-
+    document.addEventListener("visibilitychange", changeForeground);
+    window.addEventListener("focus", changeForeground);
+    window.addEventListener("blur", changeForeground);
+    window.addEventListener("pagehide", flush);
     return () => {
-      window.clearInterval(interval);
-      window.removeEventListener("scroll", markActivity);
-      window.removeEventListener("keydown", markActivity);
-      window.removeEventListener("pointerdown", markActivity);
+      window.clearInterval(timer);
+      window.removeEventListener("scroll", activity);
+      window.removeEventListener("keydown", activity);
+      window.removeEventListener("pointerdown", activity);
       document.removeEventListener("click", handleClick);
-      document.removeEventListener("visibilitychange", handleVisibility);
-      window.removeEventListener("pagehide", flushActiveTime);
-      flushActiveTime();
+      document.removeEventListener("visibilitychange", changeForeground);
+      window.removeEventListener("focus", changeForeground);
+      window.removeEventListener("blur", changeForeground);
+      window.removeEventListener("pagehide", flush);
+      flush();
     };
   }, [pathname]);
 

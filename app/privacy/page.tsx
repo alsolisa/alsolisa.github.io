@@ -69,7 +69,7 @@ export default function PrivacyPage() {
               <span className="a3-pill a3-pill-info" style={{ width: "fit-content" }}>匿名估算 · 仅管理员可见</span>
               <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>站点改进所需的匿名统计</h3>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--ink-2)" }}>
-                启用独立服务端托管后，本站可能仅收集不含个人身份信息的匿名访问事件（页面路径、前台有效停留、来源域名与外链点击），采用每日轮换匿名标识去重，<strong>不收集精确位置、不做跨站追踪、不采集隐蔽设备指纹</strong>；统计数据仅限完成认证的管理员用于优化内容，绝不公开展示，且统计服务异常绝不影响你正常浏览本站。
+                启用统计后，本站记录页面路径、浏览、停留、粗粒度来源与设备、地区以及互动次数，使用按日轮换的浏览器标识估算访客数。<strong>完整搜索词、测速备注和精确位置由你保留</strong>。数据限通过验证的管理员用于内容改进。已开启浏览器免跟踪设置的访问会跳过本站统计。
               </p>
             </article>
           </div>

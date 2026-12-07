@@ -16,7 +16,7 @@ async function render(path = "/") {
 test("全部核心页面与保留详情页返回 200 且显示统一品牌", async () => {
   const routes = [
     "/", "/nodes", "/speedtest", "/benchmarks", "/subscriptions",
-    "/resources", "/oracle", "/muse", "/intel",
+    "/resources", "/oracle",
     "/ai", "/ai/chatgpt", "/ai/claude", "/ai/gemini", "/ai/grok", "/ai/perplexity",
     "/apps", "/apps/youtube", "/apps/x", "/apps/tiktok",
     "/downloads", "/stores", "/status", "/standards", "/feedback",
@@ -30,22 +30,22 @@ test("全部核心页面与保留详情页返回 200 且显示统一品牌", asy
   }
 });
 
-test("首页包含全站目录、今日变化与访问边界分离说明", async () => {
+test("首页包含 8 大核心栏目、自动榜单快照与访问边界说明且无 Muse/情报入口", async () => {
   const home = await (await render("/")).text();
-  for (const text of ["机场与客户端", "线路测速", "AI 共享订阅", "自由模型与生图", "永久免费云服务器", "Muse 助手与额度", "常用应用", "今日变化", "本站自己", "站外链接"]) {
+  for (const text of ["机场与客户端", "线路测速", "下载中心", "常用应用", "AI 共享订阅", "AI 榜单", "自由模型与生图", "永久免费云服务器", "自动榜单快照", "本站自己", "站外链接"]) {
     assert.match(home, new RegExp(text), `首页缺少 ${text}`);
   }
-  assert.doesNotMatch(home, /悠兔|BoostNet|WgetCloud/);
+  assert.doesNotMatch(home, /悠兔|BoostNet|WgetCloud|href="\/muse|href="\/intel|今日情报/);
 });
 
-test("机场页只留西部数据与奶昔平级展示，无旧机场残留", async () => {
+test("机场页只留西部数据与奶昔平级展示，无旧机场残留且奶昔已移除冗余下单前注意框", async () => {
   const nodes = await (await render("/nodes")).text();
   assert.match(nodes, /西部数据/);
   assert.match(nodes, /奶昔/);
   assert.match(nodes, /https:\/\/wd-gold\.net\/aff\.php\?aff=15433/);
   assert.match(nodes, /https:\/\/nxonearth\.com\/Main\.aspx/);
   assert.match(nodes, /不排第一第二/);
-  assert.doesNotMatch(nodes, /悠兔|BoostNet|WgetCloud|tagss\.pro/);
+  assert.doesNotMatch(nodes, /悠兔|BoostNet|WgetCloud|tagss\.pro|推广入口待网络恢复后补齐/);
   for (const platform of ["Windows", "Android", "iPhone / iPad", "Mac"]) {
     assert.match(nodes, new RegExp(platform.replace(/\//g, "\\/")), `客户端切换缺少平台 ${platform}`);
   }
@@ -53,7 +53,7 @@ test("机场页只留西部数据与奶昔平级展示，无旧机场残留", as
   assert.match(nodes, /FlClash|Clash Meta for Android/);
 });
 
-test("测速页、双榜页、GamsGo 精选、AI 资源、Oracle、Muse 与今日情报全部符合边界", async () => {
+test("测速页、双榜页、GamsGo 精选、AI 资源与 Oracle 全部符合边界", async () => {
   const speedtest = await (await render("/speedtest")).text();
   assert.match(speedtest, /开始测速/);
   assert.match(speedtest, /快速测速/);
@@ -91,24 +91,11 @@ test("测速页、双榜页、GamsGo 精选、AI 资源、Oracle、Muse 与今�
   assert.match(oracle, /WireGuard/);
   assert.match(oracle, /VM\.Standard\.A1\.Flex/);
   assert.doesNotMatch(oracle, /cloud\.oracle\.com\/networking\/vcns/);
-
-  const muse = await (await render("/muse")).text();
-  assert.match(muse, /Meta Muse/);
-  assert.match(muse, /Muse Wonder/);
-  assert.match(muse, /按这四步避坑/);
-  assert.match(muse, /邀请 30 人/);
-  assert.match(muse, /300 亿/);
-  assert.doesNotMatch(muse, /14\.99\s*元.*充满|保证充满/);
-
-  const intel = await (await render("/intel")).text();
-  assert.match(intel, /羊毛优惠/);
-  assert.match(intel, /AI 前沿/);
-  assert.match(intel, /还能用/);
-  assert.match(intel, /已失效/);
-  assert.match(intel, /已领到/);
 });
 
-test("不存在的页面返回 404", async () => {
-  const response = await render("/this-page-does-not-exist");
-  assert.equal(response.status, 404);
+test("已移除的 Muse、情报及不存在页面均返回 404", async () => {
+  for (const removed of ["/muse", "/muse/shop", "/intel", "/this-page-does-not-exist"]) {
+    const response = await render(removed);
+    assert.equal(response.status, 404, `${removed} 应返回 404`);
+  }
 });

@@ -35,7 +35,13 @@ async function scanPublishableTextForSecrets(rootUrl) {
     const filename = normalized.split("/").at(-1) || "";
     if (!scannableExtensions.has(extname(filename).toLowerCase()) && !filename.startsWith(".env")) continue;
     const fileUrl = new URL(normalized, rootUrl);
-    const fileInfo = await stat(fileUrl);
+    let fileInfo;
+    try {
+      fileInfo = await stat(fileUrl);
+    } catch (err) {
+      if (err?.code === "ENOENT") continue;
+      throw err;
+    }
     if (fileInfo.size > 2 * 1024 * 1024) continue;
     const source = await readFile(fileUrl, "utf8");
     for (const candidate of secretPatterns) {
@@ -46,12 +52,11 @@ async function scanPublishableTextForSecrets(rootUrl) {
 }
 
 const root = new URL("../", import.meta.url);
-const [airports, clients, gamsgo, aiResources, intelFeed, promotionManifest] = await Promise.all([
+const [airports, clients, gamsgo, aiResources, promotionManifest] = await Promise.all([
   readFile(new URL("data/airports-v2.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/clients-v2.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/gamsgo-v2.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/ai-resources.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/intel-feed.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/promotion-links.json", root), "utf8").then(JSON.parse),
 ]);
 
@@ -123,14 +128,7 @@ for (const [id, code] of Object.entries(requiredResourceReferrals)) {
   }
 }
 
-// 5. Intel feed strictly deals + ai-frontier only (no global news)
-for (const item of intelFeed.items || []) {
-  if (!["deal", "ai-frontier"].includes(item.category)) {
-    failures.push(`今日情报包含非允许分类：${item.category} (${item.id})`);
-  }
-}
-
-// 6. Promotion links strictly clean (no old removed airports)
+// 5. Promotion links strictly clean (no old removed airports)
 for (const link of promotionManifest.links || []) {
   if (["youtu", "boostnet", "tag", "wgetcloud"].includes(link.id)) {
     failures.push(`推广清单仍残留旧机场：${link.id}`);
@@ -157,4 +155,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`发布前安全与数据检查通过：${airports.length} 家机场、${clients.length} 平台单开源客户端、${gamsgo.length} 款 GamsGo 精选、${aiResources.length} 项 AI 资源、${intelFeed.items.length} 条情报均无敏感信息泄露。`);
+console.log(`发布前安全与数据检查通过：${airports.length} 家机场、${clients.length} 平台单开源客户端、${gamsgo.length} 款 GamsGo 精选、${aiResources.length} 项 AI 资源均无敏感信息泄露。`);

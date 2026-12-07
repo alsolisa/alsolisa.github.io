@@ -1,14 +1,12 @@
 import Link from "next/link";
 import syncStatus from "../data/sync-status.json";
 import autoSync from "../data/auto-sync.json";
-import intelFeedData from "../data/intel-feed.json";
 import clientsData from "../data/clients-v2.json";
-import type { IntelFeedDocument, PlatformClient } from "../data/upgrade-contracts";
+import type { PlatformClient } from "../data/upgrade-contracts";
 import { PageShell } from "./components/SiteChrome";
 import StructuredData from "./components/StructuredData";
 import { formatCnTime } from "./components/AccessBadge";
 
-const intelFeed = intelFeedData as IntelFeedDocument;
 const clients = clientsData as PlatformClient[];
 const basePath = "";
 const publicSiteUrl = process.env.GITHUB_PAGES === "true" ? "https://alsolisa.github.io" : "http://localhost:3000";
@@ -135,50 +133,18 @@ const aiDirectory: DirectoryItem[] = [
     ),
   },
   {
-    href: "/intel",
-    badge: "精选干货",
-    title: "今日情报",
-    whatItIs: "只留真正能省钱的免费额度羊毛与重磅 AI 发布，剔除凑数水文。",
-    whatYouGet: "免费 API / 云算力额度线索 + 最新主力模型发布 + 实测避坑",
-    accentBg: "var(--amber-soft)",
-    accentFg: "var(--amber)",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
-      </svg>
-    ),
-  },
-];
-
-const advancedDirectory: DirectoryItem[] = [
-  {
     href: "/oracle",
     badge: "每月 10TB 流量",
     title: "永久免费云服务器",
-    whatItIs: "手把手教你申请甲骨文 Always Free 永久免费云主机，搭专属备用网络看 4K 视频。",
-    whatYouGet: "2 台 1C1G + 最高 4 核 24G ARM + 国内卡注册 + PAYG $100 预授权真相与 WireGuard 教程",
-    accentBg: "var(--accent-soft)",
-    accentFg: "var(--accent)",
+    whatItIs: "手把手申请甲骨文 Always Free 永久免费云主机，搭专属备用网络。",
+    whatYouGet: "2 台 1C1G + 4 核 24G ARM + 国内卡注册 + PAYG $100 预授权真相与 WireGuard",
+    accentBg: "var(--amber-soft)",
+    accentFg: "var(--amber)",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="2" y="4" width="20" height="7" rx="2" />
         <rect x="2" y="13" width="20" height="7" rx="2" />
         <path d="M6 7.5h.01M6 16.5h.01" />
-      </svg>
-    ),
-  },
-  {
-    href: "/muse",
-    badge: "云端干活 · 300 亿机制",
-    title: "Muse 助手与额度",
-    whatItIs: "看懂 Meta Muse（Muse Wonder 50 分）云端浏览器自动干活玩法与最新防锁区注册法。",
-    whatYouGet: "3 个震撼实战案例 + 美/加/新/日注册避坑 + 48 小时 10 亿与 300 亿邀请原理",
-    accentBg: "var(--indigo-soft)",
-    accentFg: "var(--indigo)",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 2a7 7 0 0 0-7 7c0 2.7 1.5 5 3.8 6.2L9 19h6l.2-3.8C17.5 14 19 11.7 19 9a7 7 0 0 0-7-7Z" />
-        <path d="M9 22h6" />
       </svg>
     ),
   },
@@ -201,8 +167,8 @@ const quickStartPath = [
   },
   {
     step: "03",
-    title: "进阶白嫖云主机与云端智能体",
-    desc: "花半小时搞定每月 10TB 免费云服务器，或领 Meta Muse 新号 10 亿免费 Token。",
+    title: "进阶白嫖永久免费云服务器",
+    desc: "花半小时搞定甲骨文每月 10TB 免费云主机，含国内卡避坑与 WireGuard 教程。",
     href: "/oracle",
     cta: "看免费云服务器 →",
   },
@@ -263,20 +229,14 @@ function DirectoryCard({ item }: { item: DirectoryItem }) {
 
 export default function Home() {
   const verifiedLinks = syncStatus.links.filter((link) => link.state === "ok").length;
-  const benchmarkModels = autoSync.artificialAnalysisLeaderboard?.rows?.length || 0;
-  const activeIntel = intelFeed.items.filter((i) => i.status !== "已过期");
-  const topVerifiedDeals = activeIntel
-    .filter((i) => i.category === "deal" && (i.credibility === "官方确认" || i.credibility === "多来源印证"))
-    .slice(0, 2);
-  const topFrontier = activeIntel
-    .filter((i) => i.category === "ai-frontier" && i.credibility === "官方确认")
-    .slice(0, 2);
-  const latestIntel = [...topVerifiedDeals, ...topFrontier].slice(0, 4);
+  const leaderboardRows = autoSync.artificialAnalysisLeaderboard?.rows || [];
+  const benchmarkModels = leaderboardRows.length;
+  const topThreeModels = leaderboardRows.slice(0, 3);
   const winClient = clients.find((c) => c.platformId === "windows");
   const androidClient = clients.find((c) => c.platformId === "android");
   const iosClient = clients.find((c) => c.platformId === "ios");
 
-  const allDirectory = [...networkDirectory, ...aiDirectory, ...advancedDirectory];
+  const allDirectory = [...networkDirectory, ...aiDirectory];
   const routeListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -298,7 +258,7 @@ export default function Home() {
           <div>
             <span className="a3-kicker">
               <span className="a3-kicker-dot" aria-hidden="true" />
-              实测整理 · 全站 10 个栏目一目了然
+              实测整理 · 全站 8 个核心栏目一目了然
             </span>
             <h1 id="home-title" className="a3-h1">
               海外网络与 AI 实用指南，
@@ -401,18 +361,18 @@ export default function Home() {
           </aside>
         </section>
 
-        {/* Full Visual Directory — Everything in the Site at a Glance */}
+        {/* Full Visual Directory — Balanced 2x4 Grid (8 Core Sections) */}
         <section className="a3-section" id="site-directory" aria-labelledby="dir-title">
           <div className="a3-section-head">
             <div>
-              <span className="a3-kicker">全站导航地图 · 一眼知道每个栏目干什么</span>
+              <span className="a3-kicker">全站导航地图 · 两大块共 8 个核心栏目</span>
               <h2 id="dir-title">按你的目的直接挑，不用到处翻菜单</h2>
             </div>
-            <p>所有核心功能都按「连网装软件 → 选 AI 与省钱 → 白嫖云主机与助手」三大块排好，点任意卡片直达。</p>
+            <p>所有核心功能分成「连网装软件」与「AI 订阅、榜单与免费算力」两大排，每排 4 张卡片，点开直达。</p>
           </div>
 
           <div style={{ display: "grid", gap: 28 }}>
-            {/* Group 1: Network & Apps */}
+            {/* Group 1: Network & Apps (4 cards) */}
             <div style={{ display: "grid", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -428,14 +388,14 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Group 2: AI, Subscriptions & Intel */}
+            {/* Group 2: AI Subscriptions, Benchmarks, Resources & Free Cloud (4 cards) */}
             <div style={{ display: "grid", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="a3-pill a3-pill-info tabular">02</span>
-                  <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>AI 选型、省钱订阅与前沿情报</h3>
+                  <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>AI 选型、省钱订阅与免费算力</h3>
                 </div>
-                <span style={{ fontSize: 13, color: "var(--ink-3)" }}>解决哪个 AI 最强、怎么便宜买、有哪些免费额度</span>
+                <span style={{ fontSize: 13, color: "var(--ink-3)" }}>解决哪个 AI 最强、怎么便宜买、如何白嫖云主机</span>
               </div>
               <div className="a3-bento-4">
                 {aiDirectory.map((item) => (
@@ -443,46 +403,30 @@ export default function Home() {
                 ))}
               </div>
             </div>
-
-            {/* Group 3: Advanced Cloud & Muse */}
-            <div style={{ display: "grid", gap: 12 }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span className="a3-pill a3-pill-indigo tabular">03</span>
-                  <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>进阶白嫖与云端自动化</h3>
-                </div>
-                <span style={{ fontSize: 13, color: "var(--ink-3)" }}>适合愿意花半小时折腾、换长期免费高配资源的人</span>
-              </div>
-              <div className="a3-grid-2">
-                {advancedDirectory.map((item) => (
-                  <DirectoryCard key={item.href} item={item} />
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Bottom Bento: Latest High-Signal Intel + Transparency & Sync Summary */}
-        <section className="a3-section" aria-labelledby="changes-title">
+        {/* Bottom Bento: Live AI Leaderboard Top 3 + Auto-Sync & Transparency */}
+        <section className="a3-section" aria-labelledby="live-proof-title">
           <div className="a3-bento-home">
             <div className="a3-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <div>
-                  <span className="a3-pill a3-pill-warn">今日变化</span>
-                  <h2 id="changes-title" style={{ margin: "8px 0 0", fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>
-                    最新筛出的硬核羊毛与 AI 动态
+                  <span className="a3-pill a3-pill-info">自动榜单快照</span>
+                  <h2 id="live-proof-title" style={{ margin: "8px 0 0", fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>
+                    当前 AI 综合智力榜前三强
                   </h2>
                 </div>
-                <Link className="a3-btn a3-btn-ghost a3-btn-sm" href="/intel" prefetch={false}>
-                  看全部 {intelFeed.items.length} 条 →
+                <Link className="a3-btn a3-btn-ghost a3-btn-sm" href="/benchmarks" prefetch={false}>
+                  看完整 {benchmarkModels} 款榜单 →
                 </Link>
               </div>
 
               <div style={{ display: "grid", gap: 10 }}>
-                {latestIntel.map((item) => (
+                {topThreeModels.map((row) => (
                   <Link
-                    key={item.id}
-                    href={`/intel#${item.id}`}
+                    key={row.model}
+                    href="/benchmarks"
                     prefetch={false}
                     style={{
                       padding: "14px 16px",
@@ -490,22 +434,53 @@ export default function Home() {
                       background: "var(--bg-subtle)",
                       border: "1px solid var(--border)",
                       display: "grid",
-                      gap: 6,
+                      gridTemplateColumns: "36px minmax(0, 1fr) auto",
+                      alignItems: "center",
+                      gap: 12,
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                      <span className={`a3-pill ${item.category === "deal" ? "a3-pill-warn" : "a3-pill-ok"}`} style={{ fontSize: 11.5 }}>
-                        {item.category === "deal" ? "羊毛优惠" : "AI 前沿"}
-                      </span>
-                      <span className="a3-pill a3-pill-muted" style={{ fontSize: 11.5 }}>{item.status}</span>
-                      <small style={{ marginLeft: "auto", fontSize: 12, color: "var(--ink-3)" }} className="tabular">
-                        {item.publishedDate}
+                    <span
+                      className="tabular"
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 10,
+                        background: row.rank === 1 ? "var(--accent-soft)" : "var(--surface)",
+                        border: "1px solid var(--border-strong)",
+                        color: row.rank === 1 ? "var(--accent)" : "var(--ink)",
+                        fontSize: 14,
+                        fontWeight: 850,
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      #{row.rank}
+                    </span>
+                    <div style={{ display: "grid", gap: 3, minWidth: 0 }}>
+                      <strong style={{ fontSize: 15, lineHeight: 1.35, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {row.model}
+                      </strong>
+                      <small style={{ fontSize: 12.5, color: "var(--ink-2)" }}>
+                        {row.company} · 上下文 {row.contextWindow} · {row.outputTokensPerSecond} tok/s
                       </small>
                     </div>
-                    <strong style={{ fontSize: 15, lineHeight: 1.45 }}>{item.title}</strong>
-                    <span style={{ fontSize: 13, lineHeight: 1.55, color: "var(--ink-2)" }}>{item.summary}</span>
+                    <div style={{ textAlign: "right" }} className="tabular">
+                      <strong style={{ display: "block", fontSize: 20, fontWeight: 850, color: "var(--accent)" }}>
+                        {row.intelligence}
+                      </strong>
+                      <small style={{ fontSize: 11, color: "var(--ink-3)" }}>智力分</small>
+                    </div>
                   </Link>
                 ))}
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginTop: "auto", paddingTop: 4 }}>
+                <small style={{ fontSize: 12, color: "var(--ink-3)" }}>
+                  数据自动同步自 Artificial Analysis，站内同时提供 Arena 真人盲测对比。
+                </small>
+                <Link className="a3-btn a3-btn-primary a3-btn-sm" href="/subscriptions" prefetch={false}>
+                  去选对应 AI 低价订阅 →
+                </Link>
               </div>
             </div>
 
@@ -514,7 +489,7 @@ export default function Home() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <span className="a3-pill a3-pill-ok"><i aria-hidden="true" />定时自动同步中</span>
                   <small style={{ fontSize: 12, color: "var(--ink-3)" }} className="tabular">
-                    每 2 小时检查
+                    每 6 小时检查
                   </small>
                 </div>
 
@@ -543,7 +518,7 @@ export default function Home() {
                 </div>
 
                 <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.62, color: "var(--ink-2)" }}>
-                  开源软件版本、汇率、模型榜单和公开套餐价格定时核对；抓不到就保留上次记录，绝不瞎编。最近刷新：{formatCnTime(intelFeed.lastSyncedAt)}。
+                  开源软件版本、汇率、模型榜单和公开套餐价格定时核对；抓不到就保留上次记录，绝不瞎编。最近刷新：{formatCnTime(syncStatus.checkedAt)}。
                 </p>
               </div>
 
@@ -551,7 +526,7 @@ export default function Home() {
                 <span className="a3-pill a3-pill-info" style={{ width: "fit-content" }}>透明原则与访问说明</span>
                 <div style={{ display: "grid", gap: 8, fontSize: 13.5, lineHeight: 1.62, color: "var(--ink-2)" }}>
                   <div>
-                    <strong style={{ color: "var(--ink)" }}>本站自己：</strong>尽量保证中国大陆直接打开，看教程、挑软件、翻情报不用先挂工具；本站不代收款、不存你的账号密码。
+                    <strong style={{ color: "var(--ink)" }}>本站自己：</strong>尽量保证中国大陆直接打开，看教程、挑软件、查榜单不用先挂工具；本站不代收款、不存你的账号密码。
                   </div>
                   <div>
                     <strong style={{ color: "var(--ink)" }}>站外链接：</strong>哪个需要代理、哪个需要登录或外卡，都在每张卡片里单独写明，绝不藏着掖着。

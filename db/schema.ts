@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 /**
  * Digital Tools Guide — Production D1 Database Schema (Drizzle ORM)
@@ -36,6 +36,19 @@ export const dealFeedback = sqliteTable(
     index("idx_deal_feedback_item_status").on(table.itemId, table.status, table.id),
   ],
 );
+
+export const dealFeedbackVotes = sqliteTable("deal_feedback_votes", {
+  itemId: text("item_id").notNull(),
+  sessionHash: text("session_hash").notNull(),
+  tag: text("tag").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.itemId, table.sessionHash] })]);
+
+export const dealFeedbackReports = sqliteTable("deal_feedback_reports", {
+  feedbackId: integer("feedback_id").notNull().references(() => dealFeedback.id),
+  sessionHash: text("session_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.feedbackId, table.sessionHash] })]);
 
 /* ── 2. Admin-Only Anonymous Analytics (Zero PII, Zero Raw IP) ── */
 export const analyticsEvents = sqliteTable(
@@ -81,7 +94,9 @@ export const securityBlockEvents = sqliteTable(
     path: text("path").notNull(),
     anonymizedSource: text("anonymized_source").notNull(), // salted hash of IP/fingerprint
     reasonSummary: text("reason_summary").notNull(), // sanitized evidence, never raw secrets
-    isActive: integer("is_active").notNull().default(1), // 1 = active, 0 = unblocked by admin
+    isActive: integer("is_active").notNull().default(1),
+    enforcementKey: text("enforcement_key"), // Server-side HMAC, never shown in the dashboard
+    blockedUntil: text("blocked_until"),
     appealStatus: text("appeal_status").notNull().default("none"), // 'none' | 'pending' | 'unblocked' | 'rejected'
     reviewedBy: text("reviewed_by"),
     createdAt: text("created_at").notNull(),
@@ -89,6 +104,7 @@ export const securityBlockEvents = sqliteTable(
   },
   (table) => [
     index("idx_security_active_rule").on(table.isActive, table.ruleId),
+    index("idx_security_enforcement").on(table.enforcementKey, table.isActive, table.blockedUntil),
   ],
 );
 
@@ -131,11 +147,25 @@ export const museProducts = sqliteTable("muse_products", {
   deliverableType: text("deliverable_type").notNull(), // 'invite_count' | 'token_quota' | 'official_credit'
   deliverableQuantity: text("deliverable_quantity").notNull(),
   accountRestrictions: text("account_restrictions").notNull(),
+  deliveryTerms: text("delivery_terms"),
+  afterSalesTerms: text("after_sales_terms"),
   retailPriceCents: integer("retail_price_cents").notNull(),
   currency: text("currency").notNull().default("CNY"),
   status: text("status").notNull().default("disabled"), // 'disabled' | 'manual_pilot' | 'active'
   lastPriceCheckedAt: text("last_price_checked_at").notNull(),
 });
+
+export const musePreviewInterests = sqliteTable("muse_preview_interests", {
+  previewId: text("preview_id").notNull(),
+  browserHash: text("browser_hash").notNull(),
+  choice: text("choice").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.previewId, table.browserHash] })]);
+
+export const museProductSuppliers = sqliteTable("muse_product_suppliers", {
+  productId: text("product_id").notNull().references(() => museProducts.id),
+  supplierId: text("supplier_id").notNull().references(() => museSuppliers.id),
+}, (table) => [primaryKey({ columns: [table.productId, table.supplierId] })]);
 
 export const museOrders = sqliteTable(
   "muse_orders",

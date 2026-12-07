@@ -1,58 +1,31 @@
-# 生产级运维、安全防误封、仅管理员统计与分阶段上线手册
+# 今日情报、安全防护与后台运维
 
-> **核心隔离原则**：当前公开站默认发布至 `alsolisa.github.io/digital-tools-guide`（纯静态 GitHub Pages）。仓库中已完整内置 **Cloudflare Worker 边缘安全网关 + 受控情报发布接口 + 仅管理员可见统计后台 (`/admin`) + Drizzle D1 全套数据库表 (`db/schema.ts`)**。绑定自有短域名并部署到 Cloudflare Workers + D1 时，按本手册配置 Secrets 与数据库即可立即启用全部服务端能力。
+## 今日情报发布
 
----
+Muse 保留原有巡检与审核。站点只接收完整、已审核的快照，含要保留在搜索和日期筛选中的历史条目。更新原事件时保留条目 ID，增加版本并给快照更换版本号。最近核验时间来自审核稿。
 
-## 1. 四区严格隔离架构（已写入 `worker/index.ts` 与 `db/schema.ts`）
+- 本地手工交接把已审核快照放入 `data/intel-muse-curated.json`，运行 `npm run sync:intel`。页面数据和公开的 `feed.json` 由同一次同步写出。
+- 自动交接使用 Worker 的 `POST /api/publish/intel-feed`。服务端通过独立发布凭据验证并写入 D1，保存成功后才返回成功。
+- GitHub Actions 从 Secret `MUSE_FEED_ENDPOINT` 指向的 HTTPS 读取接口获取审核稿，通常是独立 Worker 的 `/api/internal/muse-intel`。GitHub Secret `MUSE_FEED_SYNC_TOKEN` 对应 Worker 的 `INTERNAL_SYNC_TOKEN`。读权限与写权限分开。
+- 上游失败时继续提供上次审核快照和真实成功时间。首次审核前显示等待状态。
+- 发布文档必须包含 `schemaVersion` 为 `2.0`、`publication` 为 `muse-reviewed`、唯一的 `feedVersion`、带时区的 `reviewedAt`，以及 `items`。逐条用 `reviewState: "approved"` 表明审核通过。条目需有可公开来源、原站发布时间、首次发现时间、最近核验时间、状态和风险提示。`tests/reviewed-intel-fixture.mjs` 是完整的虚构样例。
 
-| 区域 | 路由范围 | 权限与隔离要求 |
-|---|---|---|
-| **公开只读区** | `/`、`/nodes`、`/speedtest`、`/benchmarks`、`/subscriptions`、`/resources`、`/oracle`、`/muse`、`/intel`、`/apps`、`/downloads`、`GET /api/deal-feedback`、`POST /api/t` | 访客无需登录；不包含任何管理入口、统计数字、密钥或上游源站信息；统计服务故障绝不阻断页面访问 |
-| **受控发布区** | `POST /api/publish/intel-feed` | 独立令牌 `X-DTG-Publish-Token`（常量时间比对）；严格校验 Schema 2.0、拒收脚本/危险协议/疑似密钥泄露，写入版本表与审计日志 |
-| **仅管理员区** | `/admin`、`/api/admin/*` | **绝不出现在公开导航、页脚、搜索或静态导出 `out/`**；服务端强验 `HttpOnly; Secure; SameSite=Strict` HMAC-SHA256 Cookie（可选开启 RFC-6238 6 位 2FA TOTP），未登录一律返回登录门或 `401 Unauthorized` + `Cache-Control: no-store` |
-| **Muse 交易隔离区** | `muse_products` / `muse_suppliers` / `muse_orders` / `muse_procurements` / `muse_fulfillments` | 当前阶段 1 严格保持**未开放收款**；待官方规则、独立源头授权、正式 API 与售后责任全部确认后，按阶段 2（人工试跑）→ 阶段 3（授权自动履约）逐步启用 |
+## 公共入口、安全与后台
 
----
+GitHub Pages 工作流交付静态页面。`wrangler.admin.jsonc` 支持独立后台。要让公开页面也经过请求防护，用 `wrangler.site.jsonc` 把静态导出和同一套 Worker 部署到受控域名。该配置令请求先到 Worker，再读取静态文件。 静态安装包镜像仍由原 GitHub Pages 提供，边缘服务将已知镜像链接转到原站。
 
-## 2. 恶意行为分级与零误伤防线
+- 在部署前确认目标 Cloudflare 账号、项目与 D1，按顺序应用 `drizzle/` 的迁移。配置中的 D1 绑定名为 `DB`。
+- 管理后台的部署配置要求动态口令。在 Worker Secrets 配置管理员账号、密码哈希、会话签名密钥和 TOTP 密钥。两个配置文件可以使用同一数据库。
+- 高可信规则命中会拦截本次请求。可信代理提供来源地址时，使用带服务端密钥的匿名来源标识实施临时封禁。默认有效期为 15 分钟，可用 `SECURITY_BLOCK_TTL_SECONDS` 调整。安全密钥可独立配置为 `SECURITY_BLOCK_SECRET`，未单设时使用管理员会话密钥。管理员解除封禁后，后续请求不再命中该记录。
+- 主站入口上线时，用共享网络和常见操作检查误封。线上 WAF、备份、恢复演练和告警需要在目标环境确认。
 
-1. **自有任务白名单**：带有效 `X-DTG-Sync-Token` 的同步/巡检请求放行，绝不被自家规则误封。
-2. **高置信度单次硬封（HTTP 403 + 规则编号 + 申诉提示 + 审计入库）**：
-   - 正常界面绝不会触发的蜜罐路径：`/.env`、`/.git/config`、`/wp-login.php`、`/xmlrpc.php`、`/phpmyadmin`、`/cgi-bin/`、`/.aws/credentials`、`/actuator/env`；
-   - 高置信度攻击载荷：路径穿越（`../etc/passwd`）、SQL 注入（`UNION SELECT` / `SLEEP()`）、脚本注入（`<script` / `javascript:`）、命令注入。
-3. **绝不触发硬封的正常行为**：反复点击西部数据/奶昔套餐、切换计费周期、刷新页面、搜索关键词、下载开源客户端、多次测速、来自 GitHub 跳转、共享 NAT（公司/校园/移动网络），以及普通输错网址的 404。
-4. **误封可逆恢复**：所有拦截返回时间戳与规则编号，管理员可在 `/admin` 控制台查看脱敏证据并**一键解封**（同步记入 `admin_audit_logs`）。
+## 匿名统计、共享反馈与小店
 
----
+- 构建时设置 `NEXT_PUBLIC_ANALYTICS_ENDPOINT`、`NEXT_PUBLIC_FEEDBACK_ENDPOINT` 和 `NEXT_PUBLIC_MUSE_SHOP_API`。同域 Worker 下分别使用 `/api/t`、`/api/deal-feedback` 和 `/api/muse`。GitHub Pages 使用目标 Worker 的完整 HTTPS 地址并配置公开域名来源。公开变量只填访客可调用地址。
+- 统计按日轮换浏览器标识并在服务端加盐存储。跨日总计按访客日解释。搜索仅记录事件。后台支持日期、页面、栏目、来源、设备及新访客或回访筛选，并列出趋势、出入口、活跃停留和互动。
+- 共享短反馈包含快捷状态、纯文字、举报与管理员隐藏。反馈与原情报分别保存。未连接数据库时会提示服务不可用。
+- 小店可读取授权商品、凭查询码查单。管理员可以在已核实付款的订单上登记采购、交付和验收，异常单转人工。正式收银台、付款通知与自动采购依赖已确认的商品和商户通道。
 
-## 3. 仅管理员可见的访问与兴趣统计（`/admin`）
+## 本地验收
 
-- **去重口径**：统一标注为**“去重访客估算”**（每日轮换加盐匿名标识 + 过滤已知爬虫，绝不保存原始 IP、不跨天追踪、不做隐蔽指纹、不上传测速备注与隐私搜索词）。
-- **有效停留时长**：前端静默信标 [`AnonymousTelemetry.tsx`](../app/components/AnonymousTelemetry.tsx) 监听 `visibilitychange` 与 30 秒无操作暂停，仅累计前台真实活跃阅读时间；后台默认展示**中位数（P50）与 P75**，避免异常挂页拉高平均值。
-- **启用方式（部署 Cloudflare Worker 后）**：
-  1. 执行 D1 迁移：`npx drizzle-kit generate` 并将生成的 SQL 应用到 Cloudflare D1；
-  2. 通过 `wrangler secret put` 依次注入密钥（**绝不写入仓库或前端代码**）：
-     - `ADMIN_USERNAME`（管理员账号）
-     - `ADMIN_PASSWORD_HASH`（格式 `sha256:<64位十六进制哈希>`）
-     - `ADMIN_SESSION_SECRET`（至少 32 字节随机串）
-     - `ADMIN_TOTP_SECRET`（可选，Base32 2FA 密钥，建议生产开启）
-     - `ANALYTICS_DAILY_SALT_SECRET`（每日匿名去重盐值）
-     - `PUBLISH_API_TOKEN`（供 Muse 审核后推送 `feed.json` 专用）
-     - `INTERNAL_SYNC_TOKEN`（供自有巡检任务白名单专用）
-  3. 前端构建环境配置 `NEXT_PUBLIC_ANALYTICS_ENDPOINT=/api/t`（纯静态 GitHub Pages 不设置此变量时前端保持完全静默，零报错、零额外请求）。
-
----
-
-## 4. 备份、恢复演练与应急处置顺序
-
-- **定期备份与恢复演练**：D1 每日导出快照（至少保留 30 天），每月执行一次测试库恢复验证，确认权限、数据完整性和审计日志无损。
-- **应急处置顺序**：确认异常事件 → 边缘 WAF 限流/阻断 → 暂停受控发布或交易开关 → 保留脱敏日志与快照 → 轮换受影响密钥 → 恢复干净版本 → 用真人路径回归测速/下载/搜索/浏览 → 复盘规则。
-
----
-
-## 5. 推荐落地顺序（已全部打通前置基础设施）
-
-1. **已完成**：公开前端全站旗舰升级 + 敏感信息门禁 + 公开/发布/管理/交易四区隔离代码 + 完整 D1 表结构 + 自动化安全与管理员权限验收测试。
-2. **下一步（绑定短域名迁移 Cloudflare Workers 时一键开启）**：配置 Cloudflare D1 与 Secrets → 开启 `/admin` 私有统计与安全看板 → 打通 Muse 审核后 `POST /api/publish/intel-feed` 受控发布出口 → 启用全站持久化的羊毛短反馈。
-3. **Muse 小店（待补齐 4 项前提后接入）**：核实官方活动口径 → 核实独立源头授权与正式 API → 明确可验收交付物与售后退款责任 → 先人工按单试跑验证到账率，最后开启正规收银台与授权自动履约（架构详见 [`muse-shop-architecture.md`](./muse-shop-architecture.md)）。
+运行 `npm test`，再运行 `npm run build:pages` 和 `npm run test:pages`。本地数据库测试把迁移应用到内存 SQLite，覆盖权限、审核稿保留、共享反馈、解封、统计和按单交付。部署上线后再用真实域名、真实审核稿和支付平台提供的测试交易走一遍。

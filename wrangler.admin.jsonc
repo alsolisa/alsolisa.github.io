@@ -14,6 +14,7 @@
     {
       "binding": "DB",
       "database_name": "dtg-admin-db",
+      "migrations_dir": "./drizzle",
       "database_id": "43b67bb3-eaf7-480d-866a-ef5d053d155a"
     }
   ]

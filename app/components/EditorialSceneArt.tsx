@@ -7,7 +7,7 @@ import Image from "next/image";
  * (ready to swap in GPT-generated 3D renders with one line).
  */
 
-export type EditorialSceneKind = "nodes" | "speedtest" | "benchmarks" | "subscriptions" | "oracle" | "resources" | "muse" | "intel";
+export type EditorialSceneKind = "nodes" | "speedtest" | "benchmarks" | "subscriptions" | "oracle" | "resources";
 
 const renderedImages: Partial<Record<EditorialSceneKind, string>> = {
   nodes: "/illustrations/nodes-hero-v6.jpg",
@@ -129,40 +129,6 @@ export function EditorialSceneArt({ kind, caption }: { kind: EditorialSceneKind;
             <path d="M363 241 l9 9 18-19" fill="none" stroke="#059669" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
             <rect x="448" y="130" width="150" height="94" rx="18" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
             <rect x="478" y="256" width="90" height="98" rx="20" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-          </g>
-        )}
-
-        {kind === "muse" && (
-          <g filter={`url(#soft-shadow-${kind})`}>
-            <rect x="108" y="134" width="166" height="212" rx="22" fill="#ffffff" fillOpacity="0.92" stroke="#cbd5e1" strokeWidth="1.5" />
-            <circle cx="360" cy="240" r="78" fill="#ffffff" fillOpacity="0.9" stroke={`url(#jade-glass-${kind})`} strokeWidth="4" />
-            <circle cx="360" cy="240" r="42" fill="#ecfdf5" stroke="#38bdf8" strokeWidth="2.5" />
-            <polygon points="360,210 373,240 360,270 347,240" fill="#059669" />
-            <rect x="470" y="148" width="142" height="48" rx="14" fill={`url(#jade-glass-${kind})`} />
-            <rect x="470" y="216" width="142" height="48" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-            <rect x="470" y="284" width="142" height="48" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-          </g>
-        )}
-
-        {kind === "intel" && (
-          <g filter={`url(#soft-shadow-${kind})`}>
-            <rect x="86" y="100" width="256" height="280" rx="26" fill="#ffffff" fillOpacity="0.92" stroke="#fde68a" strokeWidth="2" />
-            <rect x="110" y="132" width="208" height="64" rx="14" fill="#fffbeb" stroke="#fcd34d" />
-            <circle cx="136" cy="164" r="10" fill="#f59e0b" />
-            <rect x="160" y="154" width="128" height="9" rx="4.5" fill="#92400e" fillOpacity="0.45" />
-            <rect x="160" y="172" width="84" height="7" rx="3.5" fill="#92400e" fillOpacity="0.22" />
-            <rect x="110" y="212" width="208" height="64" rx="14" fill="#f8fafc" stroke="#e2e8f0" />
-            <circle cx="136" cy="244" r="10" fill="#10b981" />
-            <rect x="160" y="234" width="116" height="9" rx="4.5" fill="#0f172a" fillOpacity="0.35" />
-            <rect x="160" y="252" width="76" height="7" rx="3.5" fill="#10b981" fillOpacity="0.55" />
-
-            <rect x="378" y="100" width="256" height="280" rx="26" fill="#ffffff" fillOpacity="0.92" stroke="#a7f3d0" strokeWidth="2" />
-            <rect x="402" y="132" width="208" height="76" rx="14" fill={`url(#jade-glass-${kind})`} />
-            <rect x="424" y="156" width="116" height="9" rx="4.5" fill="#ffffff" />
-            <rect x="424" y="176" width="152" height="7" rx="3.5" fill="#d1fae5" />
-            <rect x="402" y="224" width="208" height="76" rx="14" fill="#f0f9ff" stroke="#bae6fd" />
-            <rect x="424" y="248" width="134" height="9" rx="4.5" fill="#0369a1" fillOpacity="0.6" />
-            <rect x="424" y="268" width="98" height="7" rx="3.5" fill="#38bdf8" fillOpacity="0.6" />
           </g>
         )}
       </svg>

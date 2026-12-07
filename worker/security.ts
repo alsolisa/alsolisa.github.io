@@ -16,8 +16,12 @@ export interface WorkerEnv {
   ADMIN_USERNAME?: string;
   ADMIN_PASSWORD_HASH?: string; // sha256:<hex> or plain dev fallback ONLY if explicitly configured
   ADMIN_SESSION_SECRET?: string;
-  ADMIN_TOTP_SECRET?: string; // Optional Base32 TOTP secret for 2FA
+  ADMIN_TOTP_SECRET?: string;
+  ADMIN_REQUIRE_TOTP?: string;
   ANALYTICS_DAILY_SALT_SECRET?: string;
+  SECURITY_BLOCK_SECRET?: string;
+  SECURITY_BLOCK_TTL_SECONDS?: string;
+  PUBLIC_SITE_ORIGIN?: string;
   IMAGES?: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -325,6 +329,79 @@ export async function verifyTotpIfConfigured(code: string, env: WorkerEnv): Prom
   return false;
 }
 
+export class JsonBodyError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+  }
+}
+
+export async function readJsonObject(request: Request, maxBytes: number): Promise<Record<string, unknown>> {
+  if (Number(request.headers.get("content-length")) > maxBytes) throw new JsonBodyError(413, "请求体过大");
+  const reader = request.body?.getReader();
+  if (!reader) throw new JsonBodyError(400, "缺少 JSON 请求体");
+  const decoder = new TextDecoder();
+  let size = 0;
+  let raw = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new JsonBodyError(413, "请求体过大");
+      }
+      raw += decoder.decode(value, { stream: true });
+    }
+    const parsed: unknown = JSON.parse(raw + decoder.decode());
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Expected a JSON object");
+    return parsed as Record<string, unknown>;
+  } catch (error) {
+    if (error instanceof JsonBodyError) throw error;
+    throw new JsonBodyError(400, "JSON 请求格式错误");
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export function jsonBodyErrorResponse(error: unknown): Response {
+  if (error instanceof JsonBodyError) return Response.json({ error: error.message }, { status: error.status });
+  return Response.json({ error: "请求暂时无法处理" }, { status: 503 });
+}
+
+export async function enforceSecurityBlock(request: Request, env: WorkerEnv, url: URL): Promise<Response | null> {
+  const threat = detectHighConfidenceThreat(url);
+  const ip = request.headers.get("cf-connecting-ip");
+  const secret = env.SECURITY_BLOCK_SECRET || env.ADMIN_SESSION_SECRET;
+  const agent = (request.headers.get("user-agent") || "").slice(0, 256);
+  const enforcementKey = ip && agent && secret ? await hmacSha256Hex(secret, "blocked\n" + ip + "\n" + agent) : null;
+  const now = new Date();
+  const active = enforcementKey && env.DB ? await env.DB.prepare(
+    "SELECT rule_id, created_at FROM security_block_events WHERE enforcement_key = ?1 AND is_active = 1 AND blocked_until > ?2 ORDER BY id DESC LIMIT 1",
+  ).bind(enforcementKey, now.toISOString()).first<{ rule_id: string; created_at: string }>().catch(() => null) : null;
+  if (!threat.blocked && !active) return null;
+  const rule = active?.rule_id || threat.ruleId || "high-confidence-threat";
+  if (!active) {
+    const configuredSeconds = Number(env.SECURITY_BLOCK_TTL_SECONDS);
+    const ttl = Number.isInteger(configuredSeconds) && configuredSeconds >= 60 && configuredSeconds <= 86_400 ? configuredSeconds : 900;
+    const logPath = /[A-Za-z0-9_-]{48,}/.test(url.pathname) ? "/[已脱敏]" : url.pathname;
+    await logSecurityBlock(env, {
+      ruleId: rule,
+      confidence: "high",
+      action: "block",
+      path: logPath,
+      anonymizedSource: await computeDailyAnonymousHash(request, env, "security"),
+      reasonSummary: threat.reason || "高置信度恶意请求",
+      enforcementKey,
+      blockedUntil: enforcementKey ? new Date(now.getTime() + ttl * 1000).toISOString() : null,
+    });
+  }
+  return withSecurityHeaders(new Response(
+    "请求已拦截。请记录规则 " + rule + " 和时间 " + (active?.created_at || now.toISOString()) + "，如有误封可通过站点反馈申诉。",
+    { status: 403, headers: { "Content-Type": "text/plain; charset=utf-8", "X-DTG-Block-Rule": rule, "Cache-Control": "no-store" } },
+  ));
+}
+
 export async function logSecurityBlock(
   env: WorkerEnv,
   entry: {
@@ -334,6 +411,8 @@ export async function logSecurityBlock(
     path: string;
     anonymizedSource: string;
     reasonSummary: string;
+    enforcementKey: string | null;
+    blockedUntil: string | null;
   },
 ): Promise<void> {
   if (!env.DB) return;
@@ -341,8 +420,8 @@ export async function logSecurityBlock(
     const now = new Date().toISOString();
     await env.DB.prepare(
       `INSERT INTO security_block_events
-        (rule_id, confidence, action, path, anonymized_source, reason_summary, is_active, appeal_status, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, 'none', ?7, ?7)`,
+        (rule_id, confidence, action, path, anonymized_source, reason_summary, is_active, appeal_status, created_at, updated_at, enforcement_key, blocked_until)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'none', ?8, ?8, ?9, ?10)`,
     )
       .bind(
         entry.ruleId.slice(0, 64),
@@ -351,7 +430,10 @@ export async function logSecurityBlock(
         entry.path.slice(0, 160),
         entry.anonymizedSource.slice(0, 48),
         entry.reasonSummary.slice(0, 200),
+        entry.enforcementKey ? 1 : 0,
         now,
+        entry.enforcementKey,
+        entry.blockedUntil,
       )
       .run();
   } catch {

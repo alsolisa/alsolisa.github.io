@@ -23,21 +23,18 @@ const subChannelItems = [
   ["AI 共享订阅", "/subscriptions"],
   ["自由模型与生图", "/resources"],
   ["永久免费云服务器", "/oracle"],
-  ["Muse 助手与额度", "/muse"],
   ["常用应用", "/apps"],
   ["下载中心", "/downloads"],
 ] as const;
 
 const allDrawerLinks = [
-  ["首页", "/", "全站 10 大栏目地图"],
+  ["首页", "/", "全站 8 大核心栏目地图"],
   ["机场与客户端", "/nodes", "西部数据 / 奶昔与开源软件"],
   ["线路测速", "/speedtest", "测下载上传与延迟"],
   ["AI 共享订阅", "/subscriptions", "10 款主力 AI 实时低价"],
   ["AI 榜单", "/benchmarks", "30 款模型自动跑分图"],
   ["自由模型与生图", "/resources", "5 款 API / 验卡 / 会员横评"],
-  ["今日情报", "/intel", "硬核免费额度与 AI 前沿"],
   ["永久免费云服务器", "/oracle", "每月 10TB 流量教程"],
-  ["Muse 助手与额度", "/muse", "云端干活案例与注册法"],
   ["常用应用", "/apps", "YouTube / X / TikTok 正版"],
   ["下载中心", "/downloads", "四系统官方直链与校验"],
   ["站内搜索", "/search", "快速查任意教程与工具"],
@@ -190,11 +187,11 @@ export default function PrimaryNavigation({ items }: { items: readonly Navigatio
           </svg>
           <span>榜单</span>
         </Link>
-        <Link href="/intel" prefetch={false} aria-current={pathMatches(pathname, "/intel") ? "page" : undefined}>
+        <Link href="/subscriptions" prefetch={false} aria-current={pathMatches(pathname, "/subscriptions") ? "page" : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
           </svg>
-          <span>情报</span>
+          <span>订阅</span>
         </Link>
       </nav>
     </>

@@ -133,12 +133,23 @@ export function renderAdminDashboardHtml(actor: string): string {
   <div class="wrap">
     <div class="card" style="padding:14px 18px;border-color:rgba(16,185,129,.25);">
       <div class="note">
-        <strong>口径说明：</strong>本页数字均为<strong>去重访客估算</strong>（每日轮换匿名标识 + 过滤已知爬虫，不收集精确位置、不跨天追踪、不上传测速备注）；内容兴趣采用<strong>前台活跃有效停留中位数（P50 / P75）</strong>与互动/外链点击多维观察，后台挂页不计停留；外链点击不等于注册或成交。
+        <strong>口径说明：</strong>本页数字均为<strong>去重访客估算</strong>（按日轮换的浏览器标识与已知机器人过滤。跨天汇总计的是访客日，新访客和回访均为浏览器估算）；内容兴趣采用<strong>前台活跃有效停留中位数（P50 / P75）</strong>与互动/外链点击多维观察，后台挂页不计停留；外链点击不等于注册或成交。
       </div>
     </div>
 
+    <section class="card" style="margin-bottom:16px;">
+      <h2>统计筛选</h2>
+      <div class="filters" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <label>页面 <input id="stat-path" placeholder="/nodes" /></label>
+        <label>栏目 <select id="stat-channel"><option value="">全部</option><option value="home">首页</option><option value="nodes">机场与客户端</option><option value="speedtest">线路测速</option><option value="subscriptions">AI 共享订阅</option><option value="benchmarks">AI 榜单</option><option value="resources">自由模型</option><option value="oracle">免费云服务器</option><option value="apps">常用应用</option><option value="downloads">下载中心</option></select></label>
+        <label>来源 <input id="stat-source" placeholder="direct" /></label>
+        <label>设备 <select id="stat-device"><option value="">全部</option><option value="desktop">桌面</option><option value="mobile">手机</option><option value="tablet">平板</option></select></label>
+        <label>访客 <select id="stat-visitors"><option value="">全部</option><option value="new">新访客</option><option value="returning">回访</option></select></label>
+      </div>
+      <p class="note" role="status" id="report-state">正在读取统计</p>
+    </section>
     <section class="grid-4" id="kpis">
-      <div class="card"><div class="kpi-label">去重访客估算</div><div class="kpi-val" id="k-uv">-</div><div class="kpi-sub">每日轮换匿名去重</div></div>
+      <div class="card"><div class="kpi-label">去重访客估算</div><div class="kpi-val" id="k-uv">-</div><div class="kpi-sub">按日去重，跨日汇总计为访客日</div></div>
       <div class="card"><div class="kpi-label">访问会话估算</div><div class="kpi-val" id="k-sess">-</div><div class="kpi-sub">已过滤已知爬虫</div></div>
       <div class="card"><div class="kpi-label">页面浏览量 (PV)</div><div class="kpi-val" id="k-pv">-</div><div class="kpi-sub">仅计公开有效页面</div></div>
       <div class="card"><div class="kpi-label">有效停留中位数</div><div class="kpi-val" id="k-med">-</div><div class="kpi-sub">P75：<span id="k-p75">-</span>（不含后台挂页）</div></div>
@@ -149,8 +160,8 @@ export function renderAdminDashboardHtml(actor: string): string {
         <h2>内容兴趣与页面表现（多指标并行，不造黑箱分）</h2>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>页面</th><th>去重估算</th><th>浏览</th><th>停留中位数</th><th>外链/下载点击</th></tr></thead>
-            <tbody id="tbl-pages"><tr><td colspan="5" class="note">加载中…</td></tr></tbody>
+            <thead><tr><th>页面</th><th>去重估算</th><th>浏览</th><th>停留中位数</th><th>外链/下载点击</th><th>主动互动</th></tr></thead>
+            <tbody id="tbl-pages"><tr><td colspan="6" class="note">加载中…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -168,6 +179,16 @@ export function renderAdminDashboardHtml(actor: string): string {
 
     <section class="grid-2">
       <div class="card">
+        <h2>每日访问趋势</h2>
+        <div style="overflow-x:auto;"><table><thead><tr><th>日期</th><th>去重估算</th><th>访问会话</th><th>浏览</th><th>新访客</th><th>回访</th></tr></thead><tbody id="tbl-days"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>进入、离开与主动互动</h2>
+        <div style="overflow-x:auto;"><table><thead><tr><th>类别</th><th>页面或动作</th><th>次数</th></tr></thead><tbody id="tbl-paths"></tbody></table></div>
+      </div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
         <h2>安全拦截记录与一键解封</h2>
         <div style="overflow-x:auto;">
           <table>
@@ -178,10 +199,7 @@ export function renderAdminDashboardHtml(actor: string): string {
       </div>
 
       <div class="card">
-        <h2>Muse 交易隔离区 & 审计日志</h2>
-        <p class="note" style="margin:0 0 12px;">
-          <span class="pill warn">Muse 小店状态：阶段 1（未开放收款）</span> — 未完成官方规则、独立源头授权与正式 API 核验前保持关闭。
-        </p>
+        <h2>管理员操作审计日志</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>目标</th></tr></thead>
@@ -193,67 +211,70 @@ export function renderAdminDashboardHtml(actor: string): string {
   </div>
 
   <script>
-    const esc = (s) => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-    async function loadAll() {
-      const days = document.getElementById("days").value;
-      const [statsRes, secRes, auditRes] = await Promise.all([
-        fetch("/api/admin/stats?days=" + encodeURIComponent(days)),
-        fetch("/api/admin/security"),
-        fetch("/api/admin/audit")
-      ]);
-      if (statsRes.status === 401) { window.location.reload(); return; }
-      const stats = await statsRes.json();
-      const sec = await secRes.json();
-      const audit = await auditRes.json();
-
-      document.getElementById("k-uv").textContent = stats.overview?.uniqueVisitorsEstimate ?? 0;
-      document.getElementById("k-sess").textContent = stats.overview?.sessionsEstimate ?? 0;
-      document.getElementById("k-pv").textContent = stats.overview?.pageViews ?? 0;
-      document.getElementById("k-med").textContent = (stats.overview?.medianActiveSeconds ?? 0) + "s";
-      document.getElementById("k-p75").textContent = (stats.overview?.p75ActiveSeconds ?? 0) + "s";
-
-      const pRows = (stats.pages || []).map(p =>
-        "<tr><td>" + esc(p.path) + "</td><td>" + esc(p.uv) + "</td><td>" + esc(p.pv) + "</td><td>" + esc(p.medianSeconds) + "s</td><td>" + esc(p.clicks) + "</td></tr>"
-      ).join("");
-      document.getElementById("tbl-pages").innerHTML = pRows || '<tr><td colspan="5" class="note">暂无统计样本（绑定 D1 数据库后自动累计）</td></tr>';
-
-      const sRows = [
-        ...(stats.sources || []).map(x => "<tr><td>来源</td><td>" + esc(x.name) + "</td><td>" + esc(x.count) + "</td></tr>"),
-        ...(stats.devices || []).map(x => "<tr><td>设备</td><td>" + esc(x.name) + "</td><td>" + esc(x.count) + "</td></tr>"),
-        ...(stats.regions || []).map(x => "<tr><td>粗粒度地域</td><td>" + esc(x.name) + "</td><td>" + esc(x.count) + "</td></tr>")
-      ].join("");
-      document.getElementById("tbl-sources").innerHTML = sRows || '<tr><td colspan="3" class="note">暂无数据</td></tr>';
-
-      const bRows = (sec.blocks || []).map(b =>
-        "<tr><td>" + esc((b.created_at || "").slice(0,16)) + "</td><td>" + esc(b.rule_id) + "</td><td>" + esc(b.path) + "</td><td>" +
-        (b.is_active ? '<button class="btn" data-unblock="' + esc(b.id) + '">一键解封</button>' : '<span class="note">已解封</span>') + "</td></tr>"
-      ).join("");
-      document.getElementById("tbl-blocks").innerHTML = bRows || '<tr><td colspan="4" class="note">暂无拦截记录</td></tr>';
-
-      const aRows = (audit.logs || []).map(a =>
-        "<tr><td>" + esc((a.created_at || "").slice(0,16)) + "</td><td>" + esc(a.actor) + "</td><td>" + esc(a.action) + "</td><td>" + esc(a.target_type) + "</td></tr>"
-      ).join("");
-      document.getElementById("tbl-audit").innerHTML = aRows || '<tr><td colspan="4" class="note">暂无审计日志</td></tr>';
-
-      document.querySelectorAll("[data-unblock]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          await fetch("/api/admin/security", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "unblock", id: Number(btn.getAttribute("data-unblock")) })
-          });
-          loadAll();
-        });
-      });
+  (() => {
+    const id = (name) => document.getElementById(name);
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"' : "&quot;", "'": "&#39;" }[char]));
+    const row = (cells) => "<tr>" + cells.map(value => "<td>" + esc(value) + "</td>").join("") + "</tr>";
+    const fill = (name, rows, cells) => { id(name).innerHTML = rows.join("") || '<tr><td colspan="' + cells + '" class="note">暂无记录</td></tr>'; };
+    let revision = 0;
+    const eventLabels = { section_view: '查看栏目', package_view: '查看套餐', ranking_expand: '展开榜单', speedtest_start: '开始测速', speedtest_complete: '结束测速' };
+    async function get(url) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (response.status === 401) { location.reload(); return {}; }
+        return response.ok ? await response.json() : { failed: true };
+      } catch { return { failed: true }; }
     }
-    document.getElementById("refresh-btn").addEventListener("click", loadAll);
-    document.getElementById("days").addEventListener("change", loadAll);
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      await fetch("/api/admin/logout", { method: "POST" });
-      window.location.reload();
+    async function loadAll() {
+      const generation = ++revision;
+      const params = new URLSearchParams({ days: id("days").value });
+      for (const name of ["path", "channel", "source", "device", "visitors"]) {
+        const value = id("stat-" + name).value.trim();
+        if (value) params.set(name, value);
+      }
+      const [stats, security, audit] = await Promise.all([
+        get("/api/admin/stats?" + params.toString()), get("/api/admin/security"), get("/api/admin/audit"),
+      ]);
+      if (generation !== revision) return;
+      id("report-state").textContent = stats.failed ? "统计暂时无法读取" : stats.mode === "d1-unbound" ? "统计数据库未连接" :
+        stats.partial ? "当前范围的数据过多，仅展示最近一部分记录，请缩短日期范围。" : stats.overview?.pageViews ? "已读取选定范围" : "尚无访问样本。请检查公开站是否已接入采集地址。";
+      id("k-uv").textContent = stats.overview?.uniqueVisitorsEstimate ?? "—";
+      id("k-sess").textContent = stats.overview?.sessionsEstimate ?? "—";
+      id("k-pv").textContent = stats.overview?.pageViews ?? "—";
+      id("k-med").textContent = stats.overview ? stats.overview.medianActiveSeconds + " 秒" : "—";
+      id("k-p75").textContent = stats.overview ? stats.overview.p75ActiveSeconds + " 秒" : "—";
+      fill("tbl-pages", (stats.pages || []).map(p => row([p.path, p.uv, p.pv, p.medianSeconds + " 秒", p.clicks, p.interactions])), 6);
+      fill("tbl-days", (stats.daily || []).map(d => row([d.date, d.visitors, d.sessions, d.pageViews, d.newVisitors, d.returningVisitors])), 6);
+      const group = (label, items) => (items || []).map(item => row([label, label === "主动互动" ? eventLabels[item.name] || item.name : item.name, item.count]));
+      fill("tbl-sources", [...group("来源", stats.sources), ...group("设备", stats.devices), ...group("地域", stats.regions)], 3);
+      fill("tbl-paths", [...group("入口", stats.entries), ...group("离开", stats.exits), ...group("主动互动", stats.interactions)], 3);
+      const blockRows = (security.blocks || []).map(block => "<tr><td>" + esc(block.created_at) + "</td><td>" + esc(block.rule_id) + "</td><td>" + esc(block.path) + "</td><td>" +
+        (block.is_active ? '<button type="button" class="btn" data-unblock="' + esc(block.id) + '">解除临时封禁</button>' : "当前无持续封禁") + "</td></tr>");
+      fill("tbl-blocks", blockRows, 4);
+      fill("tbl-audit", (audit.logs || []).map(log => row([log.created_at, log.actor, log.action, log.target_id || log.target_type])), 4);
+    }
+    async function write(url, payload) {
+      try {
+        const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error("save failed");
+        await loadAll();
+      } catch {
+        id("report-state").textContent = "操作未确认，请刷新记录或稍后重试。";
+      }
+    }
+    id("tbl-blocks").addEventListener("click", event => {
+      const button = event.target.closest("[data-unblock]");
+      if (button) void write("/api/admin/security", { action: "unblock", id: Number(button.dataset.unblock) });
     });
-    loadAll();
-  </script>
+    id("refresh-btn").addEventListener("click", loadAll);
+    id("days").addEventListener("change", loadAll);
+    id("logout-btn").addEventListener("click", async () => {
+      const result = await fetch("/api/admin/logout", { method: "POST" });
+      if (result.ok) location.reload();
+    });
+    void loadAll();
+  })();
+</script>
 </body>
 </html>`;
 }

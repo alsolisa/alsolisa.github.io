@@ -33,9 +33,8 @@ const navItems = [
   ["首页", "/"],
   ["机场与客户端", "/nodes"],
   ["线路测速", "/speedtest"],
-  ["AI 与订阅", "/subscriptions", ["/ai", "/resources", "/oracle", "/muse", "/apps", "/downloads"]],
+  ["AI 与订阅", "/subscriptions", ["/ai", "/resources", "/oracle", "/apps", "/downloads"]],
   ["AI 榜单", "/benchmarks"],
-  ["今日情报", "/intel"],
 ] as const;
 
 export function SiteHeader() {
@@ -74,12 +73,11 @@ export function SiteFooter() {
           </div>
 
           <div className="a3-footer-col">
-            <strong>AI 与情报</strong>
+            <strong>AI 与评测</strong>
             <Link href="/subscriptions" prefetch={false}>AI 共享订阅（GamsGo）</Link>
             <Link href="/resources" prefetch={false}>自由模型与生图</Link>
             <Link href="/benchmarks" prefetch={false}>AI 模型排行榜</Link>
-            <Link href="/intel" prefetch={false}>今日情报（羊毛 + AI 前沿）</Link>
-            <Link href="/muse" prefetch={false}>Muse 助手与额度指南</Link>
+            <Link href="/apps" prefetch={false}>常用应用与外区指南</Link>
           </div>
 
           <div className="a3-footer-col">
@@ -281,7 +279,7 @@ export function OfficialScreenshotGallery({ name, screenshots }: { name: string;
 }
 
 export function FeedbackLink({ label = "发现错误或入口失效？告诉我们" }: { label?: string }) {
-  return <Link className="feedback-link" href="/feedback">{label} →</Link>;
+  return <Link className="feedback-link" href="/feedback" prefetch={false}>{label} →</Link>;
 }
 
 export function RiskBadge({ level, children }: { level: RiskLevel; children: ReactNode }) {

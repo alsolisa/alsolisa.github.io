@@ -84,7 +84,6 @@
     ],
     "paymentMethods": "支付宝、账户余额（以结算页为准）",
     "clientTutorialUrl": "https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin/",
-    "caution": "当前入口在大陆与部分海外网络下都可能受阻或需要登录，推广入口待网络恢复后补齐，目前直接提供官方入口。",
     "links": {
       "officialUrl": "https://nxonearth.com/Main.aspx",
       "pricingSourceUrl": null,
