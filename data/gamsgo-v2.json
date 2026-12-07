@@ -80,15 +80,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/chatgpt",
       "affiliateUrl": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo ChatGPT 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -145,15 +145,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/codex",
       "affiliateUrl": "https://www.gamsgo.com/details/codex/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Codex 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/codex/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -238,15 +238,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/zh/accounts/claude",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Claude 交易市场",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -443,15 +443,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/perplexity_ai",
       "affiliateUrl": "https://www.gamsgo.com/details/perplexity_ai/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Perplexity AI 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/perplexity_ai/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -550,15 +550,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/google-ai-ultra",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/google-antigravity-accounts?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Google Antigravity 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/google-antigravity-accounts?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -657,15 +657,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/gemini",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Gemini 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -764,15 +764,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/gemini-recharge",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Gemini (Recharge) 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -885,15 +885,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/cursor",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/cursor?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Cursor 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/cursor?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -950,15 +950,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/grok",
       "affiliateUrl": "https://www.gamsgo.com/details/grok/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Grok 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/grok/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   },
@@ -1015,15 +1015,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/grok-bot",
       "affiliateUrl": "https://www.gamsgo.com/details/grok-bot/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-07T11:49:04.128Z",
+      "lastCheckedAt": "2026-12-07T12:04:15.177Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Grok Bot 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/grok-bot/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-07",
-      "lastSyncedAt": "2026-12-07T11:49:04.128Z",
-      "lastSuccessfulAt": "2026-12-07T11:49:04.128Z",
+      "lastSyncedAt": "2026-12-07T12:04:15.177Z",
+      "lastSuccessfulAt": "2026-12-07T12:04:15.177Z",
       "syncState": "ok"
     }
   }
