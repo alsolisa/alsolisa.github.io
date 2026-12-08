@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-07T14:56:08.547Z",
+  "checkedAt": "2026-12-08T01:58:43.675Z",
   "exchange": {
     "state": "ok",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "base": "USD",
     "rates": {
-      "CNY": 6.6706,
-      "SGD": 1.2964,
-      "JPY": 161.05,
-      "EUR": 0.92584,
-      "GBP": 0.77227
+      "CNY": 6.6657,
+      "SGD": 1.2932,
+      "JPY": 160.43,
+      "EUR": 0.92039,
+      "GBP": 0.77009
     },
     "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY,SGD,JPY,EUR,GBP"
   },
@@ -24,8 +24,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:55:59.499Z",
-      "lastSuccessfulAt": "2026-12-07T14:55:59.499Z",
+      "checkedAt": "2026-12-08T01:58:33.797Z",
+      "lastSuccessfulAt": "2026-12-08T01:58:33.797Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -37,7 +37,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 32.22,
+      "cny": 32.2,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -50,7 +50,7 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:56:00.909Z",
+      "checkedAt": "2026-12-08T01:58:35.363Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
@@ -63,8 +63,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:56:02.656Z",
-      "lastSuccessfulAt": "2026-12-07T14:56:02.656Z",
+      "checkedAt": "2026-12-08T01:58:36.944Z",
+      "lastSuccessfulAt": "2026-12-08T01:58:36.944Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -76,7 +76,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 23.35,
+      "cny": 23.33,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -89,8 +89,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:56:04.090Z",
-      "lastSuccessfulAt": "2026-12-07T14:56:04.090Z",
+      "checkedAt": "2026-12-08T01:58:38.510Z",
+      "lastSuccessfulAt": "2026-12-08T01:58:38.510Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -102,7 +102,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 176.7,
+      "cny": 176.57,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -115,8 +115,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:56:05.685Z",
-      "lastSuccessfulAt": "2026-12-07T14:56:05.685Z",
+      "checkedAt": "2026-12-08T01:58:40.336Z",
+      "lastSuccessfulAt": "2026-12-08T01:58:40.336Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -128,7 +128,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 27.28,
+      "cny": 27.26,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -141,8 +141,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-07T14:56:07.065Z",
-      "lastSuccessfulAt": "2026-12-07T14:56:07.065Z",
+      "checkedAt": "2026-12-08T01:58:42.001Z",
+      "lastSuccessfulAt": "2026-12-08T01:58:42.001Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -154,7 +154,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 166.7,
+      "cny": 166.58,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     }
   ],
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-07T14:56:08.547Z"
+      "checkedAt": "2026-12-08T01:58:43.675Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-07T14:56:08.547Z"
+      "checkedAt": "2026-12-08T01:58:43.675Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-07T14:55:51.393Z",
-    "lastSuccessfulAt": "2026-12-07T14:55:51.393Z",
+    "checkedAt": "2026-12-08T01:58:23.591Z",
+    "lastSuccessfulAt": "2026-12-08T01:58:23.591Z",
     "methodologyVersion": "Intelligence Index v5.0.2",
     "rows": [
       {
@@ -189,10 +189,10 @@
         "intelligence": 65,
         "costPerTaskUsd": 26.54,
         "priceUsdPerMillion": 26.54,
-        "timePerTaskMinutes": 41.2,
-        "outputTokensPerSecond": 41.2,
-        "latencySeconds": 218.63,
-        "totalResponseSeconds": 2472,
+        "timePerTaskMinutes": 41.3,
+        "outputTokensPerSecond": 41.3,
+        "latencySeconds": 228.75,
+        "totalResponseSeconds": 2478,
         "previousRank": 1,
         "rankDelta": 0
       },
@@ -207,7 +207,7 @@
         "priceUsdPerMillion": 4,
         "timePerTaskMinutes": 17.2,
         "outputTokensPerSecond": 17.2,
-        "latencySeconds": 207.05,
+        "latencySeconds": 224.56,
         "totalResponseSeconds": 1032,
         "previousRank": 2,
         "rankDelta": 0
@@ -221,10 +221,10 @@
         "intelligence": 62,
         "costPerTaskUsd": 6.44,
         "priceUsdPerMillion": 6.44,
-        "timePerTaskMinutes": 24.3,
-        "outputTokensPerSecond": 24.3,
-        "latencySeconds": 60.52,
-        "totalResponseSeconds": 1458,
+        "timePerTaskMinutes": 26.2,
+        "outputTokensPerSecond": 26.2,
+        "latencySeconds": 61.71,
+        "totalResponseSeconds": 1572,
         "previousRank": 3,
         "rankDelta": 0
       },
@@ -237,10 +237,10 @@
         "intelligence": 60,
         "costPerTaskUsd": 7.76,
         "priceUsdPerMillion": 7.76,
-        "timePerTaskMinutes": 36.9,
-        "outputTokensPerSecond": 36.9,
-        "latencySeconds": 78.19,
-        "totalResponseSeconds": 2214,
+        "timePerTaskMinutes": 35.1,
+        "outputTokensPerSecond": 35.1,
+        "latencySeconds": 73.43,
+        "totalResponseSeconds": 2106,
         "previousRank": 4,
         "rankDelta": 0
       },
@@ -255,7 +255,7 @@
         "priceUsdPerMillion": 10.04,
         "timePerTaskMinutes": 24.8,
         "outputTokensPerSecond": 24.8,
-        "latencySeconds": 315.01,
+        "latencySeconds": 312.29,
         "totalResponseSeconds": 1488,
         "previousRank": 5,
         "rankDelta": 0
@@ -269,10 +269,10 @@
         "intelligence": 57,
         "costPerTaskUsd": 1.01,
         "priceUsdPerMillion": 1.01,
-        "timePerTaskMinutes": 10.9,
-        "outputTokensPerSecond": 10.9,
-        "latencySeconds": 114.05,
-        "totalResponseSeconds": 654,
+        "timePerTaskMinutes": 10.7,
+        "outputTokensPerSecond": 10.7,
+        "latencySeconds": 115.79,
+        "totalResponseSeconds": 642,
         "previousRank": 6,
         "rankDelta": 0
       },
@@ -285,10 +285,10 @@
         "intelligence": 55,
         "costPerTaskUsd": 10.02,
         "priceUsdPerMillion": 10.02,
-        "timePerTaskMinutes": 33.6,
-        "outputTokensPerSecond": 33.6,
-        "latencySeconds": 254.88,
-        "totalResponseSeconds": 2016,
+        "timePerTaskMinutes": 33.5,
+        "outputTokensPerSecond": 33.5,
+        "latencySeconds": 259.45,
+        "totalResponseSeconds": 2010,
         "previousRank": 7,
         "rankDelta": 0
       },
@@ -301,10 +301,10 @@
         "intelligence": 54,
         "costPerTaskUsd": 3.16,
         "priceUsdPerMillion": 3.16,
-        "timePerTaskMinutes": 15.2,
-        "outputTokensPerSecond": 15.2,
-        "latencySeconds": 43.42,
-        "totalResponseSeconds": 912,
+        "timePerTaskMinutes": 15.8,
+        "outputTokensPerSecond": 15.8,
+        "latencySeconds": 51.96,
+        "totalResponseSeconds": 948,
         "previousRank": 8,
         "rankDelta": 0
       },
@@ -317,10 +317,10 @@
         "intelligence": 51,
         "costPerTaskUsd": 0.96,
         "priceUsdPerMillion": 0.96,
-        "timePerTaskMinutes": 16.4,
-        "outputTokensPerSecond": 16.4,
-        "latencySeconds": 206.61,
-        "totalResponseSeconds": 984,
+        "timePerTaskMinutes": 15.7,
+        "outputTokensPerSecond": 15.7,
+        "latencySeconds": 202.09,
+        "totalResponseSeconds": 942,
         "previousRank": 9,
         "rankDelta": 0
       },
@@ -333,10 +333,10 @@
         "intelligence": 51,
         "costPerTaskUsd": 7.06,
         "priceUsdPerMillion": 7.06,
-        "timePerTaskMinutes": 27.4,
-        "outputTokensPerSecond": 27.4,
-        "latencySeconds": 44.21,
-        "totalResponseSeconds": 1644,
+        "timePerTaskMinutes": 29.9,
+        "outputTokensPerSecond": 29.9,
+        "latencySeconds": 48.4,
+        "totalResponseSeconds": 1794,
         "previousRank": 10,
         "rankDelta": 0
       },
@@ -358,19 +358,19 @@
       },
       {
         "rank": 12,
-        "model": "MiniMax-M4",
+        "model": "MiniMax-M4 Max",
         "company": "MiniMax",
         "color": "#EB3568",
         "contextWindow": "1M",
         "intelligence": 47,
         "costPerTaskUsd": 1.74,
         "priceUsdPerMillion": 1.74,
-        "timePerTaskMinutes": 16.6,
-        "outputTokensPerSecond": 16.6,
-        "latencySeconds": 55.82,
-        "totalResponseSeconds": 996,
-        "previousRank": 12,
-        "rankDelta": 0
+        "timePerTaskMinutes": 18.2,
+        "outputTokensPerSecond": 18.2,
+        "latencySeconds": 70.02,
+        "totalResponseSeconds": 1092,
+        "previousRank": null,
+        "rankDelta": null
       },
       {
         "rank": 13,
@@ -381,10 +381,10 @@
         "intelligence": 47,
         "costPerTaskUsd": 3.68,
         "priceUsdPerMillion": 3.68,
-        "timePerTaskMinutes": 37.5,
-        "outputTokensPerSecond": 37.5,
-        "latencySeconds": 159.21,
-        "totalResponseSeconds": 2250,
+        "timePerTaskMinutes": 36.4,
+        "outputTokensPerSecond": 36.4,
+        "latencySeconds": 162.38,
+        "totalResponseSeconds": 2184,
         "previousRank": 13,
         "rankDelta": 0
       },
@@ -397,10 +397,10 @@
         "intelligence": 44,
         "costPerTaskUsd": 6.95,
         "priceUsdPerMillion": 6.95,
-        "timePerTaskMinutes": 19.1,
-        "outputTokensPerSecond": 19.1,
-        "latencySeconds": 28.67,
-        "totalResponseSeconds": 1146,
+        "timePerTaskMinutes": 19.7,
+        "outputTokensPerSecond": 19.7,
+        "latencySeconds": 29.24,
+        "totalResponseSeconds": 1182,
         "previousRank": 14,
         "rankDelta": 0
       },
@@ -413,10 +413,10 @@
         "intelligence": 43,
         "costPerTaskUsd": 3.27,
         "priceUsdPerMillion": 3.27,
-        "timePerTaskMinutes": 18.4,
-        "outputTokensPerSecond": 18.4,
-        "latencySeconds": 64.09,
-        "totalResponseSeconds": 1104,
+        "timePerTaskMinutes": 19,
+        "outputTokensPerSecond": 19,
+        "latencySeconds": 68.3,
+        "totalResponseSeconds": 1140,
         "previousRank": 15,
         "rankDelta": 0
       },
@@ -429,10 +429,10 @@
         "intelligence": 42,
         "costPerTaskUsd": 5.08,
         "priceUsdPerMillion": 5.08,
-        "timePerTaskMinutes": 13.3,
-        "outputTokensPerSecond": 13.3,
-        "latencySeconds": 37.4,
-        "totalResponseSeconds": 798,
+        "timePerTaskMinutes": 13.6,
+        "outputTokensPerSecond": 13.6,
+        "latencySeconds": 37.46,
+        "totalResponseSeconds": 816,
         "previousRank": 16,
         "rankDelta": 0
       },
@@ -447,7 +447,7 @@
         "priceUsdPerMillion": 1.48,
         "timePerTaskMinutes": 7.7,
         "outputTokensPerSecond": 7.7,
-        "latencySeconds": 27.59,
+        "latencySeconds": 28.36,
         "totalResponseSeconds": 462,
         "previousRank": 17,
         "rankDelta": 0
@@ -463,7 +463,7 @@
         "priceUsdPerMillion": 1.67,
         "timePerTaskMinutes": 7,
         "outputTokensPerSecond": 7,
-        "latencySeconds": 15.85,
+        "latencySeconds": 16.36,
         "totalResponseSeconds": 420,
         "previousRank": 18,
         "rankDelta": 0
@@ -477,10 +477,10 @@
         "intelligence": 37,
         "costPerTaskUsd": 0.41,
         "priceUsdPerMillion": 0.41,
-        "timePerTaskMinutes": 14.8,
-        "outputTokensPerSecond": 14.8,
-        "latencySeconds": 182.89,
-        "totalResponseSeconds": 888,
+        "timePerTaskMinutes": 14.9,
+        "outputTokensPerSecond": 14.9,
+        "latencySeconds": 190.69,
+        "totalResponseSeconds": 894,
         "previousRank": 19,
         "rankDelta": 0
       },
@@ -495,7 +495,7 @@
         "priceUsdPerMillion": 0.14,
         "timePerTaskMinutes": 4.1,
         "outputTokensPerSecond": 4.1,
-        "latencySeconds": 7.35,
+        "latencySeconds": 7.79,
         "totalResponseSeconds": 246,
         "previousRank": 20,
         "rankDelta": 0
@@ -509,10 +509,10 @@
         "intelligence": 35,
         "costPerTaskUsd": 7.77,
         "priceUsdPerMillion": 7.77,
-        "timePerTaskMinutes": 20.4,
-        "outputTokensPerSecond": 20.4,
-        "latencySeconds": 50.61,
-        "totalResponseSeconds": 1224,
+        "timePerTaskMinutes": 20.6,
+        "outputTokensPerSecond": 20.6,
+        "latencySeconds": 51.93,
+        "totalResponseSeconds": 1236,
         "previousRank": 21,
         "rankDelta": 0
       },
@@ -525,10 +525,10 @@
         "intelligence": 35,
         "costPerTaskUsd": 1.03,
         "priceUsdPerMillion": 1.03,
-        "timePerTaskMinutes": 13.4,
-        "outputTokensPerSecond": 13.4,
-        "latencySeconds": 99.29,
-        "totalResponseSeconds": 804,
+        "timePerTaskMinutes": 13.3,
+        "outputTokensPerSecond": 13.3,
+        "latencySeconds": 105.2,
+        "totalResponseSeconds": 798,
         "previousRank": 22,
         "rankDelta": 0
       },
@@ -557,10 +557,10 @@
         "intelligence": 32,
         "costPerTaskUsd": 0.6,
         "priceUsdPerMillion": 0.6,
-        "timePerTaskMinutes": 11.5,
-        "outputTokensPerSecond": 11.5,
-        "latencySeconds": 33.6,
-        "totalResponseSeconds": 690,
+        "timePerTaskMinutes": 11.3,
+        "outputTokensPerSecond": 11.3,
+        "latencySeconds": 32.88,
+        "totalResponseSeconds": 678,
         "previousRank": 24,
         "rankDelta": 0
       },
@@ -573,10 +573,10 @@
         "intelligence": 31,
         "costPerTaskUsd": 1.14,
         "priceUsdPerMillion": 1.14,
-        "timePerTaskMinutes": 14,
-        "outputTokensPerSecond": 14,
-        "latencySeconds": 13.67,
-        "totalResponseSeconds": 840,
+        "timePerTaskMinutes": 12.9,
+        "outputTokensPerSecond": 12.9,
+        "latencySeconds": 12.21,
+        "totalResponseSeconds": 774,
         "previousRank": 25,
         "rankDelta": 0
       },
@@ -589,10 +589,10 @@
         "intelligence": 31,
         "costPerTaskUsd": 1.18,
         "priceUsdPerMillion": 1.18,
-        "timePerTaskMinutes": 21.3,
-        "outputTokensPerSecond": 21.3,
-        "latencySeconds": 37.88,
-        "totalResponseSeconds": 1278,
+        "timePerTaskMinutes": 20.6,
+        "outputTokensPerSecond": 20.6,
+        "latencySeconds": 43.02,
+        "totalResponseSeconds": 1236,
         "previousRank": 26,
         "rankDelta": 0
       },
@@ -605,10 +605,10 @@
         "intelligence": 30,
         "costPerTaskUsd": 0.26,
         "priceUsdPerMillion": 0.26,
-        "timePerTaskMinutes": 35.4,
-        "outputTokensPerSecond": 35.4,
-        "latencySeconds": 41.14,
-        "totalResponseSeconds": 2124,
+        "timePerTaskMinutes": 36.5,
+        "outputTokensPerSecond": 36.5,
+        "latencySeconds": 50.11,
+        "totalResponseSeconds": 2190,
         "previousRank": 27,
         "rankDelta": 0
       },
@@ -637,10 +637,10 @@
         "intelligence": 29,
         "costPerTaskUsd": 0.49,
         "priceUsdPerMillion": 0.49,
-        "timePerTaskMinutes": 15.7,
-        "outputTokensPerSecond": 15.7,
-        "latencySeconds": 48.49,
-        "totalResponseSeconds": 942,
+        "timePerTaskMinutes": 16.1,
+        "outputTokensPerSecond": 16.1,
+        "latencySeconds": 53.37,
+        "totalResponseSeconds": 966,
         "previousRank": 29,
         "rankDelta": 0
       },
@@ -655,7 +655,7 @@
         "priceUsdPerMillion": 0.57,
         "timePerTaskMinutes": 25.5,
         "outputTokensPerSecond": 25.5,
-        "latencySeconds": 49.39,
+        "latencySeconds": 49.59,
         "totalResponseSeconds": 1530,
         "previousRank": 30,
         "rankDelta": 0

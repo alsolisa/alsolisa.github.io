@@ -154,5 +154,83 @@
         "rankDelta": 0
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-08T01:58:43.675Z",
+    "source": "Artificial Analysis",
+    "methodologyVersion": "Intelligence Index v5.0.2",
+    "top10": [
+      {
+        "rank": 1,
+        "model": "Claude Fable 5.2 Max, Default Fallback",
+        "company": "Anthropic",
+        "intelligence": 65,
+        "rankDelta": 0
+      },
+      {
+        "rank": 2,
+        "model": "GPT-6.2 Astra Max",
+        "company": "OpenAI",
+        "intelligence": 62,
+        "rankDelta": 0
+      },
+      {
+        "rank": 3,
+        "model": "Gemini 4 Neon Xhigh",
+        "company": "Google",
+        "intelligence": 62,
+        "rankDelta": 0
+      },
+      {
+        "rank": 4,
+        "model": "Gemini 4 Carbon High",
+        "company": "Google",
+        "intelligence": 60,
+        "rankDelta": 0
+      },
+      {
+        "rank": 5,
+        "model": "Claude Opus 5.5 Max, Default Fallback",
+        "company": "Anthropic",
+        "intelligence": 59,
+        "rankDelta": 0
+      },
+      {
+        "rank": 6,
+        "model": "GPT-6.2 Sol Max",
+        "company": "OpenAI",
+        "intelligence": 57,
+        "rankDelta": 0
+      },
+      {
+        "rank": 7,
+        "model": "Claude Sonnet 5.5 Max, Default Fallback",
+        "company": "Anthropic",
+        "intelligence": 55,
+        "rankDelta": 0
+      },
+      {
+        "rank": 8,
+        "model": "Gemini 4 Hydrogen Xhigh",
+        "company": "Google",
+        "intelligence": 54,
+        "rankDelta": 0
+      },
+      {
+        "rank": 9,
+        "model": "GPT-6.1 Terra Max",
+        "company": "OpenAI",
+        "intelligence": 51,
+        "rankDelta": 0
+      },
+      {
+        "rank": 10,
+        "model": "Gemini 4 Argon High",
+        "company": "Google",
+        "intelligence": 51,
+        "rankDelta": 0
+      }
+    ]
   }
 ]
