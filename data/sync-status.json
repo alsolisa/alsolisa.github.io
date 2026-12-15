@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T14:01:02.473Z",
+  "checkedAt": "2026-12-15T13:56:04.169Z",
   "policy": {
     "publicLinks": "automatic-6h-host-aware-throttling",
     "promotionTracking": "automatic-before-publish",
@@ -672,7 +672,7 @@
       "kind": "download-source",
       "state": "ok",
       "status": 200,
-      "finalUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10"
+      "finalUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0"
     },
     {
       "id": "catalog-official-75",
@@ -680,7 +680,7 @@
       "kind": "download-source",
       "state": "ok",
       "status": 200,
-      "finalUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5"
+      "finalUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6"
     },
     {
       "id": "catalog-official-76",
@@ -850,24 +850,24 @@
     {
       "repository": "clash-verge-rev/clash-verge-rev",
       "state": "ok",
-      "version": "v2.5.10",
-      "releaseUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10",
-      "assetName": "Clash.Verge_2.5.10_x64-setup.exe",
-      "assetSize": 60045702,
-      "assetUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe",
-      "assetSha256": "929DA9303B643B80CE309AB29F618E37A5562F515D1FA55EBF5B86C822504450",
-      "assetVerifiedAt": "2026-12-14T14:00:44.685Z"
+      "version": "v2.6.0",
+      "releaseUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0",
+      "assetName": "Clash.Verge_2.6.0_x64-setup.exe",
+      "assetSize": 60556305,
+      "assetUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe",
+      "assetSha256": "11C0ACB973993910D49C85A6F8D3039372F4C88DDB64417005AFC056656E93C0",
+      "assetVerifiedAt": "2026-12-15T13:55:45.323Z"
     },
     {
       "repository": "concord-net/FlClash",
       "state": "ok",
-      "version": "v0.9.5",
-      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5",
-      "assetName": "FlClash-0.9.5-android-arm64.apk",
-      "assetSize": 61099059,
-      "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk",
-      "assetSha256": "A5B6D3A59F307C1689B96B757086C59ECD8F3ADDD99CBC707999DB7FBA08BD06",
-      "assetVerifiedAt": "2026-12-14T14:00:44.681Z"
+      "version": "v0.9.6",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
+      "assetName": "FlClash-0.9.6-android-arm64.apk",
+      "assetSize": 49437143,
+      "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-arm64.apk",
+      "assetSha256": "016B7F7D947672F3771E5F753CC9DA41F345422A82F40DF326C806E0FA7401C1",
+      "assetVerifiedAt": "2026-12-15T13:55:45.347Z"
     },
     {
       "repository": "MetaCubeX/ClashMetaForAndroid",
@@ -878,7 +878,7 @@
       "assetSize": 47842472,
       "assetUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk",
       "assetSha256": "8BB175599698C65590A16F58A0398E9CEEF7C356A9CC6BA6B75EDCA007EA72CA",
-      "assetVerifiedAt": "2026-12-14T14:00:44.657Z"
+      "assetVerifiedAt": "2026-12-15T13:55:45.364Z"
     },
     {
       "repository": "hiddify/hiddify-app",
@@ -889,7 +889,7 @@
       "assetSize": 51208848,
       "assetUrl": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe",
       "assetSha256": "817BF87F2D0C268F4B5C1169784AC19C5ACD60D59A006E928A8C44B685997164",
-      "assetVerifiedAt": "2026-12-14T14:00:44.659Z"
+      "assetVerifiedAt": "2026-12-15T13:55:45.386Z"
     }
   ]
 }
