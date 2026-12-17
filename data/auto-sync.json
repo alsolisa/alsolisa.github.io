@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-17T13:00:45.314Z",
+  "checkedAt": "2026-12-17T22:03:55.903Z",
   "exchange": {
     "state": "ok",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "base": "USD",
     "rates": {
-      "CNY": 6.7118,
-      "SGD": 1.3027,
-      "JPY": 162.01,
-      "EUR": 0.93423,
-      "GBP": 0.78368
+      "CNY": 6.7051,
+      "SGD": 1.3017,
+      "JPY": 161.19,
+      "EUR": 0.93362,
+      "GBP": 0.78282
     },
     "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY,SGD,JPY,EUR,GBP"
   },
@@ -24,8 +24,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:35.203Z",
-      "lastSuccessfulAt": "2026-12-17T13:00:35.203Z",
+      "checkedAt": "2026-12-17T22:03:46.277Z",
+      "lastSuccessfulAt": "2026-12-17T22:03:46.277Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -37,7 +37,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 32.42,
+      "cny": 32.39,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -50,7 +50,7 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:37.004Z",
+      "checkedAt": "2026-12-17T22:03:47.750Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
@@ -63,8 +63,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:38.577Z",
-      "lastSuccessfulAt": "2026-12-17T13:00:38.577Z",
+      "checkedAt": "2026-12-17T22:03:49.666Z",
+      "lastSuccessfulAt": "2026-12-17T22:03:49.666Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -76,7 +76,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 23.49,
+      "cny": 23.47,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -89,8 +89,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:40.189Z",
-      "lastSuccessfulAt": "2026-12-17T13:00:40.189Z",
+      "checkedAt": "2026-12-17T22:03:51.191Z",
+      "lastSuccessfulAt": "2026-12-17T22:03:51.191Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -102,7 +102,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 177.8,
+      "cny": 177.62,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -115,8 +115,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:42.092Z",
-      "lastSuccessfulAt": "2026-12-17T13:00:42.092Z",
+      "checkedAt": "2026-12-17T22:03:52.712Z",
+      "lastSuccessfulAt": "2026-12-17T22:03:52.712Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -128,7 +128,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 27.45,
+      "cny": 27.42,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -141,8 +141,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-17T13:00:43.668Z",
-      "lastSuccessfulAt": "2026-12-17T13:00:43.668Z",
+      "checkedAt": "2026-12-17T22:03:54.324Z",
+      "lastSuccessfulAt": "2026-12-17T22:03:54.324Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -154,7 +154,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 167.73,
+      "cny": 167.56,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     }
   ],
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-17T13:00:45.314Z"
+      "checkedAt": "2026-12-17T22:03:55.903Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-17T13:00:45.314Z"
+      "checkedAt": "2026-12-17T22:03:55.903Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-17T13:00:14.941Z",
-    "lastSuccessfulAt": "2026-12-17T13:00:14.941Z",
+    "checkedAt": "2026-12-17T22:03:36.714Z",
+    "lastSuccessfulAt": "2026-12-17T22:03:36.714Z",
     "methodologyVersion": "Intelligence Index v5.0.2",
     "rows": [
       {
@@ -189,10 +189,10 @@
         "intelligence": 65,
         "costPerTaskUsd": 26.54,
         "priceUsdPerMillion": 26.54,
-        "timePerTaskMinutes": 42.2,
-        "outputTokensPerSecond": 42.2,
-        "latencySeconds": 302.67,
-        "totalResponseSeconds": 2532,
+        "timePerTaskMinutes": 41.9,
+        "outputTokensPerSecond": 41.9,
+        "latencySeconds": 272.35,
+        "totalResponseSeconds": 2514,
         "previousRank": 1,
         "rankDelta": 0
       },
@@ -205,10 +205,10 @@
         "intelligence": 64,
         "costPerTaskUsd": 6.13,
         "priceUsdPerMillion": 6.13,
-        "timePerTaskMinutes": 12.4,
-        "outputTokensPerSecond": 12.4,
-        "latencySeconds": 142.43,
-        "totalResponseSeconds": 744,
+        "timePerTaskMinutes": 12.5,
+        "outputTokensPerSecond": 12.5,
+        "latencySeconds": 140.58,
+        "totalResponseSeconds": 750,
         "previousRank": 2,
         "rankDelta": 0
       },
@@ -221,10 +221,10 @@
         "intelligence": 62,
         "costPerTaskUsd": 6.44,
         "priceUsdPerMillion": 6.44,
-        "timePerTaskMinutes": 19.6,
-        "outputTokensPerSecond": 19.6,
-        "latencySeconds": 54.2,
-        "totalResponseSeconds": 1176,
+        "timePerTaskMinutes": 19.4,
+        "outputTokensPerSecond": 19.4,
+        "latencySeconds": 51.74,
+        "totalResponseSeconds": 1164,
         "previousRank": 3,
         "rankDelta": 0
       },
@@ -237,10 +237,10 @@
         "intelligence": 60,
         "costPerTaskUsd": 7.76,
         "priceUsdPerMillion": 7.76,
-        "timePerTaskMinutes": 24.5,
-        "outputTokensPerSecond": 24.5,
-        "latencySeconds": 67.49,
-        "totalResponseSeconds": 1470,
+        "timePerTaskMinutes": 24.3,
+        "outputTokensPerSecond": 24.3,
+        "latencySeconds": 62.87,
+        "totalResponseSeconds": 1458,
         "previousRank": 4,
         "rankDelta": 0
       },
@@ -253,10 +253,10 @@
         "intelligence": 59,
         "costPerTaskUsd": 10.04,
         "priceUsdPerMillion": 10.04,
-        "timePerTaskMinutes": 25.6,
-        "outputTokensPerSecond": 25.6,
-        "latencySeconds": 387.74,
-        "totalResponseSeconds": 1536,
+        "timePerTaskMinutes": 25.2,
+        "outputTokensPerSecond": 25.2,
+        "latencySeconds": 331.17,
+        "totalResponseSeconds": 1512,
         "previousRank": 5,
         "rankDelta": 0
       },
@@ -269,10 +269,10 @@
         "intelligence": 57,
         "costPerTaskUsd": 1.01,
         "priceUsdPerMillion": 1.01,
-        "timePerTaskMinutes": 10.1,
-        "outputTokensPerSecond": 10.1,
-        "latencySeconds": 123.65,
-        "totalResponseSeconds": 606,
+        "timePerTaskMinutes": 10.2,
+        "outputTokensPerSecond": 10.2,
+        "latencySeconds": 118.13,
+        "totalResponseSeconds": 612,
         "previousRank": 6,
         "rankDelta": 0
       },
@@ -285,10 +285,10 @@
         "intelligence": 55,
         "costPerTaskUsd": 10.02,
         "priceUsdPerMillion": 10.02,
-        "timePerTaskMinutes": 32.4,
-        "outputTokensPerSecond": 32.4,
-        "latencySeconds": 270.11,
-        "totalResponseSeconds": 1944,
+        "timePerTaskMinutes": 31.8,
+        "outputTokensPerSecond": 31.8,
+        "latencySeconds": 252.14,
+        "totalResponseSeconds": 1908,
         "previousRank": 7,
         "rankDelta": 0
       },
@@ -303,7 +303,7 @@
         "priceUsdPerMillion": 3.16,
         "timePerTaskMinutes": 13.1,
         "outputTokensPerSecond": 13.1,
-        "latencySeconds": 42.97,
+        "latencySeconds": 41.05,
         "totalResponseSeconds": 786,
         "previousRank": 8,
         "rankDelta": 0
@@ -319,7 +319,7 @@
         "priceUsdPerMillion": 0.96,
         "timePerTaskMinutes": 17.2,
         "outputTokensPerSecond": 17.2,
-        "latencySeconds": 248.24,
+        "latencySeconds": 246.5,
         "totalResponseSeconds": 1032,
         "previousRank": 9,
         "rankDelta": 0
@@ -333,10 +333,10 @@
         "intelligence": 51,
         "costPerTaskUsd": 7.06,
         "priceUsdPerMillion": 7.06,
-        "timePerTaskMinutes": 24.3,
-        "outputTokensPerSecond": 24.3,
-        "latencySeconds": 46.66,
-        "totalResponseSeconds": 1458,
+        "timePerTaskMinutes": 23.9,
+        "outputTokensPerSecond": 23.9,
+        "latencySeconds": 49.32,
+        "totalResponseSeconds": 1434,
         "previousRank": 10,
         "rankDelta": 0
       },
@@ -365,10 +365,10 @@
         "intelligence": 47,
         "costPerTaskUsd": 1.74,
         "priceUsdPerMillion": 1.74,
-        "timePerTaskMinutes": 30.1,
-        "outputTokensPerSecond": 30.1,
-        "latencySeconds": 131.55,
-        "totalResponseSeconds": 1806,
+        "timePerTaskMinutes": 30.3,
+        "outputTokensPerSecond": 30.3,
+        "latencySeconds": 123.88,
+        "totalResponseSeconds": 1818,
         "previousRank": 12,
         "rankDelta": 0
       },
@@ -381,10 +381,10 @@
         "intelligence": 47,
         "costPerTaskUsd": 3.68,
         "priceUsdPerMillion": 3.68,
-        "timePerTaskMinutes": 36.6,
-        "outputTokensPerSecond": 36.6,
-        "latencySeconds": 180.25,
-        "totalResponseSeconds": 2196,
+        "timePerTaskMinutes": 35.5,
+        "outputTokensPerSecond": 35.5,
+        "latencySeconds": 168.76,
+        "totalResponseSeconds": 2130,
         "previousRank": 13,
         "rankDelta": 0
       },
@@ -397,10 +397,10 @@
         "intelligence": 44,
         "costPerTaskUsd": 6.95,
         "priceUsdPerMillion": 6.95,
-        "timePerTaskMinutes": 12.6,
-        "outputTokensPerSecond": 12.6,
-        "latencySeconds": 23.97,
-        "totalResponseSeconds": 756,
+        "timePerTaskMinutes": 12.4,
+        "outputTokensPerSecond": 12.4,
+        "latencySeconds": 22.75,
+        "totalResponseSeconds": 744,
         "previousRank": 14,
         "rankDelta": 0
       },
@@ -413,10 +413,10 @@
         "intelligence": 43,
         "costPerTaskUsd": 3.27,
         "priceUsdPerMillion": 3.27,
-        "timePerTaskMinutes": 19.8,
-        "outputTokensPerSecond": 19.8,
-        "latencySeconds": 78.29,
-        "totalResponseSeconds": 1188,
+        "timePerTaskMinutes": 19.7,
+        "outputTokensPerSecond": 19.7,
+        "latencySeconds": 74.81,
+        "totalResponseSeconds": 1182,
         "previousRank": 15,
         "rankDelta": 0
       },
@@ -429,10 +429,10 @@
         "intelligence": 42,
         "costPerTaskUsd": 5.08,
         "priceUsdPerMillion": 5.08,
-        "timePerTaskMinutes": 13.4,
-        "outputTokensPerSecond": 13.4,
-        "latencySeconds": 43.49,
-        "totalResponseSeconds": 804,
+        "timePerTaskMinutes": 13.6,
+        "outputTokensPerSecond": 13.6,
+        "latencySeconds": 40.79,
+        "totalResponseSeconds": 816,
         "previousRank": 16,
         "rankDelta": 0
       },
@@ -445,10 +445,10 @@
         "intelligence": 41,
         "costPerTaskUsd": 0.0773,
         "priceUsdPerMillion": 0.0773,
-        "timePerTaskMinutes": 8.5,
-        "outputTokensPerSecond": 8.5,
-        "latencySeconds": 21.88,
-        "totalResponseSeconds": 510,
+        "timePerTaskMinutes": 8,
+        "outputTokensPerSecond": 8,
+        "latencySeconds": 20.01,
+        "totalResponseSeconds": 480,
         "previousRank": 17,
         "rankDelta": 0
       },
@@ -463,7 +463,7 @@
         "priceUsdPerMillion": 0.86,
         "timePerTaskMinutes": 14.9,
         "outputTokensPerSecond": 14.9,
-        "latencySeconds": 27.96,
+        "latencySeconds": 26.53,
         "totalResponseSeconds": 894,
         "previousRank": 18,
         "rankDelta": 0
@@ -477,15 +477,31 @@
         "intelligence": 40,
         "costPerTaskUsd": 1.48,
         "priceUsdPerMillion": 1.48,
-        "timePerTaskMinutes": 7,
-        "outputTokensPerSecond": 7,
-        "latencySeconds": 36.5,
-        "totalResponseSeconds": 420,
+        "timePerTaskMinutes": 6.8,
+        "outputTokensPerSecond": 6.8,
+        "latencySeconds": 34.25,
+        "totalResponseSeconds": 408,
         "previousRank": 19,
         "rankDelta": 0
       },
       {
         "rank": 20,
+        "model": "Mistral 5 Flash Max",
+        "company": "Mistral",
+        "color": "#f32e02",
+        "contextWindow": "1M",
+        "intelligence": 40,
+        "costPerTaskUsd": 0.83,
+        "priceUsdPerMillion": 0.83,
+        "timePerTaskMinutes": 7.2,
+        "outputTokensPerSecond": 7.2,
+        "latencySeconds": 29.95,
+        "totalResponseSeconds": 432,
+        "previousRank": null,
+        "rankDelta": null
+      },
+      {
+        "rank": 21,
         "model": "Amazon Ergo",
         "company": "Amazon",
         "color": "#FF9900",
@@ -495,13 +511,13 @@
         "priceUsdPerMillion": 1.67,
         "timePerTaskMinutes": 6.8,
         "outputTokensPerSecond": 6.8,
-        "latencySeconds": 19.03,
+        "latencySeconds": 17.98,
         "totalResponseSeconds": 408,
         "previousRank": 20,
-        "rankDelta": 0
+        "rankDelta": -1
       },
       {
-        "rank": 21,
+        "rank": 22,
         "model": "Claude Haiku 5.5 Max",
         "company": "Anthropic",
         "color": "#cc785c",
@@ -509,15 +525,31 @@
         "intelligence": 37,
         "costPerTaskUsd": 1.87,
         "priceUsdPerMillion": 1.87,
-        "timePerTaskMinutes": 14.6,
-        "outputTokensPerSecond": 14.6,
-        "latencySeconds": 224.69,
-        "totalResponseSeconds": 876,
+        "timePerTaskMinutes": 14.4,
+        "outputTokensPerSecond": 14.4,
+        "latencySeconds": 205.26,
+        "totalResponseSeconds": 864,
         "previousRank": 21,
-        "rankDelta": 0
+        "rankDelta": -1
       },
       {
-        "rank": 22,
+        "rank": 23,
+        "model": "Mistral 5 Nano Max",
+        "company": "Mistral",
+        "color": "#f32e02",
+        "contextWindow": "1M",
+        "intelligence": 36,
+        "costPerTaskUsd": 0.48,
+        "priceUsdPerMillion": 0.48,
+        "timePerTaskMinutes": 5.2,
+        "outputTokensPerSecond": 5.2,
+        "latencySeconds": 21.1,
+        "totalResponseSeconds": 312,
+        "previousRank": null,
+        "rankDelta": null
+      },
+      {
+        "rank": 24,
         "model": "Grok 4.7 Xhigh",
         "company": "SpaceXAI",
         "color": "#736cd3",
@@ -525,15 +557,15 @@
         "intelligence": 35,
         "costPerTaskUsd": 12.43,
         "priceUsdPerMillion": 12.43,
-        "timePerTaskMinutes": 17.7,
-        "outputTokensPerSecond": 17.7,
-        "latencySeconds": 57.18,
-        "totalResponseSeconds": 1062,
+        "timePerTaskMinutes": 17.5,
+        "outputTokensPerSecond": 17.5,
+        "latencySeconds": 53.36,
+        "totalResponseSeconds": 1050,
         "previousRank": 22,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 23,
+        "rank": 25,
         "model": "Tencent Hy4",
         "company": "Tencent",
         "color": "#5CB9FF",
@@ -541,15 +573,15 @@
         "intelligence": 35,
         "costPerTaskUsd": 1.03,
         "priceUsdPerMillion": 1.03,
-        "timePerTaskMinutes": 13.8,
-        "outputTokensPerSecond": 13.8,
-        "latencySeconds": 64.23,
-        "totalResponseSeconds": 828,
+        "timePerTaskMinutes": 13.6,
+        "outputTokensPerSecond": 13.6,
+        "latencySeconds": 62.09,
+        "totalResponseSeconds": 816,
         "previousRank": 23,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 24,
+        "rank": 26,
         "model": "Ling 3.2 Flash",
         "company": "InclusionAI",
         "color": "#4fb5ff",
@@ -559,13 +591,13 @@
         "priceUsdPerMillion": 0.76,
         "timePerTaskMinutes": 31,
         "outputTokensPerSecond": 31,
-        "latencySeconds": 39.7,
+        "latencySeconds": 38.03,
         "totalResponseSeconds": 1860,
         "previousRank": 24,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 25,
+        "rank": 27,
         "model": "Beam 2.0 (Pre-RL Checkpoint)",
         "company": "Reflection",
         "color": "#195428",
@@ -578,10 +610,10 @@
         "latencySeconds": 0,
         "totalResponseSeconds": 0,
         "previousRank": 25,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 26,
+        "rank": 28,
         "model": "ERNIE 5.5 Flash Preview",
         "company": "Baidu",
         "color": "#2436d8",
@@ -589,15 +621,15 @@
         "intelligence": 31,
         "costPerTaskUsd": 1.14,
         "priceUsdPerMillion": 1.14,
-        "timePerTaskMinutes": 12.4,
-        "outputTokensPerSecond": 12.4,
-        "latencySeconds": 11.88,
-        "totalResponseSeconds": 744,
+        "timePerTaskMinutes": 13.7,
+        "outputTokensPerSecond": 13.7,
+        "latencySeconds": 11.85,
+        "totalResponseSeconds": 822,
         "previousRank": 26,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 27,
+        "rank": 29,
         "model": "Inkling 2 Small",
         "company": "Thinking Machines",
         "color": "#676767",
@@ -605,15 +637,15 @@
         "intelligence": 31,
         "costPerTaskUsd": 1.18,
         "priceUsdPerMillion": 1.18,
-        "timePerTaskMinutes": 18.7,
-        "outputTokensPerSecond": 18.7,
-        "latencySeconds": 32.93,
-        "totalResponseSeconds": 1122,
+        "timePerTaskMinutes": 18.6,
+        "outputTokensPerSecond": 18.6,
+        "latencySeconds": 32.28,
+        "totalResponseSeconds": 1116,
         "previousRank": 27,
-        "rankDelta": 0
+        "rankDelta": -2
       },
       {
-        "rank": 28,
+        "rank": 30,
         "model": "Nex N3-Flash-Preview max",
         "company": "Shanghai Innovation Institute",
         "color": "#0351bc",
@@ -626,39 +658,7 @@
         "latencySeconds": 0,
         "totalResponseSeconds": 0,
         "previousRank": 28,
-        "rankDelta": 0
-      },
-      {
-        "rank": 29,
-        "model": "MiMo-V2.6-Pro",
-        "company": "Xiaomi",
-        "color": "#ff6900",
-        "contextWindow": "1M",
-        "intelligence": 30,
-        "costPerTaskUsd": 0.26,
-        "priceUsdPerMillion": 0.26,
-        "timePerTaskMinutes": 42.8,
-        "outputTokensPerSecond": 42.8,
-        "latencySeconds": 43.7,
-        "totalResponseSeconds": 2568,
-        "previousRank": 29,
-        "rankDelta": 0
-      },
-      {
-        "rank": 30,
-        "model": "MiniMax-M3.1-Flash",
-        "company": "MiniMax",
-        "color": "#EB3568",
-        "contextWindow": "1M",
-        "intelligence": 29,
-        "costPerTaskUsd": 0.49,
-        "priceUsdPerMillion": 0.49,
-        "timePerTaskMinutes": 17.4,
-        "outputTokensPerSecond": 17.4,
-        "latencySeconds": 72.26,
-        "totalResponseSeconds": 1044,
-        "previousRank": 30,
-        "rankDelta": 0
+        "rankDelta": -2
       }
     ]
   },
