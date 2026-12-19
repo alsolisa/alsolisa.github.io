@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T05:09:38.621Z",
+  "checkedAt": "2026-12-19T12:02:24.307Z",
   "exchange": {
     "state": "ok",
     "date": "2026-12-18",
@@ -24,8 +24,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:28.855Z",
-      "lastSuccessfulAt": "2026-12-19T05:09:28.855Z",
+      "checkedAt": "2026-12-19T12:02:14.659Z",
+      "lastSuccessfulAt": "2026-12-19T12:02:14.659Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -50,7 +50,7 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:30.361Z",
+      "checkedAt": "2026-12-19T12:02:16.181Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
@@ -63,8 +63,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:31.863Z",
-      "lastSuccessfulAt": "2026-12-19T05:09:31.863Z",
+      "checkedAt": "2026-12-19T12:02:17.609Z",
+      "lastSuccessfulAt": "2026-12-19T12:02:17.609Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -89,8 +89,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:33.355Z",
-      "lastSuccessfulAt": "2026-12-19T05:09:33.355Z",
+      "checkedAt": "2026-12-19T12:02:19.410Z",
+      "lastSuccessfulAt": "2026-12-19T12:02:19.410Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -115,8 +115,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:34.934Z",
-      "lastSuccessfulAt": "2026-12-19T05:09:34.934Z",
+      "checkedAt": "2026-12-19T12:02:20.977Z",
+      "lastSuccessfulAt": "2026-12-19T12:02:20.977Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -141,8 +141,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-19T05:09:37.023Z",
-      "lastSuccessfulAt": "2026-12-19T05:09:37.023Z",
+      "checkedAt": "2026-12-19T12:02:22.664Z",
+      "lastSuccessfulAt": "2026-12-19T12:02:22.664Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-19T05:09:38.621Z"
+      "checkedAt": "2026-12-19T12:02:24.307Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-19T05:09:38.621Z"
+      "checkedAt": "2026-12-19T12:02:24.307Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-19T05:09:16.252Z",
-    "lastSuccessfulAt": "2026-12-19T05:09:16.252Z",
+    "checkedAt": "2026-12-19T12:02:03.215Z",
+    "lastSuccessfulAt": "2026-12-19T12:02:03.215Z",
     "methodologyVersion": "Intelligence Index v5.1",
     "rows": [
       {
@@ -609,8 +609,8 @@
         "outputTokensPerSecond": 46.1,
         "latencySeconds": 32.47,
         "totalResponseSeconds": 2766,
-        "previousRank": null,
-        "rankDelta": null
+        "previousRank": 27,
+        "rankDelta": 0
       },
       {
         "rank": 28,
@@ -625,8 +625,8 @@
         "outputTokensPerSecond": 16.5,
         "latencySeconds": 9.54,
         "totalResponseSeconds": 990,
-        "previousRank": 27,
-        "rankDelta": -1
+        "previousRank": 28,
+        "rankDelta": 0
       },
       {
         "rank": 29,
@@ -641,8 +641,8 @@
         "outputTokensPerSecond": 24.8,
         "latencySeconds": 32.49,
         "totalResponseSeconds": 1488,
-        "previousRank": 28,
-        "rankDelta": -1
+        "previousRank": 29,
+        "rankDelta": 0
       },
       {
         "rank": 30,
@@ -657,8 +657,8 @@
         "outputTokensPerSecond": 52.4,
         "latencySeconds": 36.9,
         "totalResponseSeconds": 3144,
-        "previousRank": 29,
-        "rankDelta": -1
+        "previousRank": 30,
+        "rankDelta": 0
       }
     ]
   },
