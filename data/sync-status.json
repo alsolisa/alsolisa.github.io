@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T17:20:25.235Z",
+  "checkedAt": "2026-12-20T21:35:49.204Z",
   "policy": {
     "publicLinks": "automatic-6h-host-aware-throttling",
     "promotionTracking": "automatic-before-publish",
@@ -680,7 +680,7 @@
       "kind": "download-source",
       "state": "ok",
       "status": 200,
-      "finalUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6"
+      "finalUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7"
     },
     {
       "id": "catalog-official-76",
@@ -856,18 +856,18 @@
       "assetSize": 60556305,
       "assetUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe",
       "assetSha256": "11C0ACB973993910D49C85A6F8D3039372F4C88DDB64417005AFC056656E93C0",
-      "assetVerifiedAt": "2026-12-20T17:20:09.486Z"
+      "assetVerifiedAt": "2026-12-20T21:35:31.432Z"
     },
     {
       "repository": "concord-net/FlClash",
       "state": "ok",
-      "version": "v0.9.6",
-      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
-      "assetName": "FlClash-0.9.6-android-arm64.apk",
-      "assetSize": 49437143,
-      "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-arm64.apk",
-      "assetSha256": "016B7F7D947672F3771E5F753CC9DA41F345422A82F40DF326C806E0FA7401C1",
-      "assetVerifiedAt": "2026-12-20T17:20:09.495Z"
+      "version": "v0.9.7",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+      "assetName": "FlClash-0.9.7-android-arm64.apk",
+      "assetSize": 49893320,
+      "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk",
+      "assetSha256": "691D481B8D6737070501470DB54590CEE123D3730170466B35F1615F61A8D5CE",
+      "assetVerifiedAt": "2026-12-20T21:35:31.421Z"
     },
     {
       "repository": "MetaCubeX/ClashMetaForAndroid",
@@ -878,7 +878,7 @@
       "assetSize": 47842472,
       "assetUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk",
       "assetSha256": "8BB175599698C65590A16F58A0398E9CEEF7C356A9CC6BA6B75EDCA007EA72CA",
-      "assetVerifiedAt": "2026-12-20T17:20:09.489Z"
+      "assetVerifiedAt": "2026-12-20T21:35:31.427Z"
     },
     {
       "repository": "hiddify/hiddify-app",
@@ -889,7 +889,7 @@
       "assetSize": 51208848,
       "assetUrl": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe",
       "assetSha256": "817BF87F2D0C268F4B5C1169784AC19C5ACD60D59A006E928A8C44B685997164",
-      "assetVerifiedAt": "2026-12-20T17:20:09.499Z"
+      "assetVerifiedAt": "2026-12-20T21:35:31.438Z"
     }
   ]
 }
