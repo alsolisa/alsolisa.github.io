@@ -1405,7 +1405,7 @@
   },
   {
     "date": "2026-12-24",
-    "checkedAt": "2026-12-24T06:01:29.701Z",
+    "checkedAt": "2026-12-24T13:50:54.583Z",
     "source": "Artificial Analysis",
     "methodologyVersion": "Intelligence Index v5.1.1",
     "top10": [
@@ -1435,14 +1435,14 @@
         "model": "Gemini 4 Neon Xhigh",
         "company": "Google",
         "intelligence": 59,
-        "rankDelta": 1
+        "rankDelta": 0
       },
       {
         "rank": 5,
         "model": "Claude Sonnet 5.6 Max, Default Fallback",
         "company": "Anthropic",
         "intelligence": 59,
-        "rankDelta": -1
+        "rankDelta": 0
       },
       {
         "rank": 6,
