@@ -1405,9 +1405,9 @@
   },
   {
     "date": "2026-12-24",
-    "checkedAt": "2026-12-23T22:55:12.322Z",
+    "checkedAt": "2026-12-24T06:01:29.701Z",
     "source": "Artificial Analysis",
-    "methodologyVersion": "Intelligence Index v5.1",
+    "methodologyVersion": "Intelligence Index v5.1.1",
     "top10": [
       {
         "rank": 1,
@@ -1432,17 +1432,17 @@
       },
       {
         "rank": 4,
-        "model": "Claude Sonnet 5.6 Max, Default Fallback",
-        "company": "Anthropic",
-        "intelligence": 59,
-        "rankDelta": 0
-      },
-      {
-        "rank": 5,
         "model": "Gemini 4 Neon Xhigh",
         "company": "Google",
         "intelligence": 59,
-        "rankDelta": 0
+        "rankDelta": 1
+      },
+      {
+        "rank": 5,
+        "model": "Claude Sonnet 5.6 Max, Default Fallback",
+        "company": "Anthropic",
+        "intelligence": 59,
+        "rankDelta": -1
       },
       {
         "rank": 6,
@@ -1469,7 +1469,7 @@
         "rank": 9,
         "model": "Gemini 4 Hydrogen Xhigh",
         "company": "Google",
-        "intelligence": 50,
+        "intelligence": 51,
         "rankDelta": 0
       },
       {
