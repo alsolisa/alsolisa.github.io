@@ -156,7 +156,7 @@ export function AaLeaderboardChart({
                     type="button"
                     onClick={() => setSelectedModel(row.model)}
                     onMouseEnter={() => setSelectedModel(row.model)}
-                    aria-label={`#${row.rank} ${row.model}，${row.company}，智力指数 ${row.intelligence}`}
+                    aria-label={`#${row.rank} ${shortName}，${row.company}，智力指数 ${row.intelligence}`}
                     style={{
                       flex: "1 1 0",
                       minWidth: chartCount === 30 ? 28 : 38,
@@ -195,7 +195,7 @@ export function AaLeaderboardChart({
                       {row.intelligence}
                     </div>
                     <span
-                      title={`${row.model} (${row.company})`}
+                      title={`${shortName} (${row.company})`}
                       style={{
                         position: "absolute",
                         top: "calc(100% + 8px)",
@@ -247,7 +247,7 @@ export function AaLeaderboardChart({
                   }}
                 />
                 <strong style={{ fontSize: 15.5 }}>
-                  #{activeDetail.rank} {activeDetail.model}
+                  #{activeDetail.rank} {shortenModelName(activeDetail.model)}
                 </strong>
                 <span className="a3-pill a3-pill-muted">{activeDetail.company}</span>
                 {typeof activeDetail.rankDelta === "number" && activeDetail.rankDelta > 0 && (
@@ -352,7 +352,7 @@ export function DualLeaderboardPanels({
                 </span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                    <strong style={{ fontSize: 14.5, wordBreak: "break-word" }}>{row.model}</strong>
+                    <strong style={{ fontSize: 14.5, wordBreak: "break-word" }}>{shortenModelName(row.model)}</strong>
                     <small style={{ fontSize: 12, color: "var(--ink-3)" }}>{row.company}</small>
                     {typeof row.rankDelta === "number" && row.rankDelta > 0 && (
                       <span className="a3-pill a3-pill-ok tabular" style={{ padding: "2px 7px", fontSize: 11 }}>↑{row.rankDelta}</span>
@@ -446,7 +446,7 @@ export function DualLeaderboardPanels({
                 <div className="a3-board-row" key={`${row.rank}-${row.model}`}>
                   <span className={`a3-rank tabular ${row.rank <= 3 ? "top" : ""}`}>{row.rank}</span>
                   <div style={{ minWidth: 0 }}>
-                    <strong style={{ fontSize: 14.5 }}>{row.model}</strong>
+                    <strong style={{ fontSize: 14.5 }}>{shortenModelName(row.model)}</strong>
                     <small style={{ display: "block", fontSize: 12, color: "var(--ink-3)" }}>{row.organization}</small>
                   </div>
                   <strong className="tabular" style={{ fontSize: 18 }}>{row.score}</strong>
