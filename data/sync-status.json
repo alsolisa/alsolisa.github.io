@@ -1,895 +1,497 @@
 {
-  "checkedAt": "2026-12-26T21:48:19.839Z",
-  "policy": {
-    "publicLinks": "automatic-6h-host-aware-throttling",
-    "promotionTracking": "automatic-before-publish",
-    "clientReleases": "automatic-6h-with-direct-assets",
-    "publicPrices": "automatic-6h-sequential-retry-with-7d-last-good-snapshot",
-    "benchmarkLeaderboard": "automatic-6h-with-daily-history-snapshot",
-    "exchange": "automatic-6h",
-    "loginRequiredPrices": "manual-review"
-  },
-  "links": [
-    {
-      "id": "arena",
-      "url": "https://arena.ai/leaderboard",
-      "kind": "benchmark",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://arena.ai/leaderboard"
-    },
-    {
-      "id": "artificial-analysis",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "kind": "benchmark",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://artificialanalysis.ai/leaderboards/models"
-    },
-    {
-      "id": "oracle-free-tier",
-      "url": "https://www.oracle.com/cloud/free/",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.oracle.com/cloud/free/"
-    },
-    {
-      "id": "oracle-always-free-docs",
-      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
-    },
-    {
-      "id": "unlid",
-      "url": "https://unlid.ai/",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://unlid.ai/"
-    },
-    {
-      "id": "experiential",
-      "url": "https://platform.experientiallabs.ai/models",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://platform.experientiallabs.ai/models"
-    },
-    {
-      "id": "venice",
-      "url": "https://venice.ai/",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://venice.ai/"
-    },
-    {
-      "id": "modal",
-      "url": "https://modal.com/",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://modal.com/"
-    },
-    {
-      "id": "imagefree",
-      "url": "https://imagefree.net/zh",
-      "kind": "official",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://imagefree.net/zh"
-    },
-    {
-      "id": "catalog-official-1",
-      "url": "https://chatgpt.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://chatgpt.com/"
-    },
-    {
-      "id": "catalog-official-2",
-      "url": "https://chatgpt.com/download/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://chatgpt.com/zh-Hans-CN/download/"
-    },
-    {
-      "id": "catalog-official-3",
-      "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt"
-    },
-    {
-      "id": "catalog-official-4",
-      "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069"
-    },
-    {
-      "id": "catalog-official-5",
-      "url": "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq"
-    },
-    {
-      "id": "catalog-official-6",
-      "url": "https://chatgpt.com/pricing/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://chatgpt.com/zh-Hans-CN/pricing/"
-    },
-    {
-      "id": "catalog-official-7",
-      "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
-    },
-    {
-      "id": "catalog-official-8",
-      "url": "https://help.openai.com/en/articles/20001354-gpt-5-6-in-chatgpt",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
-    },
-    {
-      "id": "catalog-official-9",
-      "url": "https://developers.openai.com/api/docs/models/chat-latest",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://developers.openai.com/api/docs/models/chat-latest"
-    },
-    {
-      "id": "catalog-official-10",
-      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
-    },
-    {
-      "id": "catalog-official-11",
-      "url": "https://help.openai.com/en/articles/7730893-datacontrols-faq",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
-    },
-    {
-      "id": "catalog-official-12",
-      "url": "https://claude.ai/",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://claude.ai/"
-    },
-    {
-      "id": "catalog-official-13",
-      "url": "https://claude.com/download",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://claude.com/download"
-    },
-    {
-      "id": "catalog-official-14",
-      "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.anthropic.claude"
-    },
-    {
-      "id": "catalog-official-15",
-      "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684"
-    },
-    {
-      "id": "catalog-official-16",
-      "url": "https://claude.com/product/overview",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://claude.com/product/overview"
-    },
-    {
-      "id": "catalog-official-17",
-      "url": "https://support.claude.com/en/articles/8114487-what-interfaces-can-i-use-to-access-claude",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.claude.com/en/articles/8114487-what-interfaces-can-i-use-to-access-claude"
-    },
-    {
-      "id": "catalog-official-18",
-      "url": "https://support.claude.com/en/articles/11049762-choose-a-claude-plan",
-      "kind": "download-source",
-      "state": "error",
-      "status": 404,
-      "finalUrl": "https://support.claude.com/en/articles/11049762-choose-a-claude-plan"
-    },
-    {
-      "id": "catalog-official-19",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://platform.claude.com/docs/en/models/overview"
-    },
-    {
-      "id": "catalog-official-20",
-      "url": "https://claude.com/pricing",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://claude.com/pricing"
-    },
-    {
-      "id": "catalog-official-21",
-      "url": "https://support.claude.com/en/articles/12138966-release-notes",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://claude.com/changelog"
-    },
-    {
-      "id": "catalog-official-22",
-      "url": "https://gemini.google.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://gemini.google.com/"
-    },
-    {
-      "id": "catalog-official-23",
-      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.bard",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.bard"
-    },
-    {
-      "id": "catalog-official-24",
-      "url": "https://apps.apple.com/us/app/google-gemini/id6477489729",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/google-gemini/id6477489729"
-    },
-    {
-      "id": "catalog-official-25",
-      "url": "https://support.google.com/gemini/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/gemini/"
-    },
-    {
-      "id": "catalog-official-26",
-      "url": "https://support.google.com/gemini/answer/15719111",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/gemini/answer/15719111"
-    },
-    {
-      "id": "catalog-official-27",
-      "url": "https://support.google.com/gemini/answer/16047321",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/gemini/answer/16047321"
-    },
-    {
-      "id": "catalog-official-28",
-      "url": "https://support.google.com/gemini/answer/15236321",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/gemini/answer/15236321"
-    },
-    {
-      "id": "catalog-official-29",
-      "url": "https://support.google.com/gemini/answer/13275745",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/gemini/answer/13275745"
-    },
-    {
-      "id": "catalog-official-30",
-      "url": "https://one.google.com/about/google-ai-plans/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://one.google.com/about/google-ai-plans/"
-    },
-    {
-      "id": "catalog-official-31",
-      "url": "https://grok.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://grok.com/"
-    },
-    {
-      "id": "catalog-official-32",
-      "url": "https://play.google.com/store/apps/details?id=ai.x.grok",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=ai.x.grok"
-    },
-    {
-      "id": "catalog-official-33",
-      "url": "https://apps.apple.com/us/app/grok-ai/id6670324846",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/grok/id6670324846"
-    },
-    {
-      "id": "catalog-official-34",
-      "url": "https://help.x.com/en/using-x/about-grok",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/about-grok"
-    },
-    {
-      "id": "catalog-official-35",
-      "url": "https://x.ai/grok",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://grok.com/product/grok"
-    },
-    {
-      "id": "catalog-official-36",
-      "url": "https://x.ai/pricing",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://grok.com/pricing"
-    },
-    {
-      "id": "catalog-official-37",
-      "url": "https://docs.x.ai/grok/overview",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://docs.grok.com/grok/overview"
-    },
-    {
-      "id": "catalog-official-38",
-      "url": "https://www.perplexity.ai/",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/"
-    },
-    {
-      "id": "catalog-official-39",
-      "url": "https://www.perplexity.ai/platforms",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/platforms"
-    },
-    {
-      "id": "catalog-official-40",
-      "url": "https://play.google.com/store/apps/details?id=ai.perplexity.app.android",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=ai.perplexity.app.android"
-    },
-    {
-      "id": "catalog-official-41",
-      "url": "https://apps.apple.com/us/app/perplexity-ai-search-chat/id1668000334",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334"
-    },
-    {
-      "id": "catalog-official-42",
-      "url": "https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode"
-    },
-    {
-      "id": "catalog-official-43",
-      "url": "https://www.perplexity.ai/help-center/en/collections/18799298-comet",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/help-center/en/collections/18799298-comet"
-    },
-    {
-      "id": "catalog-official-44",
-      "url": "https://www.perplexity.ai/help-center/en/articles/9385876-what-is-perplexity-pro",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/help-center/en/articles/9385876-what-is-perplexity-pro"
-    },
-    {
-      "id": "catalog-official-45",
-      "url": "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription"
-    },
-    {
-      "id": "catalog-official-46",
-      "url": "https://www.perplexity.ai/pro",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.perplexity.ai/pro"
-    },
-    {
-      "id": "catalog-official-47",
-      "url": "https://www.midjourney.com/",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.midjourney.com/"
-    },
-    {
-      "id": "catalog-official-48",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide"
-    },
-    {
-      "id": "catalog-official-49",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
-    },
-    {
-      "id": "catalog-official-50",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/33329460426765-Website-Overview",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/33329460426765-Website-Overview"
-    },
-    {
-      "id": "catalog-official-51",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor"
-    },
-    {
-      "id": "catalog-official-52",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
-    },
-    {
-      "id": "catalog-official-53",
-      "url": "https://docs.midjourney.com/hc/en-us",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://docs.midjourney.com/hc/en-us"
-    },
-    {
-      "id": "catalog-official-54",
-      "url": "https://www.midjourney.com/plans/",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://www.midjourney.com/plans/"
-    },
-    {
-      "id": "catalog-official-55",
-      "url": "https://www.youtube.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.youtube.com/"
-    },
-    {
-      "id": "catalog-official-56",
-      "url": "https://play.google.com/store/apps/details?id=com.google.android.youtube",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.google.android.youtube"
-    },
-    {
-      "id": "catalog-official-57",
-      "url": "https://apps.apple.com/us/app/youtube/id544007664",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/youtube/id544007664"
-    },
-    {
-      "id": "catalog-official-58",
-      "url": "https://support.google.com/youtube/answer/3227660",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/youtube/answer/3227660"
-    },
-    {
-      "id": "catalog-official-59",
-      "url": "https://support.google.com/youtube/answer/16475192",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/youtube/answer/16475192"
-    },
-    {
-      "id": "catalog-official-60",
-      "url": "https://support.google.com/youtube/answer/2474026",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://support.google.com/youtube/answer/2474026"
-    },
-    {
-      "id": "catalog-official-61",
-      "url": "https://x.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://x.com/"
-    },
-    {
-      "id": "catalog-official-62",
-      "url": "https://play.google.com/store/apps/details?id=com.twitter.android",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.twitter.android"
-    },
-    {
-      "id": "catalog-official-63",
-      "url": "https://apps.apple.com/us/app/x/id333903271",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/x/id333903271"
-    },
-    {
-      "id": "catalog-official-64",
-      "url": "https://help.x.com/en/using-x/download-the-x-app",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/download-the-x-app"
-    },
-    {
-      "id": "catalog-official-65",
-      "url": "https://help.x.com/en/using-x/x-premium",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/x-premium"
-    },
-    {
-      "id": "catalog-official-66",
-      "url": "https://help.x.com/en/using-x/x-lists",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/x-lists"
-    },
-    {
-      "id": "catalog-official-67",
-      "url": "https://help.x.com/en/using-x/spaces",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/spaces"
-    },
-    {
-      "id": "catalog-official-68",
-      "url": "https://help.x.com/en/using-x/communities",
-      "kind": "download-source",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://help.x.com/en/using-x/communities"
-    },
-    {
-      "id": "catalog-official-69",
-      "url": "https://www.tiktok.com/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.tiktok.com/"
-    },
-    {
-      "id": "catalog-official-70",
-      "url": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically"
-    },
-    {
-      "id": "catalog-official-71",
-      "url": "https://apps.apple.com/us/app/tiktok/id835599320",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/tiktok-videos-shop-live/id835599320"
-    },
-    {
-      "id": "catalog-official-72",
-      "url": "https://support.tiktok.com/en/getting-started/for-you/test-for-you",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.tiktok.com/support"
-    },
-    {
-      "id": "catalog-official-73",
-      "url": "https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/privacy-and-safety-settings-for-users-under-age-18/",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.tiktok.com/support/faq_detail?id=7611839632052853259"
-    },
-    {
-      "id": "catalog-official-74",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0"
-    },
-    {
-      "id": "catalog-official-75",
-      "url": "https://github.com/concord-net/FlClash/releases/latest",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7"
-    },
-    {
-      "id": "catalog-official-76",
-      "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.39"
-    },
-    {
-      "id": "catalog-official-77",
-      "url": "https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532",
-      "kind": "download-source",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532"
-    },
-    {
-      "id": "gamsgo-chatgpt",
-      "label": "ChatGPT 共享与独享账号入口",
-      "url": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": {
-        "sourcePathCode": "BTzCM",
-        "finalParameter": "promote",
-        "value": "BTzCM",
-        "requireOnFinalUrl": true
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/chatgpt?promote=BTzCM",
-      "trackingState": "verified"
-    },
-    {
-      "id": "gamsgo-chatgpt-recharge",
-      "label": "ChatGPT 本人账号充值入口",
-      "url": "https://www.gamsgo.com/details/chatgpt-recharge/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "tracking": {
-        "sourcePathCode": "BTzCM",
-        "finalParameter": "promote",
-        "value": "BTzCM",
-        "requireOnFinalUrl": true
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/chatgpt-recharge?promote=BTzCM",
-      "trackingState": "verified"
-    },
-    {
-      "id": "subscription-gemini-3",
-      "url": "https://www.gamsgo.com/zh/details/gemini/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/gemini?promote=BTzCM&"
-    },
-    {
-      "id": "subscription-grok-1",
-      "url": "https://www.gamsgo.com/details/grok/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/grok?promote=BTzCM"
-    },
-    {
-      "id": "subscription-perplexity-3",
-      "url": "https://www.gamsgo.com/zh/details/perplexity_ai/partner/BTzCM",
-      "kind": "subscription-purchase",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/perplexity_ai?promote=BTzCM&"
-    },
-    {
-      "id": "subscription-midjourney-1",
-      "url": "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK",
-      "kind": "subscription-purchase",
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh/details/midjourney_official?promote=2MGZTK"
-    },
-    {
-      "id": "westdata",
-      "label": "西部数据 WestData 入口",
-      "url": "https://wd-gold.net/aff.php?aff=15433",
-      "kind": "affiliate",
-      "tracking": {
-        "sourceParameter": "aff",
-        "value": "15433",
-        "requireOnFinalUrl": false
-      },
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://wd-gold.net/aff.php?aff=15433",
-      "trackingState": "verified"
-    },
-    {
-      "id": "nexitally",
-      "label": "奶昔 Nexitally 官方入口",
-      "url": "https://nxonearth.com/Main.aspx",
-      "kind": "official",
-      "state": "protected",
-      "status": 403,
-      "finalUrl": "https://nxonearth.com/Main.aspx"
-    },
-    {
-      "id": "gamsgo",
-      "label": "GamsGo 精选订阅总入口",
-      "url": "https://www.gamsgo.com/partner/BTzCM",
-      "kind": "affiliate",
-      "tracking": {
-        "sourcePathCode": "BTzCM",
-        "finalParameter": "promote",
-        "value": "BTzCM",
-        "requireOnFinalUrl": true
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://www.gamsgo.com/zh?promote=BTzCM",
-      "trackingState": "verified"
-    },
-    {
-      "id": "unlid",
-      "label": "Unlid 无审查开源 API 入口",
-      "url": "https://unlid.ai/r/exjqa3xd",
-      "kind": "affiliate",
-      "tracking": {
-        "sourcePathCode": "exjqa3xd",
-        "requireOnFinalUrl": false
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://unlid.ai/?via=exjqa3xd",
-      "trackingState": "error"
-    },
-    {
-      "id": "experiential",
-      "label": "Experiential Labs 统一网关入口",
-      "url": "https://platform.experientiallabs.ai/r/pnzcvc0y",
-      "kind": "affiliate",
-      "tracking": {
-        "sourcePathCode": "pnzcvc0y",
-        "requireOnFinalUrl": false
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://platform.experientiallabs.ai/signin",
-      "trackingState": "error"
-    },
-    {
-      "id": "venice",
-      "label": "Venice AI 隐私对话与生图入口",
-      "url": "https://venice.ai/chat?ref=sXiiDk",
-      "kind": "affiliate",
-      "tracking": {
-        "sourceParameter": "ref",
-        "value": "sXiiDk",
-        "requireOnFinalUrl": false
-      },
-      "state": "ok",
-      "status": 200,
-      "finalUrl": "https://venice.ai/chat/agent",
-      "trackingState": "verified"
-    }
-  ],
-  "clients": [
-    {
-      "repository": "clash-verge-rev/clash-verge-rev",
-      "state": "ok",
-      "version": "v2.6.0",
-      "releaseUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0",
-      "assetName": "Clash.Verge_2.6.0_x64-setup.exe",
-      "assetSize": 60556305,
-      "assetUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe",
-      "assetSha256": "11C0ACB973993910D49C85A6F8D3039372F4C88DDB64417005AFC056656E93C0",
-      "assetVerifiedAt": "2026-12-26T21:48:03.579Z"
-    },
-    {
-      "repository": "concord-net/FlClash",
-      "state": "ok",
-      "version": "v0.9.7",
-      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
-      "assetName": "FlClash-0.9.7-android-arm64.apk",
-      "assetSize": 49893320,
-      "assetUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk",
-      "assetSha256": "691D481B8D6737070501470DB54590CEE123D3730170466B35F1615F61A8D5CE",
-      "assetVerifiedAt": "2026-12-26T21:48:03.505Z"
-    },
-    {
-      "repository": "MetaCubeX/ClashMetaForAndroid",
-      "state": "ok",
-      "version": "v2.11.39",
-      "releaseUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.39",
-      "assetName": "cmfa-2.11.39-meta-arm64-v8a-release.apk",
-      "assetSize": 50107935,
-      "assetUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-arm64-v8a-release.apk",
-      "assetSha256": "1C35EE84DDE491883E0A9DF8200BB76A29481156333C3328EBE3C7B26033736B",
-      "assetVerifiedAt": "2026-12-26T21:48:03.515Z"
-    },
-    {
-      "repository": "hiddify/hiddify-app",
-      "state": "ok",
-      "version": "v5.9.15",
-      "releaseUrl": "https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15",
-      "assetName": "Hiddify-Windows-Setup-x64.exe",
-      "assetSize": 51208848,
-      "assetUrl": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe",
-      "assetSha256": "817BF87F2D0C268F4B5C1169784AC19C5ACD60D59A006E928A8C44B685997164",
-      "assetVerifiedAt": "2026-12-26T21:48:03.526Z"
-    }
-  ]
+    "checkedAt":  "2026-12-26T21:48:19.839Z",
+    "policy":  {
+                   "publicLinks":  "automatic-6h-host-aware-throttling",
+                   "promotionTracking":  "automatic-before-publish",
+                   "clientReleases":  "automatic-6h-with-direct-assets",
+                   "publicPrices":  "automatic-6h-sequential-retry-with-7d-last-good-snapshot",
+                   "benchmarkLeaderboard":  "automatic-6h-with-daily-history-snapshot",
+                   "exchange":  "automatic-6h",
+                   "loginRequiredPrices":  "manual-review"
+               },
+    "links":  [
+                  {
+                      "id":  "arena",
+                      "url":  "https://arena.ai/leaderboard",
+                      "kind":  "benchmark",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://arena.ai/leaderboard"
+                  },
+                  {
+                      "id":  "artificial-analysis",
+                      "url":  "https://artificialanalysis.ai/leaderboards/models",
+                      "kind":  "benchmark",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://artificialanalysis.ai/leaderboards/models"
+                  },
+                  {
+                      "id":  "oracle-free-tier",
+                      "url":  "https://www.oracle.com/cloud/free/",
+                      "kind":  "official",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.oracle.com/cloud/free/"
+                  },
+                  {
+                      "id":  "oracle-always-free-docs",
+                      "url":  "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+                      "kind":  "official",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+                  },
+                  {
+                      "id":  "catalog-official-1",
+                      "url":  "https://chatgpt.com/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://chatgpt.com/"
+                  },
+                  {
+                      "id":  "catalog-official-2",
+                      "url":  "https://chatgpt.com/download/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://chatgpt.com/zh-Hans-CN/download/"
+                  },
+                  {
+                      "id":  "catalog-official-5",
+                      "url":  "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq"
+                  },
+                  {
+                      "id":  "catalog-official-6",
+                      "url":  "https://chatgpt.com/pricing/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://chatgpt.com/zh-Hans-CN/pricing/"
+                  },
+                  {
+                      "id":  "catalog-official-7",
+                      "url":  "https://help.openai.com/en/articles/6950777-what-is-chatgpt",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+                  },
+                  {
+                      "id":  "catalog-official-8",
+                      "url":  "https://help.openai.com/en/articles/20001354-gpt-5-6-in-chatgpt",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
+                  },
+                  {
+                      "id":  "catalog-official-9",
+                      "url":  "https://developers.openai.com/api/docs/models/chat-latest",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://developers.openai.com/api/docs/models/chat-latest"
+                  },
+                  {
+                      "id":  "catalog-official-10",
+                      "url":  "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+                  },
+                  {
+                      "id":  "catalog-official-11",
+                      "url":  "https://help.openai.com/en/articles/7730893-datacontrols-faq",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+                  },
+                  {
+                      "id":  "catalog-official-12",
+                      "url":  "https://claude.ai/",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://claude.ai/"
+                  },
+                  {
+                      "id":  "catalog-official-13",
+                      "url":  "https://claude.com/download",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://claude.com/download"
+                  },
+                  {
+                      "id":  "catalog-official-16",
+                      "url":  "https://claude.com/product/overview",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://claude.com/product/overview"
+                  },
+                  {
+                      "id":  "catalog-official-17",
+                      "url":  "https://support.claude.com/en/articles/8114487-what-interfaces-can-i-use-to-access-claude",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.claude.com/en/articles/8114487-what-interfaces-can-i-use-to-access-claude"
+                  },
+                  {
+                      "id":  "catalog-official-18",
+                      "url":  "https://support.claude.com/en/articles/11049762-choose-a-claude-plan",
+                      "kind":  "download-source",
+                      "state":  "error",
+                      "status":  404,
+                      "finalUrl":  "https://support.claude.com/en/articles/11049762-choose-a-claude-plan"
+                  },
+                  {
+                      "id":  "catalog-official-19",
+                      "url":  "https://platform.claude.com/docs/en/about-claude/models/overview",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://platform.claude.com/docs/en/models/overview"
+                  },
+                  {
+                      "id":  "catalog-official-20",
+                      "url":  "https://claude.com/pricing",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://claude.com/pricing"
+                  },
+                  {
+                      "id":  "catalog-official-21",
+                      "url":  "https://support.claude.com/en/articles/12138966-release-notes",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://claude.com/changelog"
+                  },
+                  {
+                      "id":  "catalog-official-22",
+                      "url":  "https://gemini.google.com/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://gemini.google.com/"
+                  },
+                  {
+                      "id":  "catalog-official-25",
+                      "url":  "https://support.google.com/gemini/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/gemini/"
+                  },
+                  {
+                      "id":  "catalog-official-26",
+                      "url":  "https://support.google.com/gemini/answer/15719111",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/gemini/answer/15719111"
+                  },
+                  {
+                      "id":  "catalog-official-27",
+                      "url":  "https://support.google.com/gemini/answer/16047321",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/gemini/answer/16047321"
+                  },
+                  {
+                      "id":  "catalog-official-28",
+                      "url":  "https://support.google.com/gemini/answer/15236321",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/gemini/answer/15236321"
+                  },
+                  {
+                      "id":  "catalog-official-29",
+                      "url":  "https://support.google.com/gemini/answer/13275745",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/gemini/answer/13275745"
+                  },
+                  {
+                      "id":  "catalog-official-30",
+                      "url":  "https://one.google.com/about/google-ai-plans/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://one.google.com/about/google-ai-plans/"
+                  },
+                  {
+                      "id":  "catalog-official-31",
+                      "url":  "https://grok.com/",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://grok.com/"
+                  },
+                  {
+                      "id":  "catalog-official-35",
+                      "url":  "https://x.ai/grok",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://grok.com/product/grok"
+                  },
+                  {
+                      "id":  "catalog-official-36",
+                      "url":  "https://x.ai/pricing",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://grok.com/pricing"
+                  },
+                  {
+                      "id":  "catalog-official-37",
+                      "url":  "https://docs.x.ai/grok/overview",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://docs.grok.com/grok/overview"
+                  },
+                  {
+                      "id":  "catalog-official-38",
+                      "url":  "https://www.perplexity.ai/",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/"
+                  },
+                  {
+                      "id":  "catalog-official-39",
+                      "url":  "https://www.perplexity.ai/platforms",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/platforms"
+                  },
+                  {
+                      "id":  "catalog-official-42",
+                      "url":  "https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode"
+                  },
+                  {
+                      "id":  "catalog-official-43",
+                      "url":  "https://www.perplexity.ai/help-center/en/collections/18799298-comet",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/help-center/en/collections/18799298-comet"
+                  },
+                  {
+                      "id":  "catalog-official-44",
+                      "url":  "https://www.perplexity.ai/help-center/en/articles/9385876-what-is-perplexity-pro",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/help-center/en/articles/9385876-what-is-perplexity-pro"
+                  },
+                  {
+                      "id":  "catalog-official-45",
+                      "url":  "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription"
+                  },
+                  {
+                      "id":  "catalog-official-46",
+                      "url":  "https://www.perplexity.ai/pro",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.perplexity.ai/pro"
+                  },
+                  {
+                      "id":  "catalog-official-47",
+                      "url":  "https://www.midjourney.com/",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.midjourney.com/"
+                  },
+                  {
+                      "id":  "catalog-official-48",
+                      "url":  "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide"
+                  },
+                  {
+                      "id":  "catalog-official-49",
+                      "url":  "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+                  },
+                  {
+                      "id":  "catalog-official-50",
+                      "url":  "https://docs.midjourney.com/hc/en-us/articles/33329460426765-Website-Overview",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us/articles/33329460426765-Website-Overview"
+                  },
+                  {
+                      "id":  "catalog-official-51",
+                      "url":  "https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor"
+                  },
+                  {
+                      "id":  "catalog-official-52",
+                      "url":  "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+                  },
+                  {
+                      "id":  "catalog-official-53",
+                      "url":  "https://docs.midjourney.com/hc/en-us",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://docs.midjourney.com/hc/en-us"
+                  },
+                  {
+                      "id":  "catalog-official-54",
+                      "url":  "https://www.midjourney.com/plans/",
+                      "kind":  "download-source",
+                      "state":  "protected",
+                      "status":  403,
+                      "finalUrl":  "https://www.midjourney.com/plans/"
+                  },
+                  {
+                      "id":  "catalog-official-58",
+                      "url":  "https://support.google.com/youtube/answer/3227660",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/youtube/answer/3227660"
+                  },
+                  {
+                      "id":  "catalog-official-59",
+                      "url":  "https://support.google.com/youtube/answer/16475192",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/youtube/answer/16475192"
+                  },
+                  {
+                      "id":  "catalog-official-60",
+                      "url":  "https://support.google.com/youtube/answer/2474026",
+                      "kind":  "download-source",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://support.google.com/youtube/answer/2474026"
+                  },
+                  {
+                      "id":  "gamsgo-chatgpt",
+                      "label":  "ChatGPT 共享与独享账号入口",
+                      "url":  "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
+                      "kind":  "subscription-purchase",
+                      "tracking":  {
+                                       "sourcePathCode":  "BTzCM",
+                                       "finalParameter":  "promote",
+                                       "value":  "BTzCM",
+                                       "requireOnFinalUrl":  true
+                                   },
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/chatgpt?promote=BTzCM",
+                      "trackingState":  "verified"
+                  },
+                  {
+                      "id":  "gamsgo-chatgpt-recharge",
+                      "label":  "ChatGPT 本人账号充值入口",
+                      "url":  "https://www.gamsgo.com/details/chatgpt-recharge/partner/BTzCM",
+                      "kind":  "subscription-purchase",
+                      "tracking":  {
+                                       "sourcePathCode":  "BTzCM",
+                                       "finalParameter":  "promote",
+                                       "value":  "BTzCM",
+                                       "requireOnFinalUrl":  true
+                                   },
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/chatgpt-recharge?promote=BTzCM",
+                      "trackingState":  "verified"
+                  },
+                  {
+                      "id":  "subscription-gemini-3",
+                      "url":  "https://www.gamsgo.com/zh/details/gemini/partner/BTzCM",
+                      "kind":  "subscription-purchase",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/gemini?promote=BTzCM\u0026"
+                  },
+                  {
+                      "id":  "subscription-grok-1",
+                      "url":  "https://www.gamsgo.com/details/grok/partner/BTzCM",
+                      "kind":  "subscription-purchase",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/grok?promote=BTzCM"
+                  },
+                  {
+                      "id":  "subscription-perplexity-3",
+                      "url":  "https://www.gamsgo.com/zh/details/perplexity_ai/partner/BTzCM",
+                      "kind":  "subscription-purchase",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/perplexity_ai?promote=BTzCM\u0026"
+                  },
+                  {
+                      "id":  "subscription-midjourney-1",
+                      "url":  "https://www.gamsgo.com/details/midjourney_official/partner/2MGZTK",
+                      "kind":  "subscription-purchase",
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh/details/midjourney_official?promote=2MGZTK"
+                  },
+                  {
+                      "id":  "gamsgo",
+                      "label":  "GamsGo 精选订阅总入口",
+                      "url":  "https://www.gamsgo.com/partner/BTzCM",
+                      "kind":  "affiliate",
+                      "tracking":  {
+                                       "sourcePathCode":  "BTzCM",
+                                       "finalParameter":  "promote",
+                                       "value":  "BTzCM",
+                                       "requireOnFinalUrl":  true
+                                   },
+                      "state":  "ok",
+                      "status":  200,
+                      "finalUrl":  "https://www.gamsgo.com/zh?promote=BTzCM",
+                      "trackingState":  "verified"
+                  }
+              ],
+    "clients":  [
+
+                ]
 }

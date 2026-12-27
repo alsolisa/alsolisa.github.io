@@ -77,7 +77,7 @@ export default function StandardsPage() {
         <SectionHeading index="05" title="编辑独立与推广边界" lead="商业关系必须出现在用户做决定之前，而不是藏在页脚。" />
         <div className="editorial-standard-grid">
           <article><span>收录</span><h2>有推广链接，不等于优先收录</h2><p>必须先有明确用途、公开入口、可解释的套餐或风险资料。缺失字段保持待核验，不用旧数据补齐。</p></article>
-          <article><span>排序</span><h2>按用户问题排序</h2><p>机场先排实际月付和核验状态；AI先按任务适配；下载先按设备与官方来源。佣金高低不进入排序字段。</p></article>
+          <article><span>排序</span><h2>按用户问题排序</h2><p>AI按任务适配和榜单数据展示，订阅按核验状态和周期透明展示。佣金高低不进入排序字段。</p></article>
           <article><span>措辞</span><h2>事实、商家说法与编辑判断分开</h2><p>“官网写明”“购买页显示”“本站建议”代表三种不同证据。稳定、最好、永久等绝对用语不能无证据出现。</p></article>
         </div>
       </section>

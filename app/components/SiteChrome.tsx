@@ -31,10 +31,10 @@ function publicAsset(path: string) {
 
 const navItems = [
   ["首页", "/"],
-  ["机场与客户端", "/nodes"],
-  ["线路测速", "/speedtest"],
-  ["AI 与订阅", "/subscriptions", ["/ai", "/resources", "/oracle", "/apps", "/downloads"]],
   ["AI 榜单", "/benchmarks"],
+  ["AI 订阅", "/subscriptions", ["/ai"]],
+  ["免费云主机", "/oracle"],
+  ["状态说明", "/status"],
 ] as const;
 
 export function SiteHeader() {
@@ -53,31 +53,31 @@ export function SiteFooter() {
         <div className="a3-footer-grid">
           <div>
             <Link className="a3-brand" href="/" prefetch={false}>
-              <span className="a3-brand-badge">数</span>
+              <span className="a3-brand-badge" aria-hidden="true">数</span>
               <span className="a3-brand-text">
                 <strong>数字工具指南</strong>
                 <small>少而精 · 看明白再用</small>
               </span>
             </Link>
             <p style={{ margin: "14px 0 0", fontSize: 13.5, lineHeight: 1.7, color: "var(--ink-2)", maxWidth: 320 }}>
-              面向新手的中文产品库、上手教程与持续更新清单。不堆杂项、不瞎猜价格，把来源、风险和下一步一次说清楚。
+              面向新手的中文 AI 评测、订阅比价与免费云工具科普站。不堆杂项、不瞎猜价格，把来源、风险和边界一次说清楚。
             </p>
           </div>
 
           <div className="a3-footer-col">
-            <strong>网络与工具</strong>
-            <Link href="/nodes" prefetch={false}>机场与四系统客户端</Link>
-            <Link href="/speedtest" prefetch={false}>当前线路测速</Link>
+            <strong>工具与教程</strong>
+            <Link href="/benchmarks" prefetch={false}>AI 模型排行榜</Link>
             <Link href="/oracle" prefetch={false}>永久免费云服务器</Link>
-            <Link href="/downloads" prefetch={false}>官方下载说明</Link>
+            <Link href="/ai" prefetch={false}>AI 入门与对比</Link>
+            <Link href="/search" prefetch={false}>站内搜索</Link>
           </div>
 
           <div className="a3-footer-col">
-            <strong>AI 与评测</strong>
+            <strong>订阅与状态</strong>
             <Link href="/subscriptions" prefetch={false}>AI 共享订阅（GamsGo）</Link>
-            <Link href="/resources" prefetch={false}>自由模型与生图</Link>
-            <Link href="/benchmarks" prefetch={false}>AI 模型排行榜</Link>
-            <Link href="/apps" prefetch={false}>常用应用与外区指南</Link>
+            <Link href="/status" prefetch={false}>入口与价格同步状态</Link>
+            <Link href="/faq" prefetch={false}>常见问题</Link>
+            <Link href="/changelog" prefetch={false}>更新记录</Link>
           </div>
 
           <div className="a3-footer-col">
@@ -90,8 +90,8 @@ export function SiteFooter() {
         </div>
 
         <div className="a3-footer-bottom">
-          <div>本站不代收款，不保存你的账号密码、订阅链接、测速历史或银行卡信息。</div>
-          <div>© 2026 数字工具指南 · 本站自身尽量保证中国大陆可正常访问，外部产品是否需要登录或特殊网络均逐项单独标注；部分外部入口可能包含推广关系，最终价格、权益与售后以对应官方或结算页为准。</div>
+          <div>本站不代收款，不保存你的账号密码或银行卡信息。</div>
+          <div>© 2026 数字工具指南 · 本站仅分享 AI 榜单、订阅比价与免费云工具安全科普，请依法合规使用；部分外部入口可能包含推广关系，最终价格、权益与售后以对应官方或结算页为准。</div>
         </div>
       </div>
     </footer>

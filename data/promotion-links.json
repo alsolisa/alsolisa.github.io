@@ -1,19 +1,6 @@
 {
   "links": [
     {
-      "id": "westdata",
-      "label": "西部数据 WestData 入口",
-      "url": "https://wd-gold.net/aff.php?aff=15433",
-      "kind": "affiliate",
-      "tracking": { "sourceParameter": "aff", "value": "15433", "requireOnFinalUrl": false }
-    },
-    {
-      "id": "nexitally",
-      "label": "奶昔 Nexitally 官方入口",
-      "url": "https://nxonearth.com/Main.aspx",
-      "kind": "official"
-    },
-    {
       "id": "gamsgo",
       "label": "GamsGo 精选订阅总入口",
       "url": "https://www.gamsgo.com/partner/BTzCM",
@@ -33,27 +20,6 @@
       "url": "https://www.gamsgo.com/details/chatgpt-recharge/partner/BTzCM",
       "kind": "subscription-purchase",
       "tracking": { "sourcePathCode": "BTzCM", "finalParameter": "promote", "value": "BTzCM", "requireOnFinalUrl": true }
-    },
-    {
-      "id": "unlid",
-      "label": "Unlid 无审查开源 API 入口",
-      "url": "https://unlid.ai/r/exjqa3xd",
-      "kind": "affiliate",
-      "tracking": { "sourcePathCode": "exjqa3xd", "requireOnFinalUrl": false }
-    },
-    {
-      "id": "experiential",
-      "label": "Experiential Labs 统一网关入口",
-      "url": "https://platform.experientiallabs.ai/r/pnzcvc0y",
-      "kind": "affiliate",
-      "tracking": { "sourcePathCode": "pnzcvc0y", "requireOnFinalUrl": false }
-    },
-    {
-      "id": "venice",
-      "label": "Venice AI 隐私对话与生图入口",
-      "url": "https://venice.ai/chat?ref=sXiiDk",
-      "kind": "affiliate",
-      "tracking": { "sourceParameter": "ref", "value": "sXiiDk", "requireOnFinalUrl": false }
     }
   ]
 }

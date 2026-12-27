@@ -1,18 +1,23 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
-import path from "node:path";
 import test from "node:test";
+import { access, readdir, readFile } from "node:fs/promises";
+import path from "node:path";
 
 const root = path.resolve("out");
 const basePath = "";
 
-async function exists(file) {
-  try { await access(file); return true; } catch { return false; }
+async function exists(target) {
+  try {
+    await access(target);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function htmlFiles(directory = root) {
   const entries = await readdir(directory, { withFileTypes: true });
-  const nested = await Promise.all(entries.map((entry) => {
+  const nested = await Promise.all(entries.map(async (entry) => {
     const full = path.join(directory, entry.name);
     return entry.isDirectory() ? htmlFiles(full) : entry.name.endsWith(".html") ? [full] : [];
   }));
@@ -26,24 +31,24 @@ function exportedTarget(urlPath) {
   return path.join(root, decoded, "index.html");
 }
 
-test("GitHub Pages 静态导出包含全部核心页面且不再生成已移除的 Muse/情报页", async () => {
+test("GitHub Pages 静态导出仅包含合规保留页面且彻底移除高风险栏目", async () => {
   const routes = [
-    "/", "/nodes/", "/speedtest/", "/benchmarks/", "/subscriptions/",
-    "/resources/", "/oracle/",
-    "/ai/", "/apps/", "/downloads/", "/stores/", "/status/",
-    "/standards/", "/feedback/", "/about/", "/methodology/", "/search/", "/faq/", "/privacy/", "/disclosure/", "/changelog/",
+    "/", "/benchmarks/", "/subscriptions/", "/oracle/",
+    "/ai/", "/status/", "/standards/", "/feedback/",
+    "/about/", "/methodology/", "/search/", "/faq/", "/privacy/", "/disclosure/", "/changelog/",
   ];
   for (const route of routes) {
     assert.equal(await exists(path.join(root, route, "index.html")), true, `缺少导出页面 ${route}`);
   }
-  for (const removed of ["muse/index.html", "muse/shop/index.html", "intel/index.html", "feed.json"]) {
+  for (const removed of [
+    "nodes/index.html", "speedtest/index.html", "downloads/index.html",
+    "apps/index.html", "stores/index.html", "resources/index.html",
+    "muse/index.html", "muse/shop/index.html", "intel/index.html", "feed.json", "admin/index.html",
+  ]) {
     assert.equal(await exists(path.join(root, removed)), false, `不应继续导出已移除文件 ${removed}`);
   }
   for (const file of ["sitemap.xml", "robots.txt", "manifest.webmanifest", ".nojekyll", path.join(".well-known", "security.txt")]) {
     assert.equal(await exists(path.join(root, file)), true, `缺少公开文件 ${file}`);
-  }
-  for (const hero of ["nodes-hero-v6.jpg", "speedtest-hero-v6.jpg", "resources-hero-v6.jpg"]) {
-    assert.equal(await exists(path.join(root, "illustrations", hero)), true, `缺少旗舰 3D 主视觉 ${hero}`);
   }
 });
 
@@ -59,7 +64,8 @@ test("全部站内链接指向真实导出文件", async () => {
   }
 });
 
-test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", async () => {
+test("全部导出页面满足基础 SEO、可访问性、外链安全与 2B 去代理合规门禁", async () => {
+  const forbiddenContent = /机场|西部数据|奶昔|WestData|Nexitally|FlClash|WireGuard|备用节点|4K\s*YouTube|无审查|悠兔|BoostNet|WgetCloud|tagss\.pro|modal\.com\/apps\/malei|cloud\.oracle\.com\/networking\/vcns|go\.88lin\.eu\.org/;
   for (const file of await htmlFiles()) {
     const html = await readFile(file, "utf8");
     const relative = path.relative(root, file);
@@ -69,6 +75,8 @@ test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", a
     assert.match(html, /<meta[^>]*\bhttp-equiv="Content-Security-Policy"[^>]*\bupgrade-insecure-requests/i, `${relative} 缺少严格前端 CSP 声明`);
     assert.match(html, /<meta[^>]*\bname="referrer"[^>]*\bcontent="strict-origin-when-cross-origin"/i, `${relative} 缺少安全 Referrer-Policy`);
     assert.doesNotMatch(html, /unsafe-eval|otpauth:\/\/|pbkdf2_sha256\$/i, `${relative} 包含不安全指令或敏感凭据`);
+    assert.doesNotMatch(html, forbiddenContent, `${relative} 包含已清理的高风险/代理残留文案`);
+    assert.doesNotMatch(html, /href=["'][^"']*\/admin\b/i, `${relative} 绝不能暴露 /admin 入口`);
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${relative} 必须且只能有一个 H1`);
 
     const ids = [...html.matchAll(/\bid="([^"]+)"/gi)].map((match) => match[1]);
@@ -86,13 +94,6 @@ test("全部导出页面满足基础 SEO、可访问性与外链安全门禁", a
       assert.match(html, /<link[^>]*\brel="canonical"[^>]*\bhref="https:\/\/alsolisa\.github\.io\//i, `${relative} 缺少规范网址`);
     }
   }
-});
-
-test("静态包不包含旧机场残留、私有敏感链接或管理员后台入口", async () => {
-  assert.equal(await exists(path.join(root, "admin", "index.html")), false, "静态公开包绝不能包含 /admin 页面");
-  for (const route of ["index.html", path.join("nodes", "index.html"), path.join("resources", "index.html"), path.join("oracle", "index.html")]) {
-    const html = await readFile(path.join(root, route), "utf8");
-    assert.doesNotMatch(html, /悠兔|BoostNet|WgetCloud|tagss\.pro|modal\.com\/apps\/malei|cloud\.oracle\.com\/networking\/vcns|go\.88lin\.eu\.org/, `${route} 包含禁止残留内容`);
-    assert.doesNotMatch(html, /href=["'][^"']*\/admin\b/i, `${route} 绝不能暴露 /admin 入口`);
-  }
+  const homeHtml = await readFile(path.join(root, "index.html"), "utf8");
+  assert.doesNotMatch(homeHtml, /Default Fallback/i, "首页不得残留 Default Fallback 后缀");
 });

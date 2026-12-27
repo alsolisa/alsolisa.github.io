@@ -56,11 +56,8 @@ async function scanPublishableTextForSecrets(rootUrl) {
 }
 
 const root = new URL("../", import.meta.url);
-const [airports, clients, gamsgo, aiResources, promotionManifest] = await Promise.all([
-  readFile(new URL("data/airports-v2.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/clients-v2.json", root), "utf8").then(JSON.parse),
+const [gamsgo, promotionManifest] = await Promise.all([
   readFile(new URL("data/gamsgo-v2.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("data/ai-resources.json", root), "utf8").then(JSON.parse),
   readFile(new URL("data/promotion-links.json", root), "utf8").then(JSON.parse),
 ]);
 
@@ -73,22 +70,7 @@ try {
   failures.push("无法完成敏感信息与私有链接扫描，禁止发布");
 }
 
-// 1. Airports strictly WestData + Nexitally only
-const airportIds = airports.map((item) => item.id).sort();
-if (airportIds.length !== 2 || airportIds[0] !== "nexitally" || airportIds[1] !== "westdata") {
-  failures.push(`机场数据必须且只能包含 westdata 与 nexitally，当前为：${airportIds.join(", ")}`);
-}
-
-// 2. Clients cover all 4 platforms (Windows, Mac, iOS single + Android FlClash & Clash Meta for Android)
-const platformIds = [...new Set(clients.map((item) => item.platformId))].sort();
-if (platformIds.join(",") !== "android,ios,macos,windows") {
-  failures.push(`开源客户端必须覆盖四个平台，当前为：${platformIds.join(", ")}`);
-}
-for (const c of clients) {
-  if (!c.isFreeAndOpenSource) failures.push(`客户端 ${c.name} 不是免费开源软件`);
-}
-
-// 3. GamsGo AI catalog strictly matches the 10 curated AI subscriptions and EVERY buy link carries affiliate code BTzCM
+// 1. GamsGo AI catalog strictly matches the 10 curated AI subscriptions and EVERY buy link carries affiliate code BTzCM
 const expectedGamsgoSlugs = [
   "chatgpt",
   "claude",
@@ -116,30 +98,14 @@ for (const offer of gamsgo) {
   }
 }
 
-// 4. AI Resources strictly 5 curated items + mandatory referral codes preserved
-if (aiResources.length !== 5) {
-  failures.push(`AI 模型与生成资源当前数量为 ${aiResources.length}，预期 5 项`);
-}
-const requiredResourceReferrals = {
-  unlid: "exjqa3xd",
-  experiential: "pnzcvc0y",
-  venice: "sXiiDk",
-};
-for (const [id, code] of Object.entries(requiredResourceReferrals)) {
-  const item = aiResources.find((entry) => entry.id === id);
-  if (!item || !item.links?.affiliateEnabled || !item.links?.affiliateUrl?.includes(code)) {
-    failures.push(`自由模型资源 ${id} 缺少必需推广码 ${code}`);
-  }
-}
-
-// 5. Promotion links strictly clean (no old removed airports)
+// 2. Promotion links strictly clean (only curated GamsGo entries, zero removed proxy/unfiltered AI links)
 for (const link of promotionManifest.links || []) {
-  if (["youtu", "boostnet", "tag", "wgetcloud"].includes(link.id)) {
-    failures.push(`推广清单仍残留旧机场：${link.id}`);
+  if (["youtu", "boostnet", "tag", "wgetcloud", "westdata", "nexitally", "unlid", "experiential", "venice"].includes(link.id)) {
+    failures.push(`推广清单仍残留已移除条目：${link.id}`);
   }
 }
 
-// 7. Public navigation & search index MUST NEVER expose /admin or private stats links
+// 3. Public navigation & search index MUST NEVER expose /admin or removed routes
 const publicNavChecks = [
   "app/components/PrimaryNavigation.tsx",
   "app/components/SiteChrome.tsx",
@@ -159,4 +125,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`发布前安全与数据检查通过：${airports.length} 家机场、${clients.length} 平台单开源客户端、${gamsgo.length} 款 GamsGo 精选、${aiResources.length} 项 AI 资源均无敏感信息泄露。`);
+console.log(`发布前安全与数据检查通过：${gamsgo.length} 款 GamsGo 精选与 ${promotionManifest.links.length} 条推广入口均干净无敏感信息泄露。`);

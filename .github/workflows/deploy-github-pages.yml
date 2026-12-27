@@ -46,12 +46,12 @@ jobs:
       - run: npm run test:pages
       - name: 保存可信的自动核验变化
         run: |
-          if git diff --quiet -- data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json; then
+          if git diff --quiet -- data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/gamsgo-v2.json; then
             exit 0
           fi
           git config user.name "digital-tools-guide-sync"
           git config user.email "digital-tools-guide-sync@users.noreply.github.com"
-          git add data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/clients-v2.json data/airports-v2.json data/gamsgo-v2.json
+          git add data/sync-status.json data/auto-sync.json data/leaderboard-history.json data/gamsgo-v2.json
           git commit -m "chore: 更新公开核验数据"
           git push
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6

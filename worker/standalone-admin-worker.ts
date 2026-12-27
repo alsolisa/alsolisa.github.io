@@ -42,7 +42,6 @@ import {
   type WorkerEnv,
 } from "./security";
 import { renderAdminDashboardHtml, renderAdminLoginHtml } from "./admin-console";
-import mirrors from "../data/local-mirrors.json";
 import { readAnalytics, summarizeAnalytics } from "./analytics";
 
 const PUBLIC_SITE_URL = "https://alsolisa.github.io/";
@@ -457,10 +456,6 @@ const standaloneWorker = {
     const handled = await handleBackendApiOrAdmin(request, env);
     if (handled) return handled;
     const url = new URL(request.url);
-    if (env.ASSETS && (request.method === "GET" || request.method === "HEAD") &&
-      mirrors.some(mirror => url.pathname === "/mirror/" + encodeURIComponent(mirror.file))) {
-      return withSecurityHeaders(Response.redirect(new URL(url.pathname, PUBLIC_SITE_URL), 302));
-    }
     if (env.ASSETS) return withSecurityHeaders(await env.ASSETS.fetch(request));
     if (url.pathname === "/") {
       return withSecurityHeaders(Response.redirect(PUBLIC_SITE_URL, 302), { "Content-Security-Policy": API_STRICT_CSP });

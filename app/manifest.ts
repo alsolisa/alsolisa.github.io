@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "数字工具指南",
     short_name: "工具指南",
-    description: "机场介绍与下载、AI订阅与常用应用、主流模型评测解读的零基础指南。",
+    description: "AI 模型跑分榜单、AI 共享订阅与免费云服务器工具科普指南。",
     id: "./",
     start_url: "./",
     scope: "./",

@@ -314,11 +314,10 @@ test("定时发布在构建前执行文案与资料新鲜度门禁", async () =>
   assert.match(copyGate, /发布上限为 45 天/);
   assert.match(copyGate, /推广入口已自动核验/);
   assert.match(preflightGate, /scanPublishableTextForSecrets/);
-  assert.match(preflightGate, /机场数据必须且只能包含 westdata 与 nexitally/);
-  assert.match(preflightGate, /开源客户端必须覆盖四个平台/);
   assert.match(preflightGate, /GamsGo AI 订阅清单必须为指定 10 款/);
   assert.match(preflightGate, /缺少推广码 BTzCM/);
+  assert.match(preflightGate, /推广清单仍残留已移除条目/);
   const syncSource = await readFile(new URL("../scripts/sync-public-data.mjs", import.meta.url), "utf8");
   assert.match(syncSource, /leaderboard-history\.json/);
-  assert.doesNotMatch(syncSource, /youtu6\.shop|d\.yoututz\.top|sync-intel-feed/);
+  assert.doesNotMatch(syncSource, /youtu6\.shop|d\.yoututz\.top|sync-intel-feed|wd-gold|nxonearth/);
 });

@@ -21,23 +21,19 @@ function isCurrentPath(pathname: string, href: string, matchers: readonly string
 
 const subChannelItems = [
   ["AI 共享订阅", "/subscriptions"],
-  ["自由模型与生图", "/resources"],
-  ["永久免费云服务器", "/oracle"],
-  ["常用应用", "/apps"],
-  ["下载中心", "/downloads"],
+  ["AI 模型榜单", "/benchmarks"],
+  ["AI 入门教程", "/ai"],
+  ["免费云服务器", "/oracle"],
 ] as const;
 
 const allDrawerLinks = [
-  ["首页", "/", "全站 8 大核心栏目地图"],
-  ["机场与客户端", "/nodes", "西部数据 / 奶昔与开源软件"],
-  ["线路测速", "/speedtest", "测下载上传与延迟"],
+  ["首页", "/", "核心栏目导航与榜单快照"],
   ["AI 共享订阅", "/subscriptions", "10 款主力 AI 实时低价"],
   ["AI 榜单", "/benchmarks", "30 款模型自动跑分图"],
-  ["自由模型与生图", "/resources", "5 款 API / 验卡 / 会员横评"],
-  ["永久免费云服务器", "/oracle", "每月 10TB 流量教程"],
-  ["常用应用", "/apps", "YouTube / X / TikTok 正版"],
-  ["下载中心", "/downloads", "四系统官方直链与校验"],
-  ["站内搜索", "/search", "快速查任意教程与工具"],
+  ["AI 入门教程", "/ai", "5 款常用 AI 对比与上手"],
+  ["免费云服务器", "/oracle", "Oracle 免费额度与安全加固"],
+  ["同步状态", "/status", "公开价格与入口状态"],
+  ["站内搜索", "/search", "快速查教程与工具说明"],
 ] as const;
 
 export default function PrimaryNavigation({ items }: { items: readonly NavigationItem[] }) {
@@ -54,7 +50,7 @@ export default function PrimaryNavigation({ items }: { items: readonly Navigatio
       <header className="a3-header">
         <div className="a3-header-inner">
           <Link className="a3-brand" href="/" prefetch={false}>
-            <span className="a3-brand-badge">数</span>
+            <span className="a3-brand-badge" aria-hidden="true">数</span>
             <span className="a3-brand-text">
               <strong>数字工具指南</strong>
               <small>少而精 · 看明白再用</small>
@@ -144,7 +140,7 @@ export default function PrimaryNavigation({ items }: { items: readonly Navigatio
 
       {showSubNav && (
         <div className="a3-subnav">
-          <nav className="a3-subnav-inner" aria-label="AI 与专题子栏目">
+          <nav className="a3-subnav-inner" aria-label="专题子栏目">
             {subChannelItems.map(([label, href]) => (
               <Link
                 href={href}
@@ -167,20 +163,6 @@ export default function PrimaryNavigation({ items }: { items: readonly Navigatio
           </svg>
           <span>首页</span>
         </Link>
-        <Link href="/nodes" prefetch={false} aria-current={pathMatches(pathname, "/nodes") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-          </svg>
-          <span>机场</span>
-        </Link>
-        <Link href="/speedtest" prefetch={false} aria-current={pathMatches(pathname, "/speedtest") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 14l4-4" />
-            <path d="M3.34 19a10 10 0 1 1 17.32 0" />
-          </svg>
-          <span>测速</span>
-        </Link>
         <Link href="/benchmarks" prefetch={false} aria-current={pathMatches(pathname, "/benchmarks") ? "page" : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M18 20V10M12 20V4M6 20v-6" />
@@ -192,6 +174,21 @@ export default function PrimaryNavigation({ items }: { items: readonly Navigatio
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
           </svg>
           <span>订阅</span>
+        </Link>
+        <Link href="/ai" prefetch={false} aria-current={pathMatches(pathname, "/ai") ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3 2 9l10 6 10-6-10-6Z" />
+            <path d="m2 15 10 6 10-6" />
+          </svg>
+          <span>教程</span>
+        </Link>
+        <Link href="/oracle" prefetch={false} aria-current={pathMatches(pathname, "/oracle") ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="7" rx="2" />
+            <rect x="2" y="13" width="20" height="7" rx="2" />
+            <path d="M6 7.5h.01M6 16.5h.01" />
+          </svg>
+          <span>云主机</span>
         </Link>
       </nav>
     </>
