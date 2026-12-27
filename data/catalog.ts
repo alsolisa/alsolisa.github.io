@@ -476,7 +476,7 @@ const baseSubscriptionOffers: SubscriptionOffer[] = [
     whySelected: "通用能力覆盖最广，适合作为多数人的第一款AI，也最容易遇到官方支付与账号地区问题。", freeAdvice: "第一次使用先体验免费版；只有经常上传文件、生成图片或遇到用量限制时再考虑Plus。",
     officialPrice: "US$20 / 月", officialCny: "约 ¥135.49", gamsgoPrice: "US$5.77 起", gamsgoCny: "共享、独享与本人账号充值价格不同", priceNote: "三种方式的账号归属与使用方式不同；最终价格、周期和库存以GamsGo购买页为准。",
     officialUrl: "https://chatgpt.com/pricing/",
-    deliveryType: "多种方式", risk: "medium", riskLabel: "", ownership: "可能是独立账号交付，不一定是本人原账号。选择充值方式时，会员开通在自己的账号上。", privacy: "不同购买方式的记录与隐私范围不同，请按商品说明选择", renewal: "按所选周期续费，具体规则以订单页为准", support: "联系客服处理 · 7×24小时", payment: "Visa、Mastercard、Apple Pay、Google Pay、银联、支付宝等；以GamsGo结算页为准", paymentNote: "共享订阅：1个月订阅暂不支持支付宝，3个月、6个月均支持支付宝付款。页面显示会随访问网络变化：使用中国大陆网络直接访问时通常只显示1个月；使用境外网络（需要连接机场或VPN）时可能显示1个月、3个月和6个月。请以打开购买页后实际显示为准。", region: "",
+    deliveryType: "多种方式", risk: "medium", riskLabel: "", ownership: "可能是独立账号交付，不一定是本人原账号。选择充值方式时，会员开通在自己的账号上。", privacy: "不同购买方式的记录与隐私范围不同，请按商品说明选择", renewal: "按所选周期续费，具体规则以订单页为准", support: "联系客服处理 · 7×24小时", payment: "Visa、Mastercard、Apple Pay、Google Pay、银联、支付宝等；以GamsGo结算页为准", paymentNote: "共享订阅的周期选项（如1个月、3个月、6个月）与支持的支付方式会随访问地区及服务商结算规则变化，请以打开购买页后实际显示为准。", region: "",
     sourceUrl: "https://www.gamsgo.com/details/chatgpt", affiliateUrl: "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
     purchaseQrCodes: [
       { label: "共享 / 独享账号", image: "/qr/gamsgo-chatgpt-account.png", url: "https://www.gamsgo.com/details/chatgpt/partner/BTzCM" },

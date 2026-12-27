@@ -700,7 +700,7 @@ export default function GamsGoCatalogClient({
         </div>
       </div>
 
-      {/* Node Region Tip for Viewing ChatGPT & Full Durations */}
+      {/* Regional Availability Tip for Official Subscription Display */}
       <div
         style={{
           padding: "11px 16px",
@@ -712,8 +712,8 @@ export default function GamsGoCatalogClient({
           color: "var(--ink-2)",
         }}
       >
-        <strong style={{ color: "var(--ink)" }}>访问节点提示：</strong>
-        进 GamsGo 查看或下单 ChatGPT 时，建议把代理切到 <strong>日本</strong> 或 <strong>美国</strong> 节点（香港节点或直连可能看不到 ChatGPT 商品）。
+        <strong style={{ color: "var(--ink)" }}>地区与结算提示：</strong>
+        海外 AI 订阅商品的可见套餐周期、币种与支付方式会随所在国家/地区及服务商政策动态变化，请以打开官方购买页后的实际显示为准。
       </div>
 
       <div className="a3-grid-2">
