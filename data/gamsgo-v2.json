@@ -94,15 +94,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/chatgpt",
       "affiliateUrl": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo ChatGPT 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/chatgpt/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -159,15 +159,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/codex",
       "affiliateUrl": "https://www.gamsgo.com/details/codex/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Codex 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/codex/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -185,8 +185,8 @@
     "deliveryMode": "第三方商城多规格",
     "inStock": false,
     "hasMarketplaceFallback": true,
-    "marketplaceCount": 61,
-    "minMonthlyUsd": 9.49,
+    "marketplaceCount": 53,
+    "minMonthlyUsd": 9.5,
     "minMonthlyCny": 63,
     "skus": [
       {
@@ -204,44 +204,44 @@
         "buyUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM"
       },
       {
-        "id": "c2c-claude-aaac48ac-f851-7ef6-8c77-428fcc77c713",
+        "id": "c2c-claude-83f24498-0db8-06ec-b0e8-4829b1c2bb6f",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
         "durationLabel": "1个月",
         "months": 1,
-        "variantLabel": "Claude-1个月-共享账号-Pro-Assure…",
+        "variantLabel": "CLAUDE 共享 30 天",
         "billingLabel": "商城现货",
-        "totalUsd": 9.9,
-        "monthlyUsd": 9.9,
-        "totalCny": 66,
-        "inStock": true,
-        "buyUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM"
-      },
-      {
-        "id": "c2c-claude-256840e2-303d-c45d-abe8-d77810145737",
-        "channel": "marketplace",
-        "channelLabel": "第三方商城",
-        "durationLabel": "1个月",
-        "months": 1,
-        "variantLabel": "Claude Pro – 1个月 | 可信共享账户 …",
-        "billingLabel": "商城现货",
-        "totalUsd": 9.49,
-        "monthlyUsd": 9.49,
+        "totalUsd": 9.5,
+        "monthlyUsd": 9.5,
         "totalCny": 63,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM"
       },
       {
-        "id": "c2c-claude-6ceb4cd6-21a1-c70c-96e7-1ec5835481fe",
+        "id": "c2c-claude-c2d44a2b-3752-6298-a324-9db0ae33178f",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
         "durationLabel": "1个月",
         "months": 1,
-        "variantLabel": "Claude Pro – 1个月共享账户 | 即时访…",
+        "variantLabel": "Claude Pro 30 天 | 私人 | 邮箱激…",
         "billingLabel": "商城现货",
-        "totalUsd": 9.59,
-        "monthlyUsd": 9.59,
-        "totalCny": 64,
+        "totalUsd": 40.4,
+        "monthlyUsd": 40.4,
+        "totalCny": 270,
+        "inStock": true,
+        "buyUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM"
+      },
+      {
+        "id": "c2c-claude-19a94356-8982-1b1a-b36b-0757cd7e0275",
+        "channel": "marketplace",
+        "channelLabel": "第三方商城",
+        "durationLabel": "1个月",
+        "months": 1,
+        "variantLabel": "Claude Pro 30天 | 私人 | 邮箱激活…",
+        "billingLabel": "商城现货",
+        "totalUsd": 44.99,
+        "monthlyUsd": 44.99,
+        "totalCny": 300,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM"
       }
@@ -252,15 +252,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/zh/accounts/claude",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Claude 交易市场",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/claude?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -457,15 +457,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/perplexity_ai",
       "affiliateUrl": "https://www.gamsgo.com/details/perplexity_ai/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Perplexity AI 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/perplexity_ai/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -564,15 +564,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/google-ai-ultra",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/google-antigravity-accounts?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Google Antigravity 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/google-antigravity-accounts?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -590,7 +590,7 @@
     "deliveryMode": "共享账号",
     "inStock": false,
     "hasMarketplaceFallback": true,
-    "marketplaceCount": 101,
+    "marketplaceCount": 102,
     "minMonthlyUsd": 1.25,
     "minMonthlyCny": 8,
     "skus": [
@@ -637,30 +637,30 @@
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       },
       {
-        "id": "c2c-gemini-c2754746-749d-732c-8e75-bb681b8b9da2",
+        "id": "c2c-gemini-654142b5-1a97-2d1a-ae17-1e71ea410061",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
-        "durationLabel": "1个月",
-        "months": 1,
-        "variantLabel": "Gemini Pro- 1 个月 - 完全访问 - …",
+        "durationLabel": "1年",
+        "months": 12,
+        "variantLabel": "⚠️ 需要信用卡 | Google AI Plus …",
         "billingLabel": "商城现货",
-        "totalUsd": 11.99,
-        "monthlyUsd": 11.99,
-        "totalCny": 80,
+        "totalUsd": 14.99,
+        "monthlyUsd": 1.25,
+        "totalCny": 100,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       },
       {
-        "id": "c2c-gemini-be78485c-a783-b1f3-a4be-86afd2493674",
+        "id": "c2c-gemini-e5a04fad-1c81-473f-a97f-7c25dba811a7",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
-        "durationLabel": "3个月",
-        "months": 3,
-        "variantLabel": "Gemini Pro 3个月全私密账号",
+        "durationLabel": "1个月",
+        "months": 1,
+        "variantLabel": "Google Gemini AI Pro – 1 个…",
         "billingLabel": "商城现货",
-        "totalUsd": 16,
-        "monthlyUsd": 5.33,
-        "totalCny": 107,
+        "totalUsd": 11,
+        "monthlyUsd": 11,
+        "totalCny": 73,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       }
@@ -671,15 +671,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/gemini",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Gemini 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -697,7 +697,7 @@
     "deliveryMode": "本人账号代充",
     "inStock": false,
     "hasMarketplaceFallback": true,
-    "marketplaceCount": 101,
+    "marketplaceCount": 102,
     "minMonthlyUsd": 1.25,
     "minMonthlyCny": 8,
     "skus": [
@@ -744,30 +744,30 @@
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       },
       {
-        "id": "c2c-gemini-c2754746-749d-732c-8e75-bb681b8b9da2",
+        "id": "c2c-gemini-654142b5-1a97-2d1a-ae17-1e71ea410061",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
-        "durationLabel": "1个月",
-        "months": 1,
-        "variantLabel": "Gemini Pro- 1 个月 - 完全访问 - …",
+        "durationLabel": "1年",
+        "months": 12,
+        "variantLabel": "⚠️ 需要信用卡 | Google AI Plus …",
         "billingLabel": "商城现货",
-        "totalUsd": 11.99,
-        "monthlyUsd": 11.99,
-        "totalCny": 80,
+        "totalUsd": 14.99,
+        "monthlyUsd": 1.25,
+        "totalCny": 100,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       },
       {
-        "id": "c2c-gemini-be78485c-a783-b1f3-a4be-86afd2493674",
+        "id": "c2c-gemini-e5a04fad-1c81-473f-a97f-7c25dba811a7",
         "channel": "marketplace",
         "channelLabel": "第三方商城",
-        "durationLabel": "3个月",
-        "months": 3,
-        "variantLabel": "Gemini Pro 3个月全私密账号",
+        "durationLabel": "1个月",
+        "months": 1,
+        "variantLabel": "Google Gemini AI Pro – 1 个…",
         "billingLabel": "商城现货",
-        "totalUsd": 16,
-        "monthlyUsd": 5.33,
-        "totalCny": 107,
+        "totalUsd": 11,
+        "monthlyUsd": 11,
+        "totalCny": 73,
         "inStock": true,
         "buyUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM"
       }
@@ -778,15 +778,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/gemini-recharge",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Gemini (Recharge) 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/gemini?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -804,7 +804,7 @@
     "deliveryMode": "独享账号",
     "inStock": false,
     "hasMarketplaceFallback": true,
-    "marketplaceCount": 43,
+    "marketplaceCount": 39,
     "minMonthlyUsd": 15,
     "minMonthlyCny": 100,
     "skus": [
@@ -899,15 +899,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/cursor",
       "affiliateUrl": "https://www.gamsgo.com/zh/accounts/cursor?promote=BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Cursor 实时价格",
       "sourceUrl": "https://www.gamsgo.com/zh/accounts/cursor?promote=BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -964,15 +964,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/grok",
       "affiliateUrl": "https://www.gamsgo.com/details/grok/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Grok 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/grok/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   },
@@ -1029,15 +1029,15 @@
       "pricingSourceUrl": "https://www.gamsgo.com/details/grok-bot",
       "affiliateUrl": "https://www.gamsgo.com/details/grok-bot/partner/BTzCM",
       "affiliateEnabled": true,
-      "lastCheckedAt": "2026-12-29T19:56:50.005Z",
+      "lastCheckedAt": "2026-12-30T06:21:32.910Z",
       "accessCondition": "proxy-likely"
     },
     "audit": {
       "sourceName": "GamsGo Grok Bot 实时价格",
       "sourceUrl": "https://www.gamsgo.com/details/grok-bot/partner/BTzCM",
       "upstreamUpdatedAt": "2026-12-30",
-      "lastSyncedAt": "2026-12-29T19:56:50.005Z",
-      "lastSuccessfulAt": "2026-12-29T19:56:50.005Z",
+      "lastSyncedAt": "2026-12-30T06:21:32.910Z",
+      "lastSuccessfulAt": "2026-12-30T06:21:32.910Z",
       "syncState": "ok"
     }
   }
