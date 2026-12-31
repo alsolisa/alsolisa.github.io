@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-31T06:18:18.825Z",
+  "checkedAt": "2026-12-31T19:50:00.948Z",
   "exchange": {
     "state": "ok",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "base": "USD",
     "rates": {
-      "CNY": 6.6621,
-      "SGD": 1.3023,
-      "JPY": 162.53,
-      "EUR": 0.94366,
-      "GBP": 0.78747
+      "CNY": 6.6665,
+      "SGD": 1.3032,
+      "JPY": 162.6,
+      "EUR": 0.94473,
+      "GBP": 0.78696
     },
     "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY,SGD,JPY,EUR,GBP"
   },
@@ -24,8 +24,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:09.211Z",
-      "lastSuccessfulAt": "2026-12-31T06:18:09.211Z",
+      "checkedAt": "2026-12-31T19:49:51.398Z",
+      "lastSuccessfulAt": "2026-12-31T19:49:51.398Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -37,7 +37,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 32.18,
+      "cny": 32.2,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -50,7 +50,7 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:10.707Z",
+      "checkedAt": "2026-12-31T19:49:53.040Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
@@ -63,8 +63,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:12.206Z",
-      "lastSuccessfulAt": "2026-12-31T06:18:12.206Z",
+      "checkedAt": "2026-12-31T19:49:54.556Z",
+      "lastSuccessfulAt": "2026-12-31T19:49:54.556Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -76,7 +76,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 23.32,
+      "cny": 23.33,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -89,8 +89,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:13.706Z",
-      "lastSuccessfulAt": "2026-12-31T06:18:13.706Z",
+      "checkedAt": "2026-12-31T19:49:56.117Z",
+      "lastSuccessfulAt": "2026-12-31T19:49:56.117Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -102,7 +102,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 176.48,
+      "cny": 176.6,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -115,8 +115,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:15.593Z",
-      "lastSuccessfulAt": "2026-12-31T06:18:15.593Z",
+      "checkedAt": "2026-12-31T19:49:57.676Z",
+      "lastSuccessfulAt": "2026-12-31T19:49:57.676Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -128,7 +128,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 27.25,
+      "cny": 27.27,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     },
     {
@@ -141,8 +141,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2026-12-31T06:18:17.188Z",
-      "lastSuccessfulAt": "2026-12-31T06:18:17.188Z",
+      "checkedAt": "2026-12-31T19:49:59.340Z",
+      "lastSuccessfulAt": "2026-12-31T19:49:59.340Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -154,7 +154,7 @@
       "sourceMethod": "page-copy",
       "period": "month",
       "offerDurationMonths": 1,
-      "cny": 166.49,
+      "cny": 166.6,
       "note": "公开购买页月付起价；具体交付方式与结算价以下单页为准"
     }
   ],
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2026-12-31T06:18:18.825Z"
+      "checkedAt": "2026-12-31T19:50:00.948Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2026-12-31T06:18:18.825Z"
+      "checkedAt": "2026-12-31T19:50:00.948Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2026-12-31T06:18:03.164Z",
-    "lastSuccessfulAt": "2026-12-31T06:18:03.164Z",
+    "checkedAt": "2026-12-31T19:49:44.733Z",
+    "lastSuccessfulAt": "2026-12-31T19:49:44.733Z",
     "methodologyVersion": "Intelligence Index v5.1.1",
     "rows": [
       {
