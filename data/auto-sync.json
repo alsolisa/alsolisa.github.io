@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T06:08:36.006Z",
+  "checkedAt": "2027-01-02T13:41:23.776Z",
   "exchange": {
     "state": "ok",
     "date": "2026-12-31",
@@ -24,8 +24,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:26.897Z",
-      "lastSuccessfulAt": "2027-01-02T06:08:26.897Z",
+      "checkedAt": "2027-01-02T13:41:14.753Z",
+      "lastSuccessfulAt": "2027-01-02T13:41:14.753Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -50,7 +50,7 @@
       "state": "unreadable",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:28.388Z",
+      "checkedAt": "2027-01-02T13:41:16.247Z",
       "note": "公开页未稳定展示可校验的月付价格"
     },
     {
@@ -63,8 +63,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:30.115Z",
-      "lastSuccessfulAt": "2027-01-02T06:08:30.115Z",
+      "checkedAt": "2027-01-02T13:41:17.674Z",
+      "lastSuccessfulAt": "2027-01-02T13:41:17.674Z",
       "officialObserved": {
         "currency": "USD",
         "value": 20
@@ -89,8 +89,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:31.559Z",
-      "lastSuccessfulAt": "2027-01-02T06:08:31.559Z",
+      "checkedAt": "2027-01-02T13:41:19.311Z",
+      "lastSuccessfulAt": "2027-01-02T13:41:19.311Z",
       "officialObserved": {
         "currency": "USD",
         "value": 33
@@ -115,8 +115,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:33.006Z",
-      "lastSuccessfulAt": "2027-01-02T06:08:33.006Z",
+      "checkedAt": "2027-01-02T13:41:20.836Z",
+      "lastSuccessfulAt": "2027-01-02T13:41:20.836Z",
       "officialObserved": {
         "currency": "USD",
         "value": 16.66
@@ -141,8 +141,8 @@
       "state": "ok",
       "candidate": null,
       "candidateSeenCount": 0,
-      "checkedAt": "2027-01-02T06:08:34.547Z",
-      "lastSuccessfulAt": "2027-01-02T06:08:34.547Z",
+      "checkedAt": "2027-01-02T13:41:22.269Z",
+      "lastSuccessfulAt": "2027-01-02T13:41:22.269Z",
       "officialObserved": {
         "currency": "USD",
         "value": 59.99
@@ -163,21 +163,21 @@
       "source": "Arena",
       "url": "https://arena.ai/leaderboard",
       "state": "protected",
-      "checkedAt": "2027-01-02T06:08:36.006Z"
+      "checkedAt": "2027-01-02T13:41:23.776Z"
     },
     {
       "source": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "state": "ok",
-      "checkedAt": "2027-01-02T06:08:36.006Z"
+      "checkedAt": "2027-01-02T13:41:23.776Z"
     }
   ],
   "artificialAnalysisLeaderboard": {
     "source": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "state": "ok",
-    "checkedAt": "2027-01-02T06:08:20.753Z",
-    "lastSuccessfulAt": "2027-01-02T06:08:20.753Z",
+    "checkedAt": "2027-01-02T13:41:09.484Z",
+    "lastSuccessfulAt": "2027-01-02T13:41:09.484Z",
     "methodologyVersion": "Intelligence Index v5.1.1",
     "rows": [
       {
